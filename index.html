@@ -77,6 +77,17 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
     <div class="streak"><h2>Racha: <b id="streak">0</b> <span id="streak-u">días</span></h2><span aria-hidden="true" style="font-size:26px">🔥</span></div>
     <div class="week" id="week"></div>
   </div>
+  <details class="card" id="howto"><summary style="font-weight:800;cursor:pointer">Cómo funciona (léelo una vez)</summary>
+    <ol style="margin:12px 0 0;padding-left:20px;line-height:1.6">
+      <li><b>La clase de hoy</b> (15 min): Ding te da 7 frases. Las oyes, las repites en voz alta y haces ejercicios hasta que salen solas.</li>
+      <li><b>Repaso</b>: las frases de días anteriores vuelven justo antes de que se te olviden. Sale solo dentro de la clase.</li>
+      <li><b>Modo eco</b>: escuchar y repetir sin mirar la pantalla. Para el metro o fregando.</li>
+      <li><b>Tutor</b>: después de la clase, conversa contigo usando las frases que ya viste y te corrige.</li>
+      <li><b>Test</b>: cada 5 clases hay examen. Sin aprobarlo no pasas a las siguientes.</li>
+      <li><b>Plan</b>: ahí ves las 47 clases, por dónde vas y si llevas el ritmo.</li>
+    </ol>
+    <p style="color:var(--mute);margin:10px 0 0">Regla de oro: no traduzcas. Oye, entiende por la imagen y repite en voz alta.</p>
+  </details>
   <div class="card hero">
     <svg class="ding" id="ding" viewBox="0 0 120 120" role="img" aria-label="Ding, la campana de sala">
       <ellipse cx="60" cy="101" rx="48" ry="10" fill="var(--prid)"/>
@@ -206,7 +217,7 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
       <input id="gk" type="password" autocomplete="off" spellcheck="false">
       <div class="row"><button class="btn gh" id="gk-save">Guardar clave</button></div>
     </div>
-    <div class="tags" id="tu-tags"></div>
+    <div id="tu-lock" class="add" hidden><p style="margin:0 0 10px"><b>Primero la clase, luego el tutor.</b> El tutor es la práctica: conversa contigo usando las frases que ya has visto. Haz la Clase 1 y se abre.</p><button class="btn" id="tu-go">Ir a la Clase 1</button></div><div class="tags" id="tu-tags"></div>
     <label class="sel" for="tu-lvl">Exigencia <select id="tu-lvl"><option value="base">Base: frases claras</option><option value="adv">Avanzado: inglés normal</option><option value="nat">Nativo: giros y humor</option></select></label>
     <div class="row"><button class="btn" id="tu-start">Empezar conversación</button></div>
     <div class="lines" id="tu-log" aria-live="polite"></div>
@@ -1087,7 +1098,10 @@ function stepScene(){const box=$("sc-lines"),btn=$("sc-next");
 $("sc-next").onclick=stepScene;
 
 /* ---------- tutor ---------- */
+function learned(){const n=curClass();const out=[];for(let k=Math.max(0,n-2);k<n;k++)CLASSES[k].cards.forEach(c=>{if(c.en)out.push(c.en)});return out.slice(-14)}
+TUTOR.unshift({id:"clase",t:"Práctica de mi clase",get p(){const L=learned();return "The learner has just studied these exact phrases in class: "+L.map(x=>'"'+x+'"').join("; ")+". Create a short, realistic situation (restaurant or everyday life in Madrid) in which the learner needs to say them, one at a time. Play the other person. Use only very simple words around them. If the learner is stuck, give a hint with the first two words of the phrase."}});
 let tsc=TUTOR[0],hist=[],busy=false,turns=0;
+function tutorGate(){const lock=curClass()<1;$("tu-lock").hidden=!lock;for(const id of ["tu-tags","tu-start"])$(id).hidden=lock;const l=$("tu-lvl").closest("label");if(l)l.hidden=lock;if(!lock){const n=curClass();$("tu-tags").firstChild.textContent="Práctica de mi clase "+n}}
 TUTOR.forEach((s,i)=>{const b=el("button",null,s.t);b.setAttribute("aria-pressed",i?"false":"true");b.onclick=()=>{tsc=s;$("tu-tags").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))};$("tu-tags").append(b)});
 function bubble(who,text){const d=el("div","ln "+(who==="Y"?"y":"g"));d.append(el("div","who",who==="Y"?"Tú":"Tutor"),el("p","e",text));$("tu-log").append(d);d.scrollIntoView({block:"nearest",behavior:"smooth"});return d}
 async function tutorTurn(){if(!brain()){toast(SOLO?"Falta la clave de Gemini: pégala arriba y pulsa Guardar.":"El tutor necesita la app abierta dentro de Claude con tu sesión.");return}
@@ -1104,7 +1118,7 @@ async function tutorTurn(){if(!brain()){toast(SOLO?"Falta la clave de Gemini: p�
         addCard("Dilo bien: «"+String(f.said||hist[hist.length-2].t)+"»",f.better.trim(),String(f.why||""))}}
   }catch(e){wait.querySelector(".e").textContent=e&&e.code==="rate_limited"?"Demasiadas peticiones seguidas. Espera un momento y reenvía.":e&&e.code==="bad_key"?"Esa clave de Gemini no vale. Revísala arriba.":e&&e.code==="no_model"?"Tu clave no da acceso a ningún modelo Flash de Gemini.":"No hubo respuesta. Vuelve a enviar.";if(e&&e.code==="not_granted")AI=null}
   busy=false;$("tu-send").disabled=false}
-$("tu-start").onclick=()=>{if(!brain()){tutorTurn();return}hist=[];turns=0;$("tu-log").textContent="";$("tu-form").hidden=false;$("tu-tip").hidden=!!(DICT||SR);tutorTurn()};
+$("tu-go").onclick=()=>{location.hash="inicio"};$("tu-start").onclick=()=>{if(!brain()){tutorTurn();return}hist=[];turns=0;$("tu-log").textContent="";$("tu-form").hidden=false;$("tu-tip").hidden=!!(DICT||SR);tutorTurn()};
 $("tu-form").onsubmit=e=>{e.preventDefault();const t=$("tu-in").value.trim();if(!t||busy)return;$("tu-in").value="";bubble("Y",t);hist.push({w:"Y",t});
   roll();M.xp=(M.xp||0)+5;if(++turns>=4&&!M.done.tutor){M.done.tutor=1;M.done.talk=1;toast("Cuatro turnos hablados. Sigue si quieres.")}saveMeta();tutorTurn()};
 $("tu-lvl").value=M.lvl||"base";$("tu-lvl").onchange=e=>{M.lvl=e.target.value;saveMeta()};
@@ -1138,7 +1152,7 @@ try{speechSynthesis.onvoiceschanged=accNote}catch(e){}
 /* ---------- navegación ---------- */
 let booted=false;const VIEWS=["inicio","plan","escenas","tutor","progreso"];
 /* al abrir la app siempre se entra por Inicio, aunque el enlace recordara otra pestaña */
-function route(){const h0=booted?location.hash.slice(1):"";if(!booted&&location.hash&&location.hash!=="#inicio"){try{location.hash="inicio"}catch(e){}}booted=true;const v=VIEWS.includes(h0)?h0:"inicio";
+function route(){try{tutorGate()}catch(e){}const h0=booted?location.hash.slice(1):"";if(!booted&&location.hash&&location.hash!=="#inicio"){try{location.hash="inicio"}catch(e){}}booted=true;const v=VIEWS.includes(h0)?h0:"inicio";
   VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(v==="inicio")renderHome();if(v==="plan")renderPlan();if(v==="progreso")renderProg();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
