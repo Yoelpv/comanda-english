@@ -77,6 +77,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
     <div class="streak"><h2>Racha: <b id="streak">0</b> <span id="streak-u">días</span></h2><span aria-hidden="true" style="font-size:26px">🔥</span></div>
     <div class="week" id="week"></div>
   </div>
+  <div class="card" id="rem-box" hidden><b>¿Te aviso si un día no vienes?</b><p style="color:var(--mute);margin:6px 0 12px">Si llega la tarde y no has hecho la clase, Ding te manda un aviso al móvil.</p><button class="btn" id="rem-on">Activar avisos</button></div>
   <details class="card" id="howto"><summary style="font-weight:800;cursor:pointer">Cómo funciona (léelo una vez)</summary>
     <ol style="margin:12px 0 0;padding-left:20px;line-height:1.6">
       <li><b>La clase de hoy</b> (15 min): Ding te da 7 frases. Las oyes, las repites en voz alta y haces ejercicios hasta que salen solas.</li>
@@ -820,7 +821,14 @@ function buildCards(){CARDS=[];BYK={};
   for(const id in ST.cards){const c=ST.cards[id];if(c&&c.en)CARDS.push({id,k:"M",l:false,es:c.es||"",en:c.en,n:c.n||""})}
   for(const c of CARDS)(BYK[c.k]||(BYK[c.k]=[])).push(c);buildCourse()}
 function roll(){const t=today();if(M.day!==t){M.day=t;M.newN=0;M.revN=0;M.done={}}for(const k of ["done","log","tests","cls","meas"])if(!M[k])M[k]={}}
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}pubState()}
+function pubState(){try{if(!("caches" in window)||!SOLO)return;const n=curClass();caches.open("comanda-state").then(c=>c.put("estado",new Response(JSON.stringify({last:M.lastDay||"",streak:streakNow(),cls:Math.min(n+1,CLASSES.length),fin:n>=CLASSES.length}))))}catch(e){}}
+async function remOn(){if(!("Notification" in window)){toast("Este navegador no admite avisos.");return}
+  const p=await Notification.requestPermission();if(p!=="granted"){toast("Avisos bloqueados. Actívalos en los ajustes de la app.");remUI();return}
+  let ok=false;try{const r=await navigator.serviceWorker.ready;pubState();if("periodicSync" in r){await r.periodicSync.register("comanda-recordar",{minInterval:6*36e5});ok=true}
+    r.showNotification("Avisos activados",{body:"Si un día no haces la clase, Ding te lo recuerda.",icon:"icon-192.png",tag:"comanda"})}catch(e){}
+  try{localStorage.setItem("comanda.rem",ok?"1":"0")}catch(e){}remUI();if(!ok)toast("Tu móvil no deja avisar con la app cerrada. Usa la alarma diaria.")}
+function remUI(){const b=$("rem-box");if(!b)return;const on=("Notification" in window)&&Notification.permission==="granted"&&localStorage.getItem("comanda.rem")==="1";b.hidden=!SOLO||!("Notification" in window)||on}
 let metaRef=null,cardsCol=null;const chain={};
 function dbSet(ref,key,data){if(!ref)return;const body=JSON.parse(JSON.stringify(data));chain[key]=(chain[key]||Promise.resolve()).then(()=>ref.set(body)).catch(()=>{})}
 function saveCard(id){saveLocal();if(cardsCol)dbSet(cardsCol.doc(id),id,Object.assign({id},ST.cards[id]))}
@@ -1165,7 +1173,7 @@ $("gk-save").onclick=()=>{const v=$("gk").value.trim();if(v.length<20){toast("Es
 if(SOLO){soloTutor();$("sync").textContent="En este dispositivo";
   /* instalable: manifiesto, icono y copia sin conexión */
   const ln=(rel,href)=>{const l=document.createElement("link");l.rel=rel;l.href=href;document.head.append(l)};ln("manifest","manifest.webmanifest");ln("icon","icon-192.png");ln("apple-touch-icon","icon-192.png");
-  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});try{$("rem-on").onclick=remOn;remUI();pubState()}catch(e){}
   let dp=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").hidden=false});
   $("inst").onclick=()=>{if(dp){dp.prompt();dp=null;$("inst").hidden=true}};window.addEventListener("appinstalled",()=>{$("inst").hidden=true})}
 use("sample").then(s=>{AI=s;if(!s&&!SOLO)$("tu-intro").textContent="El tutor es lo único que necesita a Claude: solo funciona con la app abierta dentro de Claude y cuenta para el uso de tu plan. Las clases, el eco y las escenas no gastan nada."});
