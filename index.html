@@ -85,9 +85,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
       <li><b>Modo eco</b>: escuchar y repetir sin mirar la pantalla. Para el metro o fregando.</li>
       <li><b>Tutor</b>: después de la clase, conversa contigo usando las frases que ya viste y te corrige.</li>
       <li><b>Test</b>: cada 5 clases hay un test corto.</li>
-      <li><b>Examen de nivel</b>: el curso va por niveles (A2, B1, B1+, B2). Al acabar cada uno hay examen: con 80 % pasas al siguiente; si no, repasas y repites.</li>
+      <li><b>Examen de nivel</b>: el curso va por niveles, de A1 a C1. Al acabar cada uno hay examen: con 80 % pasas al siguiente; si no, repasas y repites.</li>
       <li><b>Plan</b>: ahí ves las 47 clases, por dónde vas y si llevas el ritmo.</li>
     </ol>
+    <p style="color:var(--mute);margin:10px 0 0">Los tiempos verbales no se estudian con tablas: los aprendes dentro de frases que vas a usar, y el oído hace el resto.</p>
     <p style="color:var(--mute);margin:10px 0 0">Regla de oro: no traduzcas. Oye, entiende por la imagen y repite en voz alta.</p>
   </details>
   <div class="card hero">
@@ -354,9 +355,162 @@ nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filt
 <script>
 "use strict";
 /* ---------- contenido. Los ids salen de la letra del tema + posición: añade siempre al final, nunca reordenes ---------- */
-const DECKS={S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
+const DECKS={A:"Verbos y tiempos",V:"Opinar y argumentar",Z:"Matices de nativo",S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
 const LISTEN={C:1,Q:1,N:1};
 const RAW={
+ A:[
+["Di que eres nuevo aquí", "I'm new here."],
+["Di que estás cansado pero bien", "I'm tired, but I'm okay."],
+["Pregunta a alguien si está listo", "Are you ready?"],
+["Di que ella es tu jefa", "She's my boss."],
+["Di que no estás seguro", "I'm not sure."],
+["Pregunta dónde está la salida", "Where's the exit?"],
+["Di que hoy estáis a tope", "We're really busy today."],
+["Di que tienes una pregunta", "I have a question."],
+["Di que ahora no tienes tiempo", "I don't have time right now."],
+["Pregunta si tienen wifi", "Do you have Wi-Fi?"],
+["Di que quieres un café", "I want a coffee."],
+["Di que necesitas ayuda con esto", "I need help with this."],
+["Pregunta qué quiere tomar", "What do you want to drink?"],
+["Di que no necesitas nada más", "I don't need anything else."],
+["Di que vas al trabajo en metro", "I go to work by metro."],
+["Di que trabajas de noche", "I work nights."],
+["Pregunta a qué se dedica", "What do you do?"],
+["Di que vives cerca de aquí", "I live near here."],
+["Di que ella viene todos los lunes", "She comes every Monday."],
+["Di que no lo sabes", "I don't know."],
+["Pregunta si habla español", "Do you speak Spanish?"],
+["Di que estás trabajando ahora mismo", "I'm working right now."],
+["Pregunta qué está haciendo", "What are you doing?"],
+["Di que estás aprendiendo inglés", "I'm learning English."],
+["Di que puedes ayudarle", "I can help you."],
+["Di que no le oyes bien", "I can't hear you very well."],
+["Pide que lo repita", "Can you say that again?"],
+["Di que ya vas", "I'm coming!"],
+["Di que ayer trabajaste todo el día", "I worked all day yesterday."],
+["Di que fuiste al médico esta mañana", "I went to the doctor this morning."],
+["Di que no lo viste", "I didn't see it."],
+["Pregunta si ya comió", "Did you eat yet?"],
+["Di que tuviste un día largo", "I had a long day."],
+["Di que se lo dijiste ayer", "I told him yesterday."],
+["Pregunta qué pasó", "What happened?"],
+["Di que anoche estuviste en casa", "I was home last night."],
+["Di que estuvo muy bien", "It was really good."],
+["Pregunta dónde estaba", "Where were you?"],
+["Di que llegaste tarde", "I got here late."],
+["Di que se te olvidó", "I forgot."],
+["Di que lo hiciste tú solo", "I did it myself."],
+["Di que compraste pan", "I bought some bread."],
+["Di que vas a llamarle luego", "I'm going to call him later."],
+["Di que mañana no trabajas", "I'm not working tomorrow."],
+["Ofrécete a hacerlo tú", "I'll do it."],
+["Di que vuelves en cinco minutos", "I'll be back in five minutes."],
+["Pregunta qué va a hacer el fin de semana", "What are you doing this weekend?"],
+["Di que va a llover", "It's going to rain."],
+["Despídete hasta mañana", "I'll see you tomorrow."],
+["Di que te gusta esta ciudad", "I like this city."],
+["Di que no te gusta madrugar", "I don't like getting up early."],
+["Pregunta si le gusta la comida picante", "Do you like spicy food?"],
+["Di que hay un banco en la esquina", "There's a bank on the corner."],
+["Di que no quedan mesas", "There are no tables left."],
+["Di que te encantaría", "I'd love to."],
+["Di que crees que sí", "I think so."],
+["Pregunta cuánto cuesta", "How much is it?"],
+["Pregunta a qué hora abren", "What time do you open?"],
+["Pregunta por qué", "Why is that?"],
+["Pregunta de quién es esto", "Whose is this?"],
+["Di que lo haces porque te gusta", "I do it because I like it."],
+["Di que tienes que irte", "I have to go."],
+["Di que deberíais empezar", "We should get started."]
+],
+ V:[
+["Da tu opinión con tacto", "The way I see it, it's not worth the risk."],
+["Di que depende", "It depends on how you look at it."],
+["Muestra acuerdo a medias", "I see your point, but I'm not totally convinced."],
+["Di que has cambiado de opinión", "I've changed my mind about that."],
+["Di que llevas dos años viviendo aquí", "I've been living here for two years."],
+["Di que nunca lo has probado", "I've never tried it."],
+["Di que ya lo habías visto", "I'd already seen it."],
+["Di que con más tiempo viajarías más", "If I had more time, I'd travel more."],
+["Di que ojalá hablaras mejor inglés", "I wish I spoke better English."],
+["Di que te estás acostumbrando", "I'm getting used to it."],
+["Di que antes fumabas", "I used to smoke."],
+["Di que te lo arreglaron ayer", "I got it fixed yesterday."],
+["Di que deberías haber llamado", "I should have called."],
+["Di que sin él no te habrías enterado", "I wouldn't have found out without him."],
+["Compara dos opciones", "This one's way better than the other one."],
+["Di que cuanto antes, mejor", "The sooner, the better."],
+["Di que, que tú sepas, está cerrado", "As far as I know, it's closed."],
+["Di que al final salió bien", "It worked out in the end."],
+["Di que no merece la pena", "It's not worth it."],
+["Di que te da igual", "It doesn't matter to me either way."],
+["Pide que vaya al grano", "Can you get to the point?"],
+["Di que te suena", "That rings a bell."],
+["Di que te pilló por sorpresa", "That caught me off guard."],
+["Di que lo dudas mucho", "I highly doubt it."],
+["Di que lo tendrás en cuenta", "I'll keep that in mind."],
+["Di que no es para tanto", "It's not that big a deal."],
+["Di que tiene sentido", "That makes sense."],
+["Resume lo que ha dicho", "So basically, what you're saying is we wait."]
+],
+ Z:[
+["Discrepa con mucho tacto", "I'm not sure I'd go that far."],
+["Suaviza una crítica", "It's not exactly what I had in mind."],
+["Sugiere replanteárselo", "We might want to rethink that."],
+["Introduce una objeción incómoda", "I hate to be that guy, but the numbers don't add up."],
+["Di que quizá te equivocas, pero no lo crees", "I could be wrong, but I don't think so."],
+["Quita importancia a un elogio", "Oh, it was nothing, really."],
+["Critica una idea con ironía suave", "It's not the worst idea I've ever heard."],
+["Di que de haberlo sabido, habrías venido", "Had I known, I would have come."],
+["Di que nada más llegar empezó a llover", "No sooner had I arrived than it started raining."],
+["Di que ni se te pasó por la cabeza", "It never even crossed my mind."],
+["Di que ya va siendo hora de irse", "It's about time we left."],
+["Di que preferirías que no lo hiciera", "I'd rather you didn't."],
+["Di que por difícil que sea, lo sacarás", "However hard it is, I'll get it done."],
+["Di que de no ser por ella, seguirías allí", "If it weren't for her, I'd still be there."],
+["Di que estás hasta arriba de trabajo", "I'm swamped."],
+["Di que eso es harina de otro costal", "That's a whole different ball game."],
+["Di que no se lo tome a pecho", "Don't take it personally."],
+["Di que ya improvisarás", "I'll play it by ear."],
+["Di que ha dado en el clavo", "You hit the nail on the head."],
+["Di que eso hay que cogerlo con pinzas", "I'd take that with a grain of salt."],
+["Di que te has quedado en blanco", "My mind just went blank."],
+["Empieza una anécdota", "So get this: I'm closing up, and this guy walks in."],
+["Di que, para colmo, se fue la luz", "And to top it all off, the power went out."],
+["Di que, resumiendo, fue un desastre", "Long story short, it was a disaster."],
+["Di que resulta que era su hermano", "It turns out he was her brother."],
+["Vuelve al tema", "Anyway, where was I?"],
+["Di que, por cierto, te recuerda a algo", "By the way, that reminds me of something."],
+["Di que el problema es que no hay presupuesto", "The thing is, there's no budget for it."],
+["Pide algo con formalidad", "I'd appreciate it if you could send it over by Friday."],
+["Di que lo hablarás con él y volverás con una respuesta", "I'll follow up with him and circle back."],
+["Propón otro enfoque con diplomacia", "What if we approached it from a different angle?"],
+["Di que hay que sopesar pros y contras", "We need to weigh the pros and cons."],
+["Di que a la larga compensa", "It pays off in the long run."],
+["Señala un riesgo con tacto", "My only concern is the timeline."],
+["Di que estáis de acuerdo", "I think we're on the same page."],
+["Di que debe de haberse perdido", "He must have gotten lost."],
+["Di que no puede haber sido ella", "It can't have been her."],
+["Di que quizá se le pasó", "It might have slipped his mind."],
+["Di que se suponía que abría a las nueve", "It was supposed to open at nine."],
+["Di que estabas a punto de llamarle", "I was just about to call you."],
+["Di que acabará acostumbrándose", "You'll end up getting used to it."],
+["Di que, por lo visto, han cerrado", "Apparently, they've shut down."],
+["Reacciona con ironía a una mala noticia", "Well, that's just great."],
+["Di con humor que no eres ningún genio", "I'm not exactly a rocket scientist."],
+["Di con humor que has tenido un mal día", "I've had better days, let's put it that way."],
+["Bromea con que no te quejas", "Can't complain. Well, I could, but nobody listens."],
+["Tómale el pelo al que llega tarde", "Look who finally decided to show up!"],
+["Di que es más fácil decirlo que hacerlo", "Easier said than done."],
+["Di que no cantéis victoria", "Let's not get ahead of ourselves."],
+["Recalca que lo que necesitas es tiempo", "What I really need is more time."],
+["Recalca que fue él quien lo dijo", "He's the one who said it."],
+["Di que no es que no quieras, es que no puedes", "It's not that I don't want to; I just can't."],
+["Di que, se mire como se mire, es caro", "No matter how you look at it, it's expensive."],
+["Di que ni de lejos", "Not by a long shot."],
+["Di que, con todo, mereció la pena", "All things considered, it was worth it."],
+["Di que, dicho esto, hay un problema", "That said, there's one problem."]
+],
 S:[
 ["Entra una pareja. Saluda y pregunta si tienen reserva","Good evening! Welcome. Do you have a reservation?"],
 ["Pregunta cuántos son","How many are you?"],
@@ -808,7 +962,7 @@ let toastT;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;c
 
 /* ---------- imagen de cada frase: un emoji elegido por lo que dice ---------- */
 const PICS=[[/water|sparkling/,"💧"],[/wine|grapes/,"🍷"],[/beer|on tap/,"🍺"],[/coffee|dessert/,"☕"],[/steak|rare|medium/,"🥩"],[/octopus/,"🐙"],[/sea bass|salmon|shellfish/,"🐟"],[/soup/,"🍲"],[/bread/,"🍞"],[/fries|salad|sides/,"🍟"],[/pork|peppers/,"🫑"],[/spicy/,"🌶️"],[/nuts|allerg/,"🥜"],[/gluten|dairy/,"🌾"],[/vegetables/,"🥦"],[/tapas|sharing|share/,"🍢"],[/check|bill|pay|cash|card|fifty|change|afford/,"💳"],[/receipt/,"🧾"],[/tip/,"💶"],[/menu/,"📖"],[/kitchen/,"👨‍🍳"],[/plate|hot\b/,"🍽️"],[/restroom/,"🚻"],[/phone|call\b|breaking up/,"📞"],[/photo|cheese/,"📸"],[/cheers|on the house|on me/,"🥂"],[/pouring|rain/,"🌧️"],[/hot out|boiling/,"☀️"],[/soccer/,"⚽"],[/metro|get off/,"🚇"],[/walk|straight|lost|miss it|way/,"🧭"],[/pharmacy/,"💊"],[/ambulance|sit down/,"🚑"],[/translate|english|spanish|accent|say that|slowly|catch/,"🗣️"],[/screen|meeting|call it a day/,"🖥️"],[/deadline|friday|tomorrow|days/,"📅"],[/data|numbers|number/,"📊"],[/code|review|api/,"💻"],[/deploy|production|system|fix/,"🚀"],[/email|touch/,"✉️"],[/idea|approach/,"💡"],[/battery/,"🔋"],[/form|write/,"📝"],[/friend|team|coworkers|hand/,"🤝"],[/worn out|swamped|overslept/,"😮‍💨"],[/family|miss/,"👨‍👩‍👧"],[/think|sure|clue|bell|mean/,"🤔"],[/position|job|start|salary|weakness|living/,"💼"],[/engineer|platform|built|process|bottleneck/,"🛠️"],[/bank/,"🏦"],[/kidding|messing|good one|finest/,"😄"],[/sorry|mistake|my bad|on me\./,"🙏"],[/wait|minute|hurry|rush|time/,"⏳"],[/welcome|evening|night|trip|visiting|madrid/,"👋"],[/reservation|table|sit/,"🪑"],[/starving|spot|good here|recommend|tasting|meal/,"😋"],[/window|door/,"🪟"],[/weekend|late|get up/,"🛋️"]];
-const DPIC={S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",T:"🖥️",R:"⚡",M:"⭐"};
+const DPIC={A:"🔤",V:"🗣️",Z:"🎩",S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",T:"🖥️",R:"⚡",M:"⭐"};
 function pic(c){if(c.p)return c.p;const t=c.en.toLowerCase();for(const[r,e]of PICS)if(r.test(t))return c.p=e;return c.p=DPIC[c.k]||"💬"}
 
 /* ---------- estado y guardado ---------- */
@@ -859,10 +1013,12 @@ function nextState(st0,g,now){const st=Object.assign({reps:0,lap:0},st0);let rq=
 
 /* ---------- el curso: cuatro fases, clases de 7 frases en orden fijo y un test cada 5 clases ---------- */
 const PHASES=[
+ {lv:"A1",t:"Nivel A1 · Base",d:"Los verbos de cada día en presente, pasado y futuro",q:{A:99},p:["A"]},
  {lv:"A2",t:"Nivel A2 · Sala",d:"Atender una mesa entera sin bloquearte",q:{S:48,C:30,R:16,N:16,H:10},p:["S","C","S","R","S","N","C","H"]},
  {lv:"B1",t:"Nivel B1 · Conversación",d:"Charlar, responder rápido y guiar a otros",q:{B:32,R:99,H:99,G:28},p:["B","R","G","B","H","G"]},
  {lv:"B1+",t:"Nivel B1+ · Ingeniería",d:"Presentarte, entrevistas y reuniones",q:{I:26,Q:8,T:30},p:["I","T","I","Q","T"]},
- {lv:"B2",t:"Nivel B2 · Inglés de nativo",d:"Giros, frases hechas y oído real",q:{N:99,P:36},p:["P","N","P"]}];
+ {lv:"B2",t:"Nivel B2 · Inglés de nativo",d:"Giros, frases hechas y oído real",q:{N:99,P:36,V:99},p:["P","N","V"]},
+ {lv:"C1",t:"Nivel C1 · Matices",d:"Ironía, tacto, registro formal y frases de nativo culto",q:{Z:99},p:["Z"]}];
 let CLASSES=[],CMAP={};
 function buildCourse(){CLASSES=[];CMAP={};const pos={};
   PHASES.forEach((ph,pi)=>{const left=Object.assign({},ph.q),ids=[];let i=0;const can=k=>left[k]>0&&(pos[k]||0)<(BYK[k]||[]).length;
