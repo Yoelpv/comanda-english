@@ -84,7 +84,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
       <li><b>Repaso</b>: las frases de días anteriores vuelven justo antes de que se te olviden. Sale solo dentro de la clase.</li>
       <li><b>Modo eco</b>: escuchar y repetir sin mirar la pantalla. Para el metro o fregando.</li>
       <li><b>Tutor</b>: después de la clase, conversa contigo usando las frases que ya viste y te corrige.</li>
-      <li><b>Test</b>: cada 5 clases hay examen. Sin aprobarlo no pasas a las siguientes.</li>
+      <li><b>Test</b>: cada 5 clases hay un test corto.</li>
+      <li><b>Examen de nivel</b>: el curso va por niveles (A2, B1, B1+, B2). Al acabar cada uno hay examen: con 80 % pasas al siguiente; si no, repasas y repites.</li>
       <li><b>Plan</b>: ahí ves las 47 clases, por dónde vas y si llevas el ritmo.</li>
     </ol>
     <p style="color:var(--mute);margin:10px 0 0">Regla de oro: no traduzcas. Oye, entiende por la imagen y repite en voz alta.</p>
@@ -145,7 +146,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
   <div class="card">
     <h2>Tu curso</h2><p class="hs" id="pl-sum"></p>
     <div id="pl-ph" style="margin-top:14px"></div>
-    <p class="hs">Un número es una clase de 7 frases. Los círculos son los tests: uno cada 5 clases. Toca un test hecho para repetirlo.</p>
+    <p class="hs">Un número es una clase de 7 frases. Los círculos son los tests: uno cada 5 clases. El círculo grande con el nivel (A2, B1…) es el examen para pasar de nivel: hace falta un 80 %.</p>
   </div>
   <div class="card">
     <h3>Lo de cada día</h3>
@@ -822,7 +823,7 @@ function buildCards(){CARDS=[];BYK={};
   for(const c of CARDS)(BYK[c.k]||(BYK[c.k]=[])).push(c);buildCourse()}
 function roll(){const t=today();if(M.day!==t){M.day=t;M.newN=0;M.revN=0;M.done={}}for(const k of ["done","log","tests","cls","meas"])if(!M[k])M[k]={}}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}pubState()}
-function pubState(){try{if(!("caches" in window)||!SOLO)return;const n=curClass();caches.open("comanda-state").then(c=>c.put("estado",new Response(JSON.stringify({last:M.lastDay||"",streak:streakNow(),cls:Math.min(n+1,CLASSES.length),fin:n>=CLASSES.length}))))}catch(e){}}
+function pubState(){try{if(!("caches" in window)||!SOLO)return;const n=curClass();caches.open("comanda-state").then(c=>c.put("estado",new Response(JSON.stringify({last:M.lastDay||"",streak:streakNow(),cls:Math.min(n+1,CLASSES.length),fin:n>=CLASSES.length})))).catch(()=>{})}catch(e){}}
 async function remOn(){if(!("Notification" in window)){toast("Este navegador no admite avisos.");return}
   const p=await Notification.requestPermission();if(p!=="granted"){toast("Avisos bloqueados. Actívalos en los ajustes de la app.");remUI();return}
   let ok=false;try{const r=await navigator.serviceWorker.ready;pubState();if("periodicSync" in r){await r.periodicSync.register("comanda-recordar",{minInterval:6*36e5});ok=true}
@@ -858,10 +859,10 @@ function nextState(st0,g,now){const st=Object.assign({reps:0,lap:0},st0);let rq=
 
 /* ---------- el curso: cuatro fases, clases de 7 frases en orden fijo y un test cada 5 clases ---------- */
 const PHASES=[
- {t:"Fase 1 · Sala",d:"Atender una mesa entera sin bloquearte",q:{S:48,C:30,R:16,N:16,H:10},p:["S","C","S","R","S","N","C","H"]},
- {t:"Fase 2 · Conversación",d:"Charlar, responder rápido y guiar a otros",q:{B:32,R:99,H:99,G:28},p:["B","R","G","B","H","G"]},
- {t:"Fase 3 · Ingeniería",d:"Presentarte, entrevistas y reuniones",q:{I:26,Q:8,T:30},p:["I","T","I","Q","T"]},
- {t:"Fase 4 · Inglés de nativo",d:"Giros, frases hechas y oído real",q:{N:99,P:36},p:["P","N","P"]}];
+ {lv:"A2",t:"Nivel A2 · Sala",d:"Atender una mesa entera sin bloquearte",q:{S:48,C:30,R:16,N:16,H:10},p:["S","C","S","R","S","N","C","H"]},
+ {lv:"B1",t:"Nivel B1 · Conversación",d:"Charlar, responder rápido y guiar a otros",q:{B:32,R:99,H:99,G:28},p:["B","R","G","B","H","G"]},
+ {lv:"B1+",t:"Nivel B1+ · Ingeniería",d:"Presentarte, entrevistas y reuniones",q:{I:26,Q:8,T:30},p:["I","T","I","Q","T"]},
+ {lv:"B2",t:"Nivel B2 · Inglés de nativo",d:"Giros, frases hechas y oído real",q:{N:99,P:36},p:["P","N","P"]}];
 let CLASSES=[],CMAP={};
 function buildCourse(){CLASSES=[];CMAP={};const pos={};
   PHASES.forEach((ph,pi)=>{const left=Object.assign({},ph.q),ids=[];let i=0;const can=k=>left[k]>0&&(pos[k]||0)<(BYK[k]||[]).length;
@@ -878,7 +879,11 @@ const testAfter=k=>k===CLASSES.length?Math.ceil(k/5):k/5;
 /* qué toca ahora: un test pendiente bloquea la clase siguiente */
 function nextStep(){roll();const k=curClass();
   if(k>0&&(k%5===0||k===CLASSES.length)&&!M.tests[testAfter(k)])return{type:"test",t:testAfter(k)};
+  if(k>0&&(k>=CLASSES.length||CLASSES[k].ph!==CLASSES[k-1].ph)){const pp=CLASSES[k-1].ph;if(!examOk(pp))return{type:"test",t:"N"+pp}}
   return k>=CLASSES.length?{type:"review"}:{type:"class",k}}
+const isEx=t=>typeof t==="string"&&t[0]==="N",exPh=t=>+String(t).slice(1);
+const examOk=pi=>{const r=M.tests["N"+pi];return !!(r&&r.sc>=80)};
+const tname=t=>isEx(t)?"Examen de nivel "+PHASES[exPh(t)].lv:"Test "+t;
 const doneToday=()=>Object.keys(M.cls).filter(k=>M.cls[k]===today()).length;
 /* ritmo del plan: 6 clases por semana desde el día en que empezaste */
 function pace(){if(!M.start)return null;const days=Math.max(0,Math.round((new Date(today()+"T00:00:00")-new Date(M.start+"T00:00:00"))/DAY));
@@ -957,7 +962,9 @@ function startClass(k){roll();if(!M.start){M.start=today();saveMeta()}
 function startReview(){roll();begin(dueCards(Date.now()).slice(0,12).concat(mine()),{})}
 function testType(c){const n=words(c).length;if(c.k==="R")return"reply";if(c.l)return n>=3&&Math.random()<.5?"hearOrder":"hearMeaning";
   const o=["hearMeaning","hearGap"];if(n>=3)o.push("hearOrder");return o[Math.floor(Math.random()*o.length)]}
-function startTest(t){roll();const upto=Math.min(CLASSES.length,t*5),recent=[],old=[];
+function startTest(t){roll();if(isEx(t)){const pi=exPh(t),pool=[];CLASSES.forEach(cl=>{if(cl.ph===pi)cl.cards.forEach(c=>{if((ST.cards[c.id]||{}).seen)pool.push(c)})});const cs=shuffle(pool).slice(0,25);if(cs.length<10){toast("Aún no hay frases suficientes para este examen.");return}
+    L={items:cs.map(c=>({c,t:testType(c)})),n:0,xp:0,ok:0,bad:0,combo:0,test:t};$("lesson").hidden=false;document.body.style.overflow="hidden";nextItem();return}
+  const upto=Math.min(CLASSES.length,t*5),recent=[],old=[];
   CLASSES.slice(0,upto).forEach((cl,i)=>cl.cards.forEach(c=>{if((ST.cards[c.id]||{}).seen)(i>=upto-5?recent:old).push(c)}));
   const o5=shuffle(old).slice(0,5),cs=shuffle(shuffle(recent).slice(0,15-o5.length).concat(o5));if(cs.length<5){toast("Aún no hay frases suficientes para este test.");return}
   L={items:cs.map(c=>({c,t:testType(c)})),n:0,xp:0,ok:0,bad:0,combo:0,test:t};$("lesson").hidden=false;document.body.style.overflow="hidden";nextItem()}
@@ -1026,14 +1033,14 @@ function answer(res,got,quiet){const c=IT.c,g=res==="ok"?3:res==="near"?2:1,old=
 $("fb-next").onclick=()=>{if(L)nextItem()};$("fb-play").onclick=()=>say(fbText);$("l-x").onclick=closeLesson;
 function finishLesson(){roll();$("l-bar").style.width="100%";$("fb").hidden=true;
   const x=$("ex"),acc=Math.round(L.ok/Math.max(1,L.ok+L.bad)*100);let title,sub;x.textContent="";
-  if(L.test!=null){M.tests[L.test]={d:today(),sc:acc};title="Test "+L.test+": "+acc+" %";sub=acc>=80?"Aprobado. Ya puedes seguir con la siguiente clase.":"Por debajo del 80 %. Las que fallaste vuelven en tu próxima clase, y puedes repetir el test desde Plan."}
+  if(L.test!=null){M.tests[L.test]={d:today(),sc:acc};title=tname(L.test)+": "+acc+" %";if(isEx(L.test)){const pi=exPh(L.test),nx=PHASES[pi+1];sub=acc>=80?"Nivel "+PHASES[pi].lv+" aprobado."+(nx?" Se abre el "+nx.t.split(" · ")[0]+".":" Has terminado el curso."):"Necesitas 80 % para pasar de nivel. Las que fallaste vuelven en el repaso: repásalas y repite el examen."}else sub=acc>=80?"Aprobado. Ya puedes seguir con la siguiente clase.":"Por debajo del 80 %. Las que fallaste vuelven en tu próxima clase, y puedes repetir el test desde Plan."}
   else if(L.cls!=null&&classDone(L.cls)){if(!M.cls[L.cls])M.cls[L.cls]=today();M.done.cls=1;bump();title="¡Clase "+(L.cls+1)+" completada!";sub=acc>=90?"Así da gusto atender mesas.":"Las que fallaste vuelven pronto para que se queden."}
   else{bump();title="¡Repaso hecho!";sub="Mañana vuelven las que toquen."}
   saveMeta();const d=el("div","done"),m=$("ding").cloneNode(true);m.removeAttribute("id");d.append(m,el("h2",null,title),el("p","sub",sub));
   const s=el("div","stats");[["+"+L.xp,"XP"],[acc+"%","aciertos"],[streakNow(),"días de racha"]].forEach(([n,t])=>{const tl=el("div","tile");tl.style.background="var(--card)";tl.append(el("b",null,n),el("span",null,t));s.append(tl)});d.append(s);x.append(d);
   const cf=el("div","conf");"🎉⭐🔔✨🎊⭐🎉✨🔔🎊".match(/./gu).forEach((e,i)=>{const sp=el("span",null,e);sp.style.left=(5+i*9.5)+"%";sp.style.animationDelay=(i%5)*.18+"s";cf.append(sp)});x.append(cf);setTimeout(()=>cf.remove(),3500);
   const nx=nextStep();
-  if(nx.type==="test"){footer("Hacer ahora el Test "+nx.t,()=>startTest(nx.t));const b=el("button","btn gh","Dejarlo para luego");b.style.marginTop="12px";b.onclick=closeLesson;d.append(b)}
+  if(nx.type==="test"){footer((isEx(nx.t)&&M.tests[nx.t]?"Repetir el ":"Hacer ahora el ")+tname(nx.t),()=>startTest(nx.t));const b=el("button","btn gh","Dejarlo para luego");b.style.marginTop="12px";b.onclick=closeLesson;d.append(b)}
   else footer("Volver al inicio",closeLesson)}
 
 /* ---------- inicio ---------- */
@@ -1042,7 +1049,8 @@ function renderHome(){roll();const st=nextStep(),pc=pace(),sk=streakNow(),dt=don
   $("xp").textContent=M.xp||0;$("streak").textContent=sk;$("streak-u").textContent=sk===1?"día":"días";
   const wk=$("week");wk.textContent="";for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*DAY),k=dstr(d),n=el("div",(M.log[k]?"on":"")+(i?"":" now"));n.append(el("span",null,"🔥"),document.createTextNode(i?"DLMXJVS"[d.getDay()]:"Hoy"));wk.append(n)}
   let title,sub,btn,ph=PHASES[PHASES.length-1].t;
-  if(st.type==="test"){title="Test "+st.t;sub="15 preguntas de las últimas clases, sin ayudas. Hay que hacerlo para seguir.";btn="Hacer el Test "+st.t}
+  if(st.type==="test"&&isEx(st.t)){const r=M.tests[st.t];title=tname(st.t);sub="25 preguntas de todo el nivel, sin ayudas. Necesitas 80 % para pasar al siguiente."+(r?" Último intento: "+r.sc+" %.":"");btn=(r?"Repetir el ":"Hacer el ")+"examen"}
+  else if(st.type==="test"){title="Test "+st.t;sub="15 preguntas de las últimas clases, sin ayudas. Hay que hacerlo para seguir.";btn="Hacer el Test "+st.t}
   else if(st.type==="review"){title="Curso completo";sub="Ahora toca mantenerlo: repaso diario, tus frases y el tutor en nivel nativo.";btn="Repaso de hoy"}
   else{const cl=CLASSES[st.k],left=cl.cards.filter(c=>!graduated(c.id)).length,half=cl.cards.some(c=>(ST.cards[c.id]||{}).seen);ph=PHASES[cl.ph].t;title="Clase "+(st.k+1)+": "+cl.title;
     if(half){sub=left<cl.cards.length?"Te quedó a medias: faltan "+left+" de "+cl.cards.length+" frases. Termínala hoy.":"Te quedó a medias. Termínala hoy.";btn="Terminar la Clase "+(st.k+1)}
@@ -1067,7 +1075,10 @@ function renderPlan(){roll();const cur=curClass(),st=nextStep(),pc=pace(),box=$(
     CLASSES.forEach((cl,n)=>{if(cl.ph!==pi)return;const b=el("button","cl"+(classDone(n)?" done":n===cur&&st.type==="class"?" now":""),String(n+1));b.setAttribute("aria-label","Clase "+(n+1));
       b.onclick=()=>toast("Clase "+(n+1)+": "+cl.title+" · "+cl.cards.length+" frases"+(classDone(n)?" · hecha":""));g.append(b);
       const k=n+1;if(k%5===0||k===CLASSES.length){const t=testAfter(k),r=M.tests[t],tb=el("button","cl t"+(r?" done":st.type==="test"&&st.t===t?" now":""),r?r.sc+"%":"T"+t);tb.setAttribute("aria-label","Test "+t);
-        tb.onclick=()=>{if(cur>=k)startTest(t);else toast("El Test "+t+" se abre al terminar la Clase "+k+".")};g.append(tb)}});box.append(g)});
+        tb.onclick=()=>{if(cur>=k)startTest(t);else toast("El Test "+t+" se abre al terminar la Clase "+k+".")};g.append(tb)}});
+    {const last=CLASSES.reduce((a,cl,n)=>cl.ph===pi?n:a,-1),r=M.tests["N"+pi],eb=el("button","cl t"+(examOk(pi)?" done":st.type==="test"&&st.t==="N"+pi?" now":""),r?r.sc+"%":ph.lv);eb.style.minWidth="64px";eb.setAttribute("aria-label","Examen de nivel "+ph.lv);
+      eb.onclick=()=>{if(cur>last)startTest("N"+pi);else toast("El examen de nivel "+ph.lv+" se abre al terminar la Clase "+(last+1)+".")};g.append(eb)}
+    box.append(g)});
   const me=$("pl-me");me.textContent="";[0,4,8,12,16].forEach((w,i)=>{const r=M.meas[i]||{},row=el("div","me"),b=el("button",r.r?"on":"",(r.r?"✓ ":"")+(w?"Semana "+w:"Antes de empezar")),inp=el("input");
     inp.type="text";inp.placeholder="Nota del test de nivel";inp.value=r.s||"";inp.id="me-"+i;inp.setAttribute("aria-label","Nota del test de nivel, "+(w?"semana "+w:"antes de empezar"));
     b.onclick=()=>{M.meas[i]=Object.assign({},M.meas[i],{r:r.r?0:1});saveMeta();renderPlan()};inp.onchange=()=>{M.meas[i]=Object.assign({},M.meas[i],{s:inp.value.trim()});saveMeta()};row.append(b,inp);me.append(row)})}
