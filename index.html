@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 </style>
 <header class="top">
   <div class="brand">Comanda<i>.</i></div>
-  <div class="pills"><span class="pill"><span aria-hidden="true">⚡</span> <span id="xp">0</span> XP</span><span class="pill s" id="sync">En este móvil</span></div>
+  <div class="pills"><span class="pill" id="lvchip">Nivel</span><span id="xp" hidden>0</span><span class="pill s" id="sync">En este móvil</span></div>
 </header>
 
 <!-- INICIO -->
@@ -185,6 +185,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .ln.y{justify-self:end;background:var(--tint);border-radius:18px 18px 6px 18px}
 .ln .who{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .pr{color:var(--pri);font-size:14px;font-weight:700;margin:4px 0 0;font-style:italic}.w{cursor:pointer;border-bottom:2px dotted var(--line)}.w:active{background:var(--line)}#ws{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}#ws[hidden]{display:none}.wsin{background:var(--card);width:100%;max-height:82vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 28px;position:relative}#ws-x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:22px;color:var(--mute)}#ws-t{font-size:24px;margin:0 30px 0 0}#l-prev{background:none;border:0;color:var(--mute);font-weight:800;font-size:13px;padding:0 4px}
+html,body{overflow-x:hidden;max-width:100%}select,input,textarea{max-width:100%}.card{overflow-wrap:anywhere}
 #onb{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:24px 16px;display:flex}#onb[hidden]{display:none}
 #film{position:fixed;inset:0;z-index:40;background:#0b1020;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}#film[hidden]{display:none}#fm-x{position:absolute;top:18px;right:18px;background:none;border:0;color:#fff;font-size:26px}#fm-pic{font-size:96px;line-height:1.1}#fm-img{width:min(420px,86%);aspect-ratio:3/4;object-fit:cover;border-radius:22px;max-height:46vh}#fm-who{margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fb0ff;min-height:1.2em}#fm-en{font-size:26px;font-weight:800;margin:10px 0 0;max-width:520px}#fm-es{font-size:17px;color:#b8c0d8;margin:10px 0 0;max-width:520px}#fm-bar{width:min(420px,80%);height:4px;background:#26304f;border-radius:4px;margin-top:28px}#fm-bar i{display:block;height:100%;width:0;background:#5b7cff;border-radius:4px}#fm-ctl{margin-top:22px;display:flex;gap:18px}#fm-ctl button{background:#1a2342;border:0;color:#fff;font-size:22px;border-radius:50%;width:56px;height:56px}
 .ln.nar{justify-self:center;max-width:100%;background:none;text-align:center;font-weight:800;color:var(--mute);padding:6px 0}.ln.nar .who{display:none}.scn button[disabled]{opacity:.5}.qz{display:grid;gap:8px;margin-top:10px}.qz button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:11px 13px;font-weight:700}.qz button.ok{border-color:var(--ok);background:var(--okbg)}.qz button.no{border-color:var(--bad,#d33)}
@@ -331,19 +332,17 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
   <div class="card">
     <h2>Progreso</h2>
     <div class="tiles">
-      <div class="tile"><b id="pg-learn">0</b><span>frases aprendidas</span></div>
-      <div class="tile"><b id="pg-firm">0</b><span>firmes (3+ semanas)</span></div>
-      <div class="tile"><b id="pg-total">0</b><span>en total</span></div>
+      <div class="tile"><b id="pg-learn">0</b><span>frases que ya sabes</span></div>
+      <div class="tile"><b id="pg-firm">0</b><span>ya no se te olvidan</span></div>
+      <div class="tile"><b id="pg-total">0</b><span>tiene el curso</span></div>
     </div>
+    <div class="lbl" style="margin-top:18px">Cuáles son: tus frases, clase a clase</div>
+    <p class="hs" id="kn-sum"></p>
+    <div id="kn-box"></div>
     <div class="lbl" style="margin-top:18px">Repasos que tocan los próximos 7 días</div>
     <div class="bars" id="pg-fc"></div>
     <div class="lbl" style="margin-top:18px">Por tema</div>
     <div class="dk" id="pg-dk"></div>
-  </div>
-  <div class="card">
-    <h3>Lo que ya sé</h3>
-    <p class="hs" id="kn-sum"></p>
-    <div id="kn-box"></div>
   </div>
   <div class="card">
     <h3>Frases rebeldes</h3>
@@ -359,7 +358,7 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
       <p id="cv-note" style="font-size:14px;color:var(--mute);margin-top:-4px"></p>
       <label for="set-acc">Acento <select id="set-acc"><option value="us">Americano</option><option value="mix">Variar al escuchar</option><option value="gb">Británico</option><option value="au">Australiano</option><option value="in">Indio</option></select></label>
       <p id="acc-note" style="font-size:14px;color:var(--mute);margin-top:-4px"></p>
-      <label for="set-pr">Pronunciación escrita <select id="set-pr"><option value="1">Mostrar («me» suena «mi»)</option><option value="0">Ocultar</option></select></label>
+      <label for="set-pr">Pronunciación escrita <select id="set-pr"><option value="1">Mostrar</option><option value="0">Ocultar</option></select></label>
       <label for="set-rate">Velocidad de la voz <select id="set-rate"><option value="0.8">Lenta</option><option value="0.9">Media</option><option value="1">Normal</option></select></label>
     </div>
   </div>
@@ -378,12 +377,11 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
   <div class="card">
     <h3>Por qué funciona</h3>
     <ul class="why">
-      <li><b>De oído, como de pequeño.</b> Primero oyes la frase, la entiendes y la repites. No partes del español, así que no hay nada que traducir.</li>
-      <li><b>Sin gramática.</b> Aprendes bloques enteros que salen solos. La regla ya la deducirás, igual que en tu idioma.</li>
-      <li><b>Repaso espaciado.</b> Cada frase vuelve justo cuando estás a punto de olvidarla. Si fallas, vuelve antes.</li>
-      <li><b>Frases enteras.</b> Se habla por bloques, no palabra a palabra.</li>
-      <li><b>Oído y boca.</b> Escuchas cada frase y hay ejercicios solo de audio.</li>
-      <li><b>Lo tuyo primero.</b> Tus frases y lo que te corrige el tutor entran antes que lo demás.</li>
+      <li><b>Primero se explica.</b> Cada clase empieza diciéndote qué vas a aprender, con la regla en claro y las frases del día.</li>
+      <li><b>Luego se practica.</b> Oyes cada frase, lees cómo suena, la repites en voz alta y haces ejercicios hasta que sale sola.</li>
+      <li><b>Después se usa.</b> La serie y el tutor te ponen esas mismas frases en situaciones reales.</li>
+      <li><b>Y no se olvida.</b> Cada frase vuelve justo cuando estás a punto de olvidarla. Si fallas, vuelve antes.</li>
+      <li><b>Se comprueba.</b> Tests, examen de nivel y refuerzo automático si flojeas en algo anterior.</li>
     </ul>
   </div>
 </section>
@@ -1407,7 +1405,7 @@ function finishLesson(){roll();$("l-bar").style.width="100%";$("fb").hidden=true
 
 /* ---------- inicio ---------- */
 const TASKS=[["cls","La clase de hoy","En la app · 15 min"],["eco","Modo eco","En la app · 5 min"],["scene","Un capítulo de la serie","Oír, repetir y 3 preguntas · 5 min"],["gym","Gimnasio de tiempos","12 preguntas de presente, pasado y futuro · 3 min"],["tutor","Hablar con el tutor","4 turnos de conversación · 5 min"]];
-function renderHome(){roll();const st=nextStep(),pc=pace(),sk=streakNow(),dt=doneToday(),due=dueCards(Date.now()).length;
+function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=curClass(),ph=PHASES[k<CLASSES.length?CLASSES[k].ph:PHASES.length-1];$("lvchip").textContent=(ph.lv==="A0"?"Nivel 0":"Nivel "+ph.lv)+" · Clase "+Math.min(k+1,CLASSES.length)+" de "+CLASSES.length}catch(e){}roll();const st=nextStep(),pc=pace(),sk=streakNow(),dt=doneToday(),due=dueCards(Date.now()).length;
   $("xp").textContent=M.xp||0;$("streak").textContent=sk;$("streak-u").textContent=sk===1?"día":"días";
   const wk=$("week");wk.textContent="";for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*DAY),k=dstr(d),n=el("div",(M.log[k]?"on":"")+(i?"":" now"));n.append(el("span",null,"🔥"),document.createTextNode(i?"DLMXJVS"[d.getDay()]:"Hoy"));wk.append(n)}
   let title,sub,btn,ph=PHASES[PHASES.length-1].t;
