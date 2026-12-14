@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 </style>
 <header class="top">
   <div class="brand">Comanda<i>.</i></div>
-  <div class="pills"><span class="pill" id="lvchip">Nivel</span><span id="xp" hidden>0</span><span class="pill s" id="sync">En este móvil</span></div>
+  <div class="pills"><button type="button" class="pill" id="lvchip" style="cursor:pointer;font:inherit;color:inherit" aria-label="Ver todas las clases y elegir una" onclick="location.hash='#plan';scrollTo(0,0)">Nivel</button><span id="xp" hidden>0</span><span class="pill s" id="sync">En este móvil</span></div>
 </header>
 
 <!-- INICIO -->
@@ -1405,7 +1405,7 @@ function finishLesson(){roll();$("l-bar").style.width="100%";$("fb").hidden=true
 
 /* ---------- inicio ---------- */
 const TASKS=[["cls","La clase de hoy","En la app · 15 min"],["eco","Modo eco","En la app · 5 min"],["scene","Un capítulo de la serie","Oír, repetir y 3 preguntas · 5 min"],["gym","Gimnasio de tiempos","12 preguntas de presente, pasado y futuro · 3 min"],["tutor","Hablar con el tutor","4 turnos de conversación · 5 min"]];
-function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=curClass(),ph=PHASES[k<CLASSES.length?CLASSES[k].ph:PHASES.length-1];$("lvchip").textContent=(ph.lv==="A0"?"Nivel 0":"Nivel "+ph.lv)+" · Clase "+Math.min(k+1,CLASSES.length)+" de "+CLASSES.length}catch(e){}roll();const st=nextStep(),pc=pace(),sk=streakNow(),dt=doneToday(),due=dueCards(Date.now()).length;
+function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=curClass(),ph=PHASES[k<CLASSES.length?CLASSES[k].ph:PHASES.length-1];$("lvchip").textContent=(ph.lv==="A0"?"Nivel 0":"Nivel "+ph.lv)+" · Clase "+Math.min(k+1,CLASSES.length)+" de "+CLASSES.length+" ▾"}catch(e){}roll();const st=nextStep(),pc=pace(),sk=streakNow(),dt=doneToday(),due=dueCards(Date.now()).length;
   $("xp").textContent=M.xp||0;$("streak").textContent=sk;$("streak-u").textContent=sk===1?"día":"días";
   const wk=$("week");wk.textContent="";for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*DAY),k=dstr(d),n=el("div",(M.log[k]?"on":"")+(i?"":" now"));n.append(el("span",null,"🔥"),document.createTextNode(i?"DLMXJVS"[d.getDay()]:"Hoy"));wk.append(n)}
   let title,sub,btn,ph=PHASES[PHASES.length-1].t;
