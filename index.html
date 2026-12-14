@@ -86,6 +86,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
       <li><b>Tutor</b>: después de la clase, conversa contigo usando las frases que ya viste y te corrige.</li>
       <li><b>Test</b>: cada 5 clases hay un test corto.</li>
       <li><b>Examen de nivel</b>: el curso va por niveles, de A1 a C1. Al acabar cada uno hay examen: con 80 % pasas al siguiente; si no, repasas y repites.</li>
+      <li><b>Verbos</b>: conjugador de cualquier verbo, vocabulario por temas y un sitio para meter en tu repaso las palabras que oigas por ahí.</li>
       <li><b>Plan</b>: ahí ves las 47 clases, por dónde vas y si llevas el ritmo.</li>
     </ol>
     <p style="color:var(--mute);margin:10px 0 0">Los tiempos verbales no se estudian con tablas: los aprendes dentro de frases que vas a usar, y el oído hace el resto.</p>
@@ -243,6 +244,34 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
 .set{display:grid;gap:12px;margin-top:12px}.set label{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .why{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:15px}.why li{margin-bottom:6px}.why b{color:var(--ink)}
 </style>
+<section id="v-lexico" class="view" hidden>
+  <div class="card">
+    <h2>Verbos y palabras</h2>
+    <p class="hs">Tu material de consulta. Lo que metas en el repaso vuelve en tus clases hasta que se te quede.</p>
+  </div>
+  <div class="card add">
+    <h3>Palabra nueva que oíste</h3>
+    <p class="hs">De una serie, un podcast o un cliente. La guardo con una frase de ejemplo y entra en tu repaso.</p>
+    <label for="lx-w">En inglés</label><input id="lx-w" type="text" lang="en" autocapitalize="off" placeholder="overwhelmed, run out of, heads-up…">
+    <label for="lx-m">Significado en español (si lo sabes)</label><input id="lx-m" type="text" placeholder="Opcional si el tutor está activo">
+    <div class="row"><button class="btn" id="lx-add">Añadir a mi repaso</button></div>
+    <p class="msg" id="lx-msg" aria-live="polite"></p>
+  </div>
+  <div class="card add">
+    <h3>Conjugador</h3>
+    <p class="hs">Escribe cualquier verbo en inglés y te doy todos sus tiempos, con audio.</p>
+    <label for="lx-v">Verbo</label><input id="lx-v" type="text" lang="en" autocapitalize="off" placeholder="go, work, pick up…">
+    <div class="row"><button class="btn" id="lx-go">Conjugar</button></div>
+    <div id="lx-out" style="margin-top:14px"></div>
+    <details style="margin-top:16px"><summary style="font-weight:800;cursor:pointer">Los <span id="lx-n"></span> verbos más usados</summary><div class="tags" id="lx-top"></div></details>
+  </div>
+  <div class="card">
+    <h3>Vocabulario por temas</h3>
+    <div class="tags" id="lx-th"></div>
+    <div id="lx-words" style="margin-top:14px"></div>
+    <button class="btn gh" id="lx-pack" style="margin-top:14px"></button>
+  </div>
+</section>
 <section id="v-progreso" class="view" hidden>
   <div class="card">
     <h2>Progreso</h2>
@@ -341,14 +370,15 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);z-index:10}
-nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:520px;margin:0 auto}
-nav a{padding:9px 2px 12px;text-align:center;font-size:12px;font-weight:800;color:var(--mute);text-decoration:none}
+nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:520px;margin:0 auto}
+.vr{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.vr small{display:block;color:var(--mute);font-size:13px;font-weight:700}.vr b{display:block;font-size:16px}.vr .play{flex:none;margin:0}
+nav a{padding:9px 1px 12px;text-align:center;font-size:11px;font-weight:800;color:var(--mute);text-decoration:none}
 nav span{display:block;font-size:22px;line-height:1.2;filter:grayscale(1);opacity:.6}
 nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filter:none;opacity:1}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;max-width:88vw;text-align:center;z-index:30}
 </style>
 <nav aria-label="Secciones"><div>
-  <a href="#inicio"><span aria-hidden="true">🏠</span>Inicio</a><a href="#plan"><span aria-hidden="true">🗓️</span>Plan</a><a href="#escenas"><span aria-hidden="true">🎭</span>Escenas</a><a href="#tutor"><span aria-hidden="true">💬</span>Tutor</a><a href="#progreso"><span aria-hidden="true">📈</span>Progreso</a>
+  <a href="#inicio"><span aria-hidden="true">🏠</span>Inicio</a><a href="#plan"><span aria-hidden="true">🗓️</span>Plan</a><a href="#escenas"><span aria-hidden="true">🎭</span>Escenas</a><a href="#tutor"><span aria-hidden="true">💬</span>Tutor</a><a href="#lexico"><span aria-hidden="true">📚</span>Verbos</a><a href="#progreso"><span aria-hidden="true">📈</span>Progreso</a>
 </div></nav>
 <div id="toast" role="status" hidden></div>
 
@@ -1114,8 +1144,8 @@ function begin(cs,meta){if(!cs.length){toast("No hay nada pendiente ahora mismo.
   for(const c of cs){const st=ST.cards[c.id]||{};if(!st.seen)L.items.push({c,t:"intro"});L.items.push({c,t:pickType(c,st)})}
   $("lesson").hidden=false;document.body.style.overflow="hidden";nextItem()}
 function startClass(k){roll();if(!M.start){M.start=today();saveMeta()}
-  const due=dueCards(Date.now()).filter(c=>CMAP[c.id]!==k).slice(0,8);begin(due.concat(mine(),CLASSES[k].cards.filter(c=>!graduated(c.id))),{cls:k})}
-function startReview(){roll();begin(dueCards(Date.now()).slice(0,12).concat(mine()),{})}
+  const due=dueCards(Date.now()).filter(c=>CMAP[c.id]!==k).slice(0,8);begin(due.concat(mine().slice(0,4),CLASSES[k].cards.filter(c=>!graduated(c.id))),{cls:k})}
+function startReview(){roll();begin(dueCards(Date.now()).slice(0,12).concat(mine().slice(0,4)),{})}
 function testType(c){const n=words(c).length;if(c.k==="R")return"reply";if(c.l)return n>=3&&Math.random()<.5?"hearOrder":"hearMeaning";
   const o=["hearMeaning","hearGap"];if(n>=3)o.push("hearOrder");return o[Math.floor(Math.random()*o.length)]}
 function startTest(t){roll();if(isEx(t)){const pi=exPh(t),pool=[];CLASSES.forEach(cl=>{if(cl.ph===pi)cl.cards.forEach(c=>{if((ST.cards[c.id]||{}).seen)pool.push(c)})});const cs=shuffle(pool).slice(0,25);if(cs.length<10){toast("Aún no hay frases suficientes para este examen.");return}
@@ -1272,6 +1302,60 @@ function stepScene(){const box=$("sc-lines"),btn=$("sc-next");
   box.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"})}
 $("sc-next").onclick=stepScene;
 
+
+/* ---------- verbos y palabras ---------- */
+const IRR="be=was=been=ser, estar;have=had=had=tener;do=did=done=hacer;say=said=said=decir;go=went=gone=ir;get=got=gotten=conseguir, recibir;make=made=made=hacer, fabricar;know=knew=known=saber, conocer;think=thought=thought=pensar, creer;take=took=taken=tomar, llevar;see=saw=seen=ver;come=came=come=venir;give=gave=given=dar;find=found=found=encontrar;tell=told=told=contar, decir;feel=felt=felt=sentir;leave=left=left=irse, dejar;put=put=put=poner;mean=meant=meant=querer decir;keep=kept=kept=guardar, seguir;let=let=let=dejar, permitir;begin=began=begun=empezar;show=showed=shown=enseñar, mostrar;hear=heard=heard=oír;run=ran=run=correr, llevar (un negocio);bring=brought=brought=traer;write=wrote=written=escribir;sit=sat=sat=sentarse;stand=stood=stood=estar de pie;lose=lost=lost=perder;pay=paid=paid=pagar;meet=met=met=conocer, quedar;set=set=set=poner, fijar;learn=learned=learned=aprender;lead=led=led=liderar, llevar;understand=understood=understood=entender;speak=spoke=spoken=hablar;read=read=read=leer;spend=spent=spent=gastar, pasar (tiempo);grow=grew=grown=crecer;win=won=won=ganar;teach=taught=taught=enseñar;buy=bought=bought=comprar;send=sent=sent=enviar;build=built=built=construir;fall=fell=fallen=caer;cut=cut=cut=cortar;sell=sold=sold=vender;break=broke=broken=romper;eat=ate=eaten=comer;drink=drank=drunk=beber;drive=drove=driven=conducir;sleep=slept=slept=dormir;wake=woke=woken=despertar;wear=wore=worn=llevar puesto;choose=chose=chosen=elegir;forget=forgot=forgotten=olvidar;catch=caught=caught=coger, pillar;hold=held=held=sostener;fly=flew=flown=volar;sing=sang=sung=cantar;swim=swam=swum=nadar;throw=threw=thrown=tirar, lanzar;draw=drew=drawn=dibujar;hit=hit=hit=golpear;hurt=hurt=hurt=doler, hacer daño;cost=cost=cost=costar;shut=shut=shut=cerrar;quit=quit=quit=dejar, renunciar;ride=rode=ridden=montar;ring=rang=rung=sonar, llamar;rise=rose=risen=subir;shake=shook=shaken=agitar;steal=stole=stolen=robar;fight=fought=fought=pelear;forgive=forgave=forgiven=perdonar;freeze=froze=frozen=congelar;hide=hid=hidden=esconder;lend=lent=lent=prestar;lie=lay=lain=tumbarse;light=lit=lit=encender;feed=fed=fed=dar de comer;bite=bit=bitten=morder;blow=blew=blown=soplar;deal=dealt=dealt=tratar, repartir;dig=dug=dug=cavar;hang=hung=hung=colgar;lay=laid=laid=poner, colocar;seek=sought=sought=buscar;shoot=shot=shot=disparar;spread=spread=spread=extender, untar;stick=stuck=stuck=pegar;sweep=swept=swept=barrer;swear=swore=sworn=jurar;tear=tore=torn=rasgar;bet=bet=bet=apostar;upset=upset=upset=disgustar;become=became=become=convertirse en;overcome=overcame=overcome=superar".split(";").map(x=>x.split("="));
+const REG="want=querer;need=necesitar;like=gustar;love=encantar, querer;work=trabajar;live=vivir;use=usar;try=intentar, probar;ask=preguntar, pedir;call=llamar;help=ayudar;talk=hablar;play=jugar, tocar;move=mover, mudarse;start=empezar;turn=girar;look=mirar;wait=esperar;open=abrir;close=cerrar;change=cambiar;watch=ver, vigilar;cook=cocinar;clean=limpiar;walk=andar;order=pedir;carry=llevar (en brazos);stop=parar;plan=planear;travel=viajar;study=estudiar;finish=terminar;decide=decidir;remember=recordar;listen=escuchar;answer=responder;arrive=llegar;stay=quedarse;serve=servir;pour=servir (bebida);check=comprobar;fix=arreglar;book=reservar;cancel=cancelar;share=compartir;enjoy=disfrutar;hope=esperar (deseo);explain=explicar;agree=estar de acuerdo;believe=creer;happen=pasar, ocurrir;seem=parecer;follow=seguir;wash=lavar;miss=echar de menos, perder;worry=preocuparse;apologize=disculparse;recommend=recomendar;improve=mejorar;deliver=entregar;manage=gestionar, apañarse".split(";").map(x=>x.split("="));
+const IRM={};IRR.forEach(r=>IRM[r[0]]=r);const VES={};IRR.forEach(r=>VES[r[0]]=r[3]);REG.forEach(r=>VES[r[0]]=r[1]);
+const DBL=["admit","commit","prefer","refer","occur","permit","regret","submit","forget","begin","upset"];
+const isV=c=>"aeiou".includes(c);
+function cvc(v){const n=v.length;if(DBL.includes(v))return true;if(n<3)return false;const a=v[n-3],b=v[n-2],c=v[n-1];if(isV(c)||"wxy".includes(c)||!isV(b)||isV(a))return false;return (v.match(/[aeiou]+/g)||[]).length===1}
+function vf(v){const ir=IRM[v];let past,pp;if(ir){past=ir[1];pp=ir[2]}else{past=pp=/e$/.test(v)?v+"d":/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ied":cvc(v)?v+v.slice(-1)+"ed":v+"ed"}
+  const ing=v==="be"?"being":/ie$/.test(v)?v.slice(0,-2)+"ying":/[^aeoy]e$/.test(v)?v.slice(0,-1)+"ing":cvc(v)?v+v.slice(-1)+"ing":v+"ing";
+  const s3=v==="have"?"has":/(s|sh|ch|x|z|o)$/.test(v)?v+"es":/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ies":v+"s";return{past,pp,ing,s3}}
+function conj(v){if(v==="be")return[["Presente","I'm / you're / he's / we're / they're"],["Negación","I'm not · he isn't · they aren't"],["Pregunta","Are you…? · Is he…?"],["Pasado","I was · you were · he was · they were"],["Pasado, negación y pregunta","I wasn't · Were you…?"],["Futuro","I'll be · I'm going to be"],["Hasta hoy","I've been · he's been"],["Condicional","I'd be"],["Debería haber…","I should have been"],["Orden","Be careful! · Don't be late."]];
+  const f=vf(v);return[["Presente (lo habitual)","I "+v+" · he "+f.s3],["Negación","I don't "+v+" · he doesn't "+v],["Pregunta","Do you "+v+"? · Does he "+v+"?"],["Ahora mismo","I'm "+f.ing+" · he's "+f.ing],["Pasado","I "+f.past],["Pasado, negación y pregunta","I didn't "+v+" · Did you "+v+"?"],["Estaba…","I was "+f.ing],["Futuro","I'll "+v+" · I'm going to "+v],["Hasta hoy (he…)","I've "+f.pp+" · he's "+f.pp],["Llevo un tiempo…","I've been "+f.ing],["Condicional (yo …ría)","I'd "+v],["Debería haber…","I should have "+f.pp],["Si hubiera…","If I had "+f.pp+", …"],["Orden","Don't "+v+"!"]]}
+const MODAL=["can","could","must","should","would","will","may","might","shall"];
+function showVerb(raw){const v=String(raw||"").toLowerCase().trim().replace(/^to\s+/,"");const o=$("lx-out");o.textContent="";if(!v)return;
+  if(!/^[a-z]+( [a-z]+)?$/.test(v)){o.append(el("p","hs","Escribe el verbo en inglés, en su forma base: go, work, pick up."));return}
+  if(MODAL.includes(v)){o.append(el("p","hs","«"+v+"» es un verbo modal: no se conjuga. Va siempre igual y seguido del verbo: I "+v+" go, he "+v+" go."));return}
+  const parts=v.split(" "),base=parts[0],tail=parts[1]?" "+parts[1]:"";const f=base==="be"?{past:"was / were",pp:"been",ing:"being",s3:"is"}:vf(base);
+  o.append(el("h3",null,"to "+v+(VES[v]||(!tail&&VES[base])?" · "+(VES[v]||VES[base]):"")));
+  o.append(el("p","hs",base+" · "+f.past+" · "+f.pp+" · "+f.ing+(IRM[base]?"  (irregular)":"")));
+  conj(base).forEach(([lab,txt])=>{const t=tail?txt.split(" · ").map(x=>x.replace(/(\?|!|, …)?$/,m=>tail+m)).join(" · "):txt;const r=el("div","vr");const b=el("button","play","Oír");b.setAttribute("aria-label","Oír");b.onclick=()=>say(t.replace(/ · |…/g,". "));const d=el("div");d.append(el("small",null,lab),el("b",null,t));r.append(b,d);o.append(r)});
+  const add=el("button","btn gh","Meter este verbo en mi repaso");add.style.marginTop="14px";add.onclick=()=>{const es=VES[v]||VES[base]||v,F=base==="be"?{past:"was",pp:"been"}:vf(base);
+    const n=addMany([["Ayer · yo · "+es+" («"+v+"»)","I "+F.past+tail],["Alguna vez · yo · "+es+" («"+v+"»)","I've "+F.pp+tail],["Ahora mismo · yo · "+es+" («"+v+"»)","I'm "+(base==="be"?"being":vf(base).ing)+tail]]);toast(n?"Añadido: "+n+" tarjetas de «"+v+"». Entran en tus próximas clases.":"Ese verbo ya estaba en tu repaso.")};o.append(add)}
+function addMany(list){let n=0;const have=new Set(CARDS.map(c=>c.en.toLowerCase()));const t=Date.now().toString(36);const ids=[];
+  list.forEach(([es,en,note],i)=>{if(!en||have.has(en.toLowerCase()))return;const id="m"+t+i.toString(36);ST.cards[id]={k:"M",es,en,n:note||"",last:Date.now()};ids.push(id);have.add(en.toLowerCase());n++});
+  if(n){buildCards();ids.forEach(saveCard);renderHome()}return n}
+const VOC=[["Comida","chicken=pollo;beef=ternera;pork=cerdo;lamb=cordero;shrimp=gambas;rice=arroz;eggs=huevos;cheese=queso;garlic=ajo;onion=cebolla;mushrooms=champiñones;sauce=salsa;grilled=a la plancha;fried=frito;raw=crudo;well done=muy hecho"],
+["Bebidas y bar","draft beer=cerveza de barril;red wine=vino tinto;white wine=vino blanco;still water=agua sin gas;soda=refresco;juice=zumo;ice=hielo;straw=pajita;shot=chupito;refill=rellenar;on the rocks=con hielo;neat=solo, sin hielo;decaf=descafeinado;oat milk=leche de avena;pitcher=jarra;coaster=posavasos"],
+["En la mesa","fork=tenedor;knife=cuchillo;spoon=cuchara;napkin=servilleta;glass=vaso, copa;cup=taza;bowl=cuenco;tray=bandeja;tablecloth=mantel;high chair=trona;booth=mesa con banco;patio=terraza;host stand=atril de entrada;to-go box=caja para llevar;silverware=cubiertos;salt shaker=salero"],
+["Casa","kitchen=cocina;bedroom=dormitorio;bathroom=baño;living room=salón;fridge=nevera;stove=fogones;sink=fregadero, lavabo;faucet=grifo;closet=armario;couch=sofá;rent=alquiler;landlord=casero;roommate=compañero de piso;trash=basura;laundry=colada;outlet=enchufe"],
+["Ciudad y transporte","subway=metro;bus stop=parada de autobús;crosswalk=paso de cebra;traffic light=semáforo;corner=esquina;block=manzana;downtown=centro;sidewalk=acera;gas station=gasolinera;parking lot=aparcamiento;ticket=billete, multa;one-way=solo ida;round trip=ida y vuelta;delay=retraso;rush hour=hora punta;ride=trayecto"],
+["Cuerpo y salud","head=cabeza;back=espalda;stomach=estómago;throat=garganta;knee=rodilla;shoulder=hombro;headache=dolor de cabeza;fever=fiebre;cold=resfriado;cough=tos;painkiller=analgésico;prescription=receta;appointment=cita;sore=dolorido;dizzy=mareado;swollen=hinchado"],
+["Ropa","shirt=camisa;pants=pantalones;jeans=vaqueros;sweater=jersey;jacket=chaqueta;coat=abrigo;sneakers=zapatillas;socks=calcetines;underwear=ropa interior;belt=cinturón;apron=delantal;uniform=uniforme;size=talla;tight=apretado;loose=suelto;fitting room=probador"],
+["Tiempo y clima","sunny=soleado;cloudy=nublado;windy=con viento;freezing=helador;humid=húmedo;storm=tormenta;forecast=previsión;chilly=fresquito;heat wave=ola de calor;the day before yesterday=anteayer;the day after tomorrow=pasado mañana;weekday=día laborable;fortnight=quincena;lately=últimamente;right away=enseguida;every other day=un día sí y otro no"],
+["Trabajo","shift=turno;day off=día libre;paycheck=nómina;raise=aumento;boss=jefe;coworker=compañero;schedule=horario;deadline=fecha límite;meeting=reunión;overtime=horas extra;resume=currículum;interview=entrevista;hire=contratar;fire=despedir;quit=dimitir;part-time=media jornada"],
+["Ingeniería y tecnología","requirement=requisito;feature=funcionalidad;bug=fallo;release=versión;deployment=despliegue;database=base de datos;workflow=flujo de trabajo;stakeholder=interesado;milestone=hito;bottleneck=cuello de botella;downtime=parada;maintenance=mantenimiento;supply chain=cadena de suministro;warehouse=almacén;spreadsheet=hoja de cálculo;rollback=vuelta atrás"],
+["Emociones y carácter","upset=disgustado;annoyed=molesto;overwhelmed=desbordado;relieved=aliviado;embarrassed=avergonzado;proud=orgulloso;jealous=celoso;moody=de humor cambiante;outgoing=extrovertido;shy=tímido;stubborn=cabezota;reliable=de fiar;easygoing=tranquilo, de buen trato;picky=tiquismiquis;thoughtful=atento;rude=maleducado"],
+["Adjetivos y conectores","huge=enorme;tiny=diminuto;weird=raro;awesome=genial;awful=horrible;cheap=barato;pricey=carillo;crowded=lleno de gente;although=aunque;however=sin embargo;unless=a no ser que;whether=si (o no);instead=en vez de eso;besides=además;meanwhile=mientras tanto;otherwise=si no"]].map(([t,w])=>[t,w.split(";").map(x=>x.split("="))]);
+let lxT=0;
+function renderLex(){const tg=$("lx-th");if(!tg.firstChild){VOC.forEach((v,i)=>{const b=el("button",null,v[0]);b.onclick=()=>{lxT=i;renderLex()};tg.append(b)});
+    const top=$("lx-top");IRR.concat(REG.map(r=>[r[0]])).map(r=>r[0]).sort().forEach(v=>{const b=el("button",null,v);b.onclick=()=>{$("lx-v").value=v;showVerb(v);$("lx-out").scrollIntoView({block:"nearest",behavior:"smooth"})};top.append(b)});$("lx-n").textContent=IRR.length+REG.length}
+  [...tg.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===lxT?"true":"false"));
+  const box=$("lx-words");box.textContent="";VOC[lxT][1].forEach(([en,es])=>{const r=el("div","vr");const b=el("button","play","Oír");b.setAttribute("aria-label","Oír "+en);b.onclick=()=>say(en);const d=el("div");d.append(el("b",null,en),el("small",null,es));r.append(b,d);box.append(r)});
+  $("lx-pack").textContent="Meter «"+VOC[lxT][0]+"» en mi repaso"}
+$("lx-pack").onclick=()=>{const n=addMany(VOC[lxT][1].map(([en,es])=>[es,en]));toast(n?n+" palabras añadidas. Entran poco a poco, 4 por clase, para no alargar la lección.":"Este tema ya está en tu repaso.")};
+$("lx-go").onclick=()=>showVerb($("lx-v").value);$("lx-v").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();showVerb($("lx-v").value)}});
+$("lx-add").onclick=async()=>{const w=$("lx-w").value.trim(),m=$("lx-m").value.trim(),msg=$("lx-msg");if(!w){msg.textContent="Escribe la palabra o expresión en inglés.";return}
+  if(CARDS.some(c=>c.n&&c.n.toLowerCase().startsWith(w.toLowerCase()+" =")||c.en.toLowerCase()===w.toLowerCase())){msg.textContent="«"+w+"» ya está en tu repaso.";return}
+  let done=false;if(brain()){msg.textContent="Buscando un ejemplo real…";$("lx-add").disabled=true;
+    try{const o=await askJSON('A Spanish-speaking learner heard the English word or expression "'+w.replace(/"/g,"")+'" in a movie or podcast'+(m?' (they think it means "'+m.replace(/"/g,"")+'")':"")+'. Return ONLY JSON: {"es": its most common meaning in Spanish (max 6 words), "ex": one short, natural, spoken American English sentence that uses it, "ex_es": the Spanish translation of that sentence}.');
+      if(o&&o.ex&&o.es){addMany([[String(o.ex_es||o.es)+" (usa «"+w+"»)",String(o.ex),w+" = "+o.es]]);msg.textContent="Guardada: «"+w+"» = "+o.es+". Ejemplo: "+o.ex;done=true}}catch(e){}$("lx-add").disabled=false}
+  if(!done){if(!m){msg.textContent="Escribe también su significado en español y la guardo.";return}addMany([[m,w,""]]);msg.textContent="Guardada: «"+w+"» = "+m+"."}
+  $("lx-w").value="";$("lx-m").value=""};
+
 /* ---------- tutor ---------- */
 function learned(){const n=curClass();const out=[];for(let k=Math.max(0,n-2);k<n;k++)CLASSES[k].cards.forEach(c=>{if(c.en)out.push(c.en)});return out.slice(-14)}
 TUTOR.unshift({id:"clase",t:"Práctica de mi clase",get p(){const L=learned();return "The learner has just studied these exact phrases in class: "+L.map(x=>'"'+x+'"').join("; ")+". Create a short, realistic situation (restaurant or everyday life in Madrid) in which the learner needs to say them, one at a time. Play the other person. Use only very simple words around them. If the learner is stuck, give a hint with the first two words of the phrase."}});
@@ -1325,9 +1409,9 @@ $("set-acc").onchange=e=>{M.acc=e.target.value;saveMeta();say("Hi there! How's i
 try{speechSynthesis.onvoiceschanged=accNote}catch(e){}
 
 /* ---------- navegación ---------- */
-let booted=false;const VIEWS=["inicio","plan","escenas","tutor","progreso"];
+let booted=false;const VIEWS=["inicio","plan","escenas","tutor","lexico","progreso"];
 /* al abrir la app siempre se entra por Inicio, aunque el enlace recordara otra pestaña */
-function route(){try{tutorGate()}catch(e){}const h0=booted?location.hash.slice(1):"";if(!booted&&location.hash&&location.hash!=="#inicio"){try{location.hash="inicio"}catch(e){}}booted=true;const v=VIEWS.includes(h0)?h0:"inicio";
+function route(){try{if(location.hash==="#lexico")renderLex()}catch(e){}try{tutorGate()}catch(e){}const h0=booted?location.hash.slice(1):"";if(!booted&&location.hash&&location.hash!=="#inicio"){try{location.hash="inicio"}catch(e){}}booted=true;const v=VIEWS.includes(h0)?h0:"inicio";
   VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(v==="inicio")renderHome();if(v==="plan")renderPlan();if(v==="progreso")renderProg();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
