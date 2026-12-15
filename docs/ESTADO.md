@@ -1,0 +1,38 @@
+# Comanda English · estado del proyecto
+
+Actualizado: 15-dic-2026. Este documento resume todo lo decidido en el chat de construcción, para poder retomarlo en cualquier otro chat sin perder contexto.
+
+## Qué es
+Curso de inglés americano para hispanohablantes, de cero a C1, en una sola página web instalable (PWA). Vive en GitHub Pages: https://yoelpv.github.io/comanda-english/ . No consume límites de Claude: el audio y el micrófono son del móvil, y el tutor usa Gemini con la clave del propio usuario (guardada solo en su dispositivo, nunca en este repo).
+
+## Requisitos del dueño (en sus palabras, resumidos)
+- Como una universidad: primero te dan la materia, luego ejercicios, luego la usas. Nada de «dedúcelo tú».
+- Serio, no un juego: sin XP; si fallas un nivel anterior, vuelves a reforzarlo.
+- Nada de «márcalo tú»: la app escucha y corrige.
+- Traducción directa («¿Estás listo? / ¿Estás lista?»), con la nota de género cuando el inglés no lo marca.
+- Pronunciación escrita a la española bajo cada frase (me = mi).
+- Poder repetir cualquier clase entera y volver a la frase anterior.
+- Poca cosa en pantalla: tres pestañas y un solo paso siguiente.
+- Varias personas con el mismo enlace: perfil con nombre, género y «empiezo de cero».
+- Verbos y tiempos fiables (lista cerrada revisada a mano, sin depender de la IA).
+
+## Cómo está organizada
+- Pestañas: **Hoy** (el siguiente paso), **Curso** (Clases · Serie · Verbos y tiempos · Lo que ya sé) y **Tutor**.
+- Niveles: 0, A1, A2, B1, B1+, B2, C1. 79 clases de 7 frases, 553 frases. Test cada 5 clases; examen de nivel con 80 %.
+- Cada clase: 1) explicación, 2) oír y decir con micrófono (marca la palabra que no se entendió), 3) ejercicios, 4) escena, 5) tutor.
+- Repaso espaciado FSRS (como Anki). Tras cada ejercicio se indica cuándo vuelve la frase.
+
+## Hecho y comprobado en el móvil del dueño
+Instalación, audio, micrófono, tutor Gemini, Clase 4 con los 5 pasos y el micrófono.
+
+## Hecho pero solo probado en laboratorio (micrófono simulado)
+Tres pestañas, ensayo de la serie con micrófono, etiqueta «Vuelve…», avisos de «hoy no has venido».
+
+## Pendiente, por orden
+1. Escena propia (paso 4) para las otras 78 clases; hoy solo la tiene la Clase 4.
+2. Traducción directa de A2 en adelante (469 frases siguen con el texto «Di que…»).
+3. Ideas tomadas de la app de referencia que enseñó el dueño: hueco para escribir la palabra con pista inteligente cuando fallas, «otros ejemplos» de una palabra y lista de correcciones favoritas.
+4. Puntuar el acento de verdad requiere un servicio de pago; hoy solo se comprueba que se entiende.
+
+## Técnica
+Un solo archivo `index.html` (HTML+CSS+JS), `sw.js` (copia sin conexión y aviso diario), `manifest.webmanifest`. Datos del alumno en `localStorage` (`comanda.v1`). Para publicar: commit a `main`.

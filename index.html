@@ -80,18 +80,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
   <div class="card" id="rem-box" hidden><b>¿Te aviso si un día no vienes?</b><p style="color:var(--mute);margin:6px 0 12px">Si llega la tarde y no has hecho la clase, Ding te manda un aviso al móvil.</p><button class="btn" id="rem-on">Activar avisos</button></div>
   <details class="card" id="howto"><summary style="font-weight:800;cursor:pointer">Cómo funciona (léelo una vez)</summary>
     <ol style="margin:12px 0 0;padding-left:20px;line-height:1.6">
-      <li><b>La clase de hoy</b> (15 min): Ding te da 7 frases. Las oyes, las repites en voz alta y haces ejercicios hasta que salen solas.</li>
-      <li><b>Repaso</b>: las frases de días anteriores vuelven justo antes de que se te olviden. Sale solo dentro de la clase.</li>
-      <li><b>Modo eco</b>: escuchar y repetir sin mirar la pantalla. Para el metro o fregando.</li>
-      <li><b>La serie</b> (pestaña Serie): la historia de Leo por capítulos. Tú haces de Leo.</li>
-      <li><b>Tutor</b>: después de la clase, conversa contigo usando las frases que ya viste y te corrige.</li>
-      <li><b>Test</b>: cada 5 clases hay un test corto.</li>
-      <li><b>Refuerzo</b>: si empiezas a fallar frases de un nivel anterior, la app te devuelve a reforzarlo antes de dejarte avanzar.</li>
-      <li><b>Examen de nivel</b>: el curso va por niveles, de A1 a C1. Al acabar cada uno hay examen: con 80 % pasas al siguiente; si no, repasas y repites.</li>
-      <li><b>La materia primero</b>: cada clase empieza enseñándote sus frases y la regla del día. Después vienen los ejercicios.</li>
-      <li><b>Gimnasio de tiempos</b>: preguntas de presente, pasado y futuro, por separado o mezclados.</li>
-      <li><b>Verbos</b>: los tiempos verbales explicados, conjugador de cualquier verbo, vocabulario por temas y un sitio para meter en tu repaso las palabras que oigas por ahí.</li>
-      <li><b>Plan</b>: ahí ves las 47 clases, por dónde vas y si llevas el ritmo.</li>
+      <li><b>Hoy</b>: aquí está siempre lo siguiente que toca. Un botón.</li>
+      <li><b>Cada clase tiene los mismos pasos</b>: te lo explico, lo oyes y lo dices tú (la app te escucha y te marca la palabra que no se entendió), lo practicas con ejercicios, lo ves en una escena y lo usas con el tutor.</li>
+      <li><b>Repaso</b>: las frases de días anteriores vuelven solas dentro de la clase, justo antes de que se te olviden. Tras cada ejercicio pone cuándo vuelve esa frase.</li>
+      <li><b>Curso</b>: todas las clases (toca una hecha para repetirla entera), la serie, los verbos y tiempos, y la lista de lo que ya sabes.</li>
+      <li><b>Tutor</b>: conversación en inglés sobre lo que has visto. Te corrige con «dijiste / mejor / por qué».</li>
+      <li><b>Tests y exámenes</b>: un test cada 5 clases y un examen al acabar cada nivel (80 % para pasar). Si fallas mucho un nivel anterior, la app te manda a reforzarlo.</li>
     </ol>
     <p style="color:var(--mute);margin:10px 0 0"><b>Pronunciación escrita:</b> bajo cada frase pone cómo suena, escrito a la española. Claves: «z» es la lengua entre los dientes, «j» es una h suave, «y» suena como una «ll» fuerte y «sh» como al mandar callar. Toca cualquier palabra para oírla sola.</p>
     <p style="color:var(--mute);margin:10px 0 0">Los tiempos verbales no se estudian con tablas: los aprendes dentro de frases que vas a usar, y el oído hace el resto.</p>
@@ -450,15 +444,16 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
 <style>
 .stp{display:inline-block;background:var(--tint);color:var(--pri);font-weight:800;font-size:12px;padding:4px 11px;border-radius:99px;margin-bottom:10px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);z-index:10}
-nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:520px;margin:0 auto}
+nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px;margin:0 auto}
 .vr{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.vr small{display:block;color:var(--mute);font-size:13px;font-weight:700}.vr b{display:block;font-size:16px}.vr .play{flex:none;margin:0}
-nav a{padding:9px 1px 12px;text-align:center;font-size:11px;font-weight:800;color:var(--mute);text-decoration:none}
+.subnav{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}.subnav a{flex:none;padding:9px 14px;border-radius:99px;background:var(--card);color:var(--mute);font-weight:800;font-size:14px;text-decoration:none}.subnav a[aria-current="page"]{background:var(--pri);color:var(--on)}
+nav a{padding:9px 1px 12px;text-align:center;font-size:13px;font-weight:800;color:var(--mute);text-decoration:none}
 nav span{display:block;font-size:22px;line-height:1.2;filter:grayscale(1);opacity:.6}
 nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filter:none;opacity:1}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;max-width:88vw;text-align:center;z-index:30}
 </style>
 <nav aria-label="Secciones"><div>
-  <a href="#inicio"><span aria-hidden="true">🏠</span>Inicio</a><a href="#plan"><span aria-hidden="true">🗓️</span>Plan</a><a href="#escenas"><span aria-hidden="true">📺</span>Serie</a><a href="#tutor"><span aria-hidden="true">💬</span>Tutor</a><a href="#lexico"><span aria-hidden="true">📚</span>Verbos</a><a href="#progreso"><span aria-hidden="true">📈</span>Progreso</a>
+  <a href="#inicio"><span aria-hidden="true">🏠</span>Hoy</a><a href="#plan"><span aria-hidden="true">📚</span>Curso</a><a href="#tutor"><span aria-hidden="true">💬</span>Tutor</a>
 </div></nav>
 <div id="toast" role="status" hidden></div>
 
@@ -1417,6 +1412,7 @@ function exType(c){const x=head("Escríbela en inglés",c,{q:c.es}),ta=el("texta
 function exSpeak(c){const echo=IT.t==="echo",x=head(echo?"Escucha una vez y repítela de memoria":"Dilo en voz alta, sin mirar",c,echo?{audio:c.en}:{q:c.es});
   x.append(el("p","sub",echo?"Sin leer: solo de oído. Dila con voz.":"Dilo de verdad, con voz. Luego comprueba."));if(echo)say(c.en,c.k==="N"?1:null,"airy",true);
   micCheck(x,c);footer("Ya la dije: ver cómo era",()=>selfRate(x,c))}
+const vuelve=due=>{const d=due-Date.now();return d<36e5?"dentro de un rato":d<DAY*.75?"hoy, más tarde":d<DAY*1.5?"mañana":"en "+Math.round(d/DAY)+" días"};
 function answer(res,got,quiet){const c=IT.c,g=res==="ok"?3:res==="near"?2:1,old=ST.cards[c.id]||{},r=nextState(old,g,Date.now());roll();
   if(!old.seen)M.newN=(M.newN||0)+1;ST.cards[c.id]=r.st;saveCard(c.id);
   if(r.rq&&L.test==null){const t=g===1?(c.k==="R"?"reply":c.l||M.imm!==0?"hearMeaning":"choice"):pickType(c,r.st);L.items.splice(r.rq===99?L.items.length:Math.min(2,L.items.length),0,{c,t})}
@@ -1425,7 +1421,7 @@ function answer(res,got,quiet){const c=IT.c,g=res==="ok"?3:res==="near"?2:1,old=
   const gain=g===3?10:g===2?6:0;L.xp+=gain;M.xp=(M.xp||0)+gain;M.revN=(M.revN||0)+1;M.log[M.day]=(M.log[M.day]||0)+1;
   const keys=Object.keys(M.log).sort();while(keys.length>60)delete M.log[keys.shift()];saveMeta();
   const fb=$("fb");fb.className="lfoot "+res;const hd=heardTxt;heardTxt="";$("fb-h").textContent=res==="ok"?["¡Bien!","¡Eso es!","¡Perfecto!","¡Clavada!"][L.n%4]:res==="near"?(hd?"Casi. Repítela fijándote en cómo suena":"Casi. Fíjate en cómo se escribe"):"La correcta es:";
-  $("fb-en").textContent=c.en;{const pp=pron(c.en);$("fb-es").textContent=(hd?"Te entendí: «"+hd+"» · ":"")+c.es+(pp?"  ·  Suena: "+pp:"")}L.prevC=c;fbText=c.en;$("l-foot").hidden=true;fb.hidden=false;
+  $("fb-en").textContent=c.en;{const pp=pron(c.en);$("fb-es").textContent=(hd?"Te entendí: «"+hd+"» · ":"")+c.es+(pp?"  ·  Suena: "+pp:"")+(L.test==null&&r.st.due?"  ·  Vuelve "+vuelve(r.st.due):"")}L.prevC=c;fbText=c.en;$("l-foot").hidden=true;fb.hidden=false;
   $("l-bar").style.width=(L.n/(L.n+L.items.length)*100)+"%";$("l-combo").textContent=L.combo>=3?"🔥 "+L.combo:"";if(!quiet)say(c.en)}
 $("fb-next").onclick=()=>{if(L)nextItem()};$("fb-play").onclick=()=>say(fbText);$("l-x").onclick=closeLesson;
 function finishLesson(){roll();$("l-bar").style.width="100%";$("fb").hidden=true;
@@ -1458,7 +1454,7 @@ function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=cu
   else{const cl=CLASSES[st.k],left=cl.cards.filter(c=>!graduated(c.id)).length,half=cl.cards.some(c=>(ST.cards[c.id]||{}).seen);ph=PHASES[cl.ph].t;title="Clase "+(st.k+1)+": "+cl.title;
     if(half){sub=left<cl.cards.length?"Te quedó a medias: faltan "+left+" de "+cl.cards.length+" frases. Termínala hoy.":"Te quedó a medias. Termínala hoy.";btn="Terminar la Clase "+(st.k+1)}
     else if(dt){sub="La clase de hoy ya está hecha. Esta es la de mañana.";btn="Adelantar la Clase "+(st.k+1)}
-    else{sub=cl.cards.length+" frases nuevas más el repaso. Unos 15 minutos.";btn="Empezar la Clase "+(st.k+1)}}
+    else{sub=cl.cards.length+" frases nuevas. Te las explico, las dices tú, las practicas y las usas con el tutor. Unos 20 minutos.";btn="Empezar la Clase "+(st.k+1)}}
   $("hoy-lbl").textContent=(dt&&st.type==="class"&&!/medias/.test(sub)?"Siguiente":"Hoy toca")+" · "+ph+(pc?" · Semana "+pc.week:"");$("hoy-t").textContent=title;$("hoy-s").textContent=sub;
   $("pace").textContent=!pc?"":pc.behind>0?"Vas "+pc.behind+(pc.behind===1?" clase":" clases")+" por detrás del plan.":"Vas al día con el plan.";$("pace").style.color=pc&&pc.behind>0?"var(--bad)":"";
   const go=$("go");go.textContent=btn;go.className=dt&&st.type==="class"&&!/Terminar/.test(btn)?"btn gh":"btn";
@@ -1468,6 +1464,7 @@ function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=cu
   $("ring").setAttribute("stroke-dashoffset",(207.3*(1-n/TASKS.length)).toFixed(1));$("ring-n").textContent=n+"/"+TASKS.length;
   $("say").textContent=!M.start?(M.name?"Hola, "+M.name+". ":"")+"Soy Ding, tu profe. Cada día te digo qué toca. Hoy, la Clase "+(curClass()+1)+".":n>=TASKS.length?"Día completo. Mañana, más.":pc&&pc.behind>1?"Vas con retraso. Hoy toca ponerse al día.":st.type==="ref"?"Toca reforzar la base antes de seguir. Sin prisa, pero sin saltárselo.":st.type==="test"?"Hoy hay test. A ver cuánto se te ha quedado.":M.done.cls?"Clase hecha. Te falta lo de fuera de la app.":"Hoy toca la "+title.split(":")[0]+". Vamos.";
   const mx=Math.max(1,...Array.from({length:7},(_,i)=>M.log[dstr(new Date(Date.now()-i*DAY))]||0)),bs=$("bars");bs.textContent="";
+  try{$("sline").textContent=sk?"🔥 Llevas "+sk+(sk===1?" día seguido":" días seguidos")+" viniendo a clase.":"Una clase al día. Ven mañana también y empieza tu racha."}catch(e){}
   for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*DAY),c2=M.log[dstr(d)]||0,c=el("div",c2?"":"z"),b=el("i");b.style.height=Math.max(4,Math.round(c2/mx*62))+"px";c.append(document.createTextNode(c2||""),b,document.createTextNode(i?"DLMXJVS"[d.getDay()]:"Hoy"));bs.append(c)}}
 $("go").onclick=()=>{const st=nextStep();st.type==="ref"?startRef(st.p):st.type==="test"?startTest(st.t):st.type==="review"?startReview():startClass(st.k)};
 $("rev").onclick=startReview;
@@ -1541,7 +1538,7 @@ $("sc-back").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}$("sc-list").hi
 $("sc-all").onclick=()=>{if(!SC)return;openScene(SC);const r=+M.rate||0.9;
   if(TT&&(M.cv||!hasDev())){TT.speak(SC.L.filter(l=>l[0]!=="N").map(l=>({text:l[1],voice:l[0]==="Y"?"rounded":"airy",language:"en-US",rate:r}))).catch(()=>{});return}
   try{speechSynthesis.cancel();SC.L.filter(l=>l[0]!=="N").forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang="en-US";u.rate=r;speechSynthesis.speak(u)})}catch(e){toast("El audio no está disponible en esta vista.")}};
-function startTurn(){if(!SC)return;si=-1;pend=null;scDone=false;$("sc-lines").textContent="";$("sc-step").hidden=false;stepScene()}
+function startTurn(){if(!SC)return;$("sc-next").disabled=false;si=-1;pend=null;scDone=false;$("sc-lines").textContent="";$("sc-step").hidden=false;stepScene()}
 $("ws-x").onclick=()=>{$("ws").hidden=true};$("ws").onclick=e=>{if(e.target===$("ws"))$("ws").hidden=true};
 $("sc-turn").onclick=startTurn;$("sc-hard").onchange=()=>{M.hard=+$("sc-hard").value;saveMeta()};
 /* modo película: la escena avanza sola, línea a línea, con voz y subtítulos */
@@ -1568,7 +1565,7 @@ function stepScene(){const box=$("sc-lines"),btn=$("sc-next");
   if(si>=SC.L.length){scDone=true;btn.textContent="Elegir otra escena";roll();M.done.scene=1;M.done.talk=1;M.xp=(M.xp||0)+20;saveMeta();toast("Escena ensayada: +20 XP");return}
   const l=SC.L[si];
   if(l[0]==="N"){box.append(lineEl(l));btn.textContent="Siguiente";box.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"});return}
-  if(l[0]==="Y"&&!M.hard){box.append(lineEl(l));const tip=el("div","who","Tu frase: escúchala y repítela en voz alta");tip.style.color="var(--pri)";box.lastElementChild.prepend(tip);say(l[1],Math.min(+M.rate||0.9,0.85));btn.textContent=si>=SC.L.length-1?"Ya la he dicho · Terminar":"Ya la he dicho · Siguiente"}
+  if(l[0]==="Y"&&!M.hard){box.append(lineEl(l));const lastL=si>=SC.L.length-1,tip=el("div","who",SR?"Tu frase: escúchala y dila. La app te escucha":"Tu frase: escúchala y repítela en voz alta");tip.style.color="var(--pri)";box.lastElementChild.prepend(tip);say(l[1],Math.min(+M.rate||0.9,0.85));if(SR){btn.disabled=true;btn.textContent="Te toca: dila";sayCheck(box.lastElementChild,l[1],()=>{btn.disabled=false;btn.textContent=lastL?"Terminar":"Siguiente"})}else btn.textContent=lastL?"Ya la he dicho · Terminar":"Ya la he dicho · Siguiente"}
   else if(l[0]==="Y"){pend=l;box.append(lineEl(l,true));btn.textContent="Ver y oír mi línea"}
   else{box.append(lineEl(l));say(l[1],null,"airy");btn.textContent=si>=SC.L.length-1?"Terminar":"Siguiente"}
   box.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"})}
@@ -1792,10 +1789,14 @@ $("set-acc").onchange=e=>{M.acc=e.target.value;saveMeta();say("Hi there! How's i
 try{speechSynthesis.onvoiceschanged=accNote}catch(e){}
 
 /* ---------- navegación ---------- */
+const CURSO=["plan","escenas","lexico","progreso"];
+(function(){CURSO.forEach(v=>{const d=el("div","subnav");[["plan","Clases"],["escenas","Serie"],["lexico","Verbos y tiempos"],["progreso","Lo que ya sé"]].forEach(([h,t])=>{const a=el("a",null,t);a.href="#"+h;d.append(a)});$("v-"+v).prepend(d)});
+  const vi=$("v-inicio"),hero=vi.querySelector(".hero");vi.prepend(hero);[$("week").closest(".card"),$("tasks"),vi.querySelector(".ring"),$("eco"),vi.querySelector(".grid"),$("bars").closest(".card")].forEach(e=>{if(e)e.style.display="none"});
+  const sl=el("p","hs");sl.id="sline";sl.style.marginTop="14px";hero.append(sl)})();
 let booted=false;const VIEWS=["inicio","plan","escenas","tutor","lexico","progreso"];
 /* al abrir la app siempre se entra por Inicio, aunque el enlace recordara otra pestaña */
 function route(){try{if(!M.name&&$("onb").hidden&&$("lesson").hidden)openProfile()}catch(e){}try{renderSerie()}catch(e){}try{if(location.hash==="#lexico")renderLex()}catch(e){}try{tutorGate()}catch(e){}const h0=booted?location.hash.slice(1):"";if(!booted&&location.hash&&location.hash!=="#inicio"){try{location.hash="inicio"}catch(e){}}booted=true;const v=VIEWS.includes(h0)?h0:"inicio";
-  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);const nv=CURSO.includes(v)?"plan":v;document.querySelectorAll(".subnav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+nv?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(v==="inicio")renderHome();if(v==="plan")renderPlan();if(v==="progreso")renderProg();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
