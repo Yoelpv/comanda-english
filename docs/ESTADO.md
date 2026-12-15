@@ -29,7 +29,7 @@ Instalación, audio, micrófono, tutor Gemini, Clase 4 con los 5 pasos y el micr
 Tres pestañas, ensayo de la serie con micrófono, etiqueta «Vuelve…», avisos de «hoy no has venido».
 
 ## Pendiente, por orden
-1. Escena propia (paso 4) para las otras 78 clases; hoy solo la tiene la Clase 4.
+1. Escena propia (paso 4): hechas las 12 clases de Nivel 0 y A1. Faltan las 67 de A2 en adelante.
 2. Traducción directa de A2 en adelante (469 frases siguen con el texto «Di que…»).
 3. Ideas tomadas de la app de referencia que enseñó el dueño: hueco para escribir la palabra con pista inteligente cuando fallas, «otros ejemplos» de una palabra y lista de correcciones favoritas.
 4. Puntuar el acento de verdad requiere un servicio de pago; hoy solo se comprueba que se entiende.
