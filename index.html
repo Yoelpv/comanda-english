@@ -143,6 +143,14 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .me button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 10px;font-weight:800;font-size:14px;text-align:left}.me button.on{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .me input,.io textarea{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 10px}
 </style>
+<section id="v-palabras" class="view" hidden>
+  <div class="card">
+    <h2>Gimnasio de palabras</h2><p class="hs" id="wg-sum"></p>
+    <p class="hs">Cada palabra entra con una imagen real, la oyes y la dices. Después solo ves la imagen y tienes que saber la palabra en inglés, sin pasar por el español. Si aciertas, tarda más en volver; si fallas, vuelve antes.</p>
+    <button class="btn" id="wg-go" style="margin-top:14px">Entrenar ahora</button>
+  </div>
+  <div class="card"><h3>Mis palabras</h3><div id="wg-list"></div><p class="hs" style="margin-top:12px">Imágenes: Wikipedia / Wikimedia Commons.</p></div>
+</section>
 <section id="v-plan" class="view" hidden>
   <div class="card">
     <h2>Tu curso</h2><p class="hs" id="pl-sum"></p>
@@ -442,6 +450,7 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
 </div>
 
 <style>
+.wpic{width:230px;height:230px;margin:10px auto;border-radius:24px;overflow:hidden;background:var(--card);display:grid;place-items:center}.wpic img{width:100%;height:100%;object-fit:cover}.wpic.sm{width:56px;height:56px;margin:0;border-radius:12px;flex:none}
 .stp{display:inline-block;background:var(--tint);color:var(--pri);font-weight:800;font-size:12px;padding:4px 11px;border-radius:99px;margin-bottom:10px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);z-index:10}
 nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px;margin:0 auto}
@@ -1370,7 +1379,7 @@ async function eco(){let list=shuffle(CARDS.filter(c=>{const s=ST.cards[c.id];re
 function closeLesson(){GY=null;ecoOn=false;$("lesson").hidden=true;document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}if(TT)try{TT.stop()}catch(e){}L=null;IT=null;route()}
 function head(kind,c,o){const x=$("ex");x.textContent="";if(L&&L.flow!=null)x.append(stepTag(IT&&IT.t==="intro"?"rep":"pra",L.flow));x.append(el("div","kind",kind));
   if(o.audio){const b=el("button","spk");b.setAttribute("aria-label","Oír la frase");b.onclick=()=>say(o.audio,c.k==="N"?1:null,"airy",true);x.append(b,el("p","sub","Toca para oírla otra vez"))}
-  else{x.append(el("div","pic",pic(c)));if(o.q)x.append(el("p","q",o.q))}
+  else{if(c.p||pic(c)!==DPIC[c.k])x.append(el("div","pic",pic(c)));if(o.q)x.append(el("p","q",o.q))}
   return x}
 function footer(label,fn){const b=$("l-check");$("l-foot").hidden=!label;$("fb").hidden=true;if(!label)return b;b.textContent=label;b.disabled=!!fn.wait;b.onclick=fn;return b}
 function nextItem(){IT=L.items.shift();if(!IT)return L.flow!=null&&!L.scn&&sceneFor(L.flow)?classScene():finishLesson();$("l-prev").hidden=!L.prevC;$("l-prev").onclick=()=>{const c=L.prevC;if(!c)return;const b=sheet(c.en,pron(c.en)?"Suena: "+pron(c.en):"");b.append(el("p",null,c.es+(c.n?"  ·  "+c.n:"")));const pb=el("button","btn gh","Oírla otra vez");pb.style.marginTop="12px";pb.onclick=()=>say(c.en);b.append(pb,el("p","hs","Es la frase anterior. Cierra para seguir donde ibas."));say(c.en)};
@@ -1789,15 +1798,43 @@ $("set-acc").onchange=e=>{M.acc=e.target.value;saveMeta();say("Hi there! How's i
 try{speechSynthesis.onvoiceschanged=accNote}catch(e){}
 
 /* ---------- navegación ---------- */
-const CURSO=["plan","escenas","lexico","progreso"];
-(function(){CURSO.forEach(v=>{const d=el("div","subnav");[["plan","Clases"],["escenas","Serie"],["lexico","Verbos y tiempos"],["progreso","Lo que ya sé"]].forEach(([h,t])=>{const a=el("a",null,t);a.href="#"+h;d.append(a)});$("v-"+v).prepend(d)});
+
+/* ---------- gimnasio de palabras: imagen real + repetición espaciada ---------- */
+const WGL=["water=agua;bread=pan;coffee=café;bathroom=baño;house=casa;door=puerta;dog=perro;cat=gato;bird=pájaro;sun=sol;moon=luna;tree=árbol;car=coche;book=libro;phone=teléfono=Mobile phone;money=dinero;hand=mano;apple=manzana;milk=leche;egg=huevo=Egg as food", "bank=banco;doctor=médico=Physician;subway=metro=Rapid transit;rain=lluvia;city=ciudad;table=mesa=Table (furniture);exit=salida=Exit sign;bed=cama;kitchen=cocina;window=ventana;chair=silla;clock=reloj;key=llave=Lock and key;street=calle;bus=autobús;train=tren;bicycle=bicicleta;shoe=zapato;umbrella=paraguas;tea=té;cheese=queso;rice=arroz;fish=pescado=Fish as food", "menu=carta;fork=tenedor;knife=cuchillo;spoon=cuchara;plate=plato=Plate (dishware);napkin=servilleta;wine=vino;beer=cerveza;salt=sal;airport=aeropuerto;suitcase=maleta;passport=pasaporte;airplane=avión;hotel=hotel;taxi=taxi;map=mapa;beach=playa;waiter=camarero=Waiting staff;soup=sopa;salad=ensalada;dessert=postre;ice=hielo;lemon=limón;octopus=pulpo;ham=jamón;tomato=tomate;potato=patata;onion=cebolla;garlic=ajo", "park=parque;museum=museo;bridge=puente;river=río;mountain=montaña;market=mercado=Marketplace;church=iglesia=Church (building);hospital=hospital;pharmacy=farmacia;supermarket=supermercado;gym=gimnasio;office=oficina;school=escuela;library=biblioteca;stairs=escaleras;elevator=ascensor;traffic light=semáforo;snow=nieve;wind=viento;storm=tormenta", "computer=ordenador;keyboard=teclado=Computer keyboard;screen=pantalla=Computer monitor;engineer=ingeniero;factory=fábrica;tool=herramienta;hammer=martillo;screwdriver=destornillador;wrench=llave inglesa;screw=tornillo;gear=engranaje;engine=motor;warehouse=almacén;meeting=reunión;whiteboard=pizarra;hard hat=casco;blueprint=plano;robot=robot;battery=batería=Electric battery;cable=cable=Electrical cable;welding=soldadura;crane=grúa=Crane (machine);forklift=carretilla elevadora;pipe=tubería=Pipe (fluid conveyance);valve=válvula", "lighthouse=faro;fireworks=fuegos artificiales;wallet=cartera;scissors=tijeras;candle=vela;mirror=espejo;pillow=almohada;blanket=manta;towel=toalla;soap=jabón;toothbrush=cepillo de dientes;broom=escoba;bucket=cubo;ladder=escalera de mano;fence=valla;roof=tejado;chimney=chimenea;nest=nido=Bird nest;feather=pluma;shadow=sombra", "hourglass=reloj de arena;compass=brújula;scale=balanza=Weighing scale;anchor=ancla;crown=corona=Crown (headgear);shield=escudo;sword=espada;quill=pluma de escribir;scroll=pergamino;telescope=telescopio;microscope=microscopio;chess=ajedrez;maze=laberinto;bonfire=hoguera;waterfall=cascada;cliff=acantilado;glacier=glaciar;volcano=volcán;desert=desierto;rainforest=selva"].map((t,lv)=>t.split(";").map(r=>{const[a,b,c]=r.split("=");return{en:a,es:b,wk:c||a[0].toUpperCase()+a.slice(1),lv,id:"w:"+a}})).flat();
+let IMG={};try{IMG=JSON.parse(localStorage.getItem("comanda.img")||"{}")}catch(e){}
+async function wimg(w){if(IMG[w.en]!==undefined)return IMG[w.en];try{const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(w.wk.replace(/ /g,"_")));if(!r.ok)throw 0;const j=await r.json();IMG[w.en]=(j.thumbnail&&j.thumbnail.source)||""}catch(e){try{const r=await fetch("https://en.wikipedia.org/w/api.php?action=query&redirects=1&prop=pageimages&pithumbsize=480&format=json&origin=*&titles="+encodeURIComponent(w.wk));const j=await r.json(),pg=Object.values(j.query.pages)[0];IMG[w.en]=(pg.thumbnail&&pg.thumbnail.source)||""}catch(e2){return""}}try{localStorage.setItem("comanda.img",JSON.stringify(IMG))}catch(e){}return IMG[w.en]}
+function wpic(x,w,small){const f=el("div","wpic"+(small?" sm":""));x.append(f);wimg(w).then(u=>{if(!u)return;const i=new Image();i.alt="";i.loading="lazy";i.onerror=()=>i.remove();i.src=u;f.append(i)});return f}
+const wst=w=>ST.cards[w.id]||{};
+const wgPool=()=>{const cp=Math.min(curPhase(),6);return WGL.filter(w=>w.lv<=cp)};
+const wgDue=()=>wgPool().filter(w=>wst(w).seen&&(wst(w).due||0)<=Date.now());
+let WG=null;
+function wgStart(){const due=wgDue().sort((a,b)=>wst(a).due-wst(b).due).slice(0,10),fresh=wgPool().filter(w=>!wst(w).seen).slice(0,due.length>=8?2:5),items=due.concat(fresh);
+  if(!items.length){toast("Hoy no hay palabras pendientes. Mañana vuelven las que toquen.");return}
+  WG={items,i:0,ok:0,bad:0,n:items.length};L=null;IT=null;GY=null;$("lesson").hidden=false;document.body.style.overflow="hidden";$("l-prev").hidden=true;$("l-combo").textContent="";wgNext()}
+function wgGrade(w,g){const r=nextState(wst(w),g,Date.now());r.st.seen=1;ST.cards[w.id]=r.st;saveCard(w.id);if(g===1){WG.bad++;if(WG.items.filter(z=>z===w).length<2)WG.items.push(w)}else WG.ok++;return r.st}
+function wgShow(x,w){const p=el("p","big",w.en);x.append(p);const pe=pronEl(w.en);if(pe.style)pe.style.textAlign="center";x.append(pe,el("p","sub",w.es));const r=el("div");r.style.textAlign="center";const a=el("button","play","Oír"),s2=el("button","play","Lento");s2.style.marginLeft="8px";a.onclick=()=>say(w.en);s2.onclick=()=>say(w.en,0.7);r.append(a,s2);x.append(r)}
+function wgNext(){if(!WG)return;const x=$("ex");x.textContent="";$("fb").hidden=true;$("l-bar").style.width=(WG.i/WG.items.length*100)+"%";const w=WG.items[WG.i];
+  if(!w){roll();M.done.wg=1;saveMeta();const d=el("div","done");d.append(el("h2",null,"Palabras de hoy, hechas"),el("p","sub",WG.ok+" bien"+(WG.bad?" · "+WG.bad+" para repetir":"")+". Cada palabra vuelve sola el día que toca, cada vez más espaciada."));x.append(d);footer("Terminar",closeLesson);return}
+  const go=()=>{WG.i++;wgNext()};go.wait=1;
+  if(!wst(w).seen){x.append(el("div","kind","Palabra nueva: mira, oye y dila"));wpic(x,w);wgShow(x,w);say(w.en);const fo=footer("Siguiente",go);sayCheck(x,w.en,()=>{if(!WG)return;const st=wgGrade(w,3);fo.disabled=false;x.append(el("p","hs","Vuelve "+vuelve(st.due)+"."))})}
+  else{x.append(el("div","kind","¿Qué es? Elige la palabra"));wpic(x,w);
+    const ot=shuffle(wgPool().filter(o=>o!==w)).slice(0,3).map(o=>o.en);optList(x,shuffle(ot.concat(w.en)),w.en,ok=>{if(!WG)return;const st=wgGrade(w,ok?3:1);wgShow(x,w);say(w.en);x.append(el("p","hs",ok?"Bien. Vuelve "+vuelve(st.due)+".":"Era «"+w.en+"». Te la vuelvo a poner ahora."));footer("Siguiente",()=>{WG.i++;wgNext()})})}
+  document.querySelector(".lbody").scrollTop=0}
+function renderWords(){const pool=wgPool(),seen=pool.filter(w=>wst(w).seen),due=wgDue().length,nw=pool.length-seen.length;
+  $("wg-sum").textContent=pool.length+" palabras hasta tu nivel · "+seen.length+" aprendidas · "+due+" para repasar hoy"+(nw?" · "+nw+" nuevas por ver":"");
+  $("wg-go").textContent=due||nw?"Entrenar ahora · unos 5 minutos":"Hoy no hay pendientes";
+  const box=$("wg-list");box.textContent="";if(!seen.length){box.append(el("p","hs","Aquí irán apareciendo tus palabras, con su imagen y cuándo vuelven."));return}
+  seen.forEach(w=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(w.en);wpic(r,w,true);d.append(el("b",null,w.en),pronEl(w.en),el("small",null,w.es+" · vuelve "+vuelve(wst(w).due||Date.now())));r.append(d,b);box.append(r)})}
+$("wg-go").onclick=wgStart;
+const CURSO=["plan","palabras","escenas","lexico","progreso"];
+(function(){CURSO.forEach(v=>{const d=el("div","subnav");[["plan","Clases"],["palabras","Palabras"],["escenas","Serie"],["lexico","Verbos y tiempos"],["progreso","Lo que ya sé"]].forEach(([h,t])=>{const a=el("a",null,t);a.href="#"+h;d.append(a)});$("v-"+v).prepend(d)});
   const vi=$("v-inicio"),hero=vi.querySelector(".hero");vi.prepend(hero);[$("week").closest(".card"),$("tasks"),vi.querySelector(".ring"),$("eco"),vi.querySelector(".grid"),$("bars").closest(".card")].forEach(e=>{if(e)e.style.display="none"});
-  const sl=el("p","hs");sl.id="sline";sl.style.marginTop="14px";hero.append(sl)})();
-let booted=false;const VIEWS=["inicio","plan","escenas","tutor","lexico","progreso"];
+  const wb=el("button","btn gh","Gimnasio de palabras");wb.id="wg-home";wb.style.marginTop="12px";wb.onclick=()=>{location.hash="#palabras"};hero.append(wb);const sl=el("p","hs");sl.id="sline";sl.style.marginTop="14px";hero.append(sl)})();
+let booted=false;const VIEWS=["inicio","plan","palabras","escenas","tutor","lexico","progreso"];
 /* al abrir la app siempre se entra por Inicio, aunque el enlace recordara otra pestaña */
 function route(){try{if(!M.name&&$("onb").hidden&&$("lesson").hidden)openProfile()}catch(e){}try{renderSerie()}catch(e){}try{if(location.hash==="#lexico")renderLex()}catch(e){}try{tutorGate()}catch(e){}const h0=booted?location.hash.slice(1):"";if(!booted&&location.hash&&location.hash!=="#inicio"){try{location.hash="inicio"}catch(e){}}booted=true;const v=VIEWS.includes(h0)?h0:"inicio";
   VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);const nv=CURSO.includes(v)?"plan":v;document.querySelectorAll(".subnav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+nv?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  if(v==="inicio")renderHome();if(v==="plan")renderPlan();if(v==="progreso")renderProg();window.scrollTo(0,0)}
+  if(v==="inicio")renderHome();if(v==="plan")renderPlan();if(v==="palabras")renderWords();if(v==="progreso")renderProg();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
 /* ---------- capacidades: llegan después del primer pintado; sin ellas la app sigue en este dispositivo ---------- */

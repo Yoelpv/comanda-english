@@ -28,6 +28,9 @@ Instalación, audio, micrófono, tutor Gemini, Clase 4 con los 5 pasos y el micr
 ## Hecho pero solo probado en laboratorio (micrófono simulado)
 Tres pestañas, ensayo de la serie con micrófono, etiqueta «Vuelve…», avisos de «hoy no has venido».
 
+## Gimnasio de palabras (15-dic)
+Curso → Palabras. 157 palabras concretas repartidas por nivel, cada una con foto real traída de Wikipedia en el momento (no se guardan imágenes en el repo). Palabra nueva: imagen + oír + decir al micrófono. Repaso: solo la imagen y cuatro opciones en inglés. Repetición espaciada FSRS, misma que las frases. Sin probar con la red real: en laboratorio la imagen se simuló. Si una foto no corresponde, se corrige el título de Wikipedia de esa palabra en la lista `WGL` de `index.html`.
+
 ## Pendiente, por orden
 1. Escena propia (paso 4): hechas las 12 clases de Nivel 0 y A1. Faltan las 67 de A2 en adelante.
 2. Traducción directa de A2 en adelante (469 frases siguen con el texto «Di que…»).
