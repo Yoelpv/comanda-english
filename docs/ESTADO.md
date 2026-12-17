@@ -37,7 +37,7 @@ Curso → Palabras. 157 palabras concretas repartidas por nivel, cada una con fo
 ## Pendiente, por orden
 (Actualizado 17-dic noche: lo de traducción directa, escenas, mapa y las ideas de la app de referencia ya está hecho; ver la última sección.)
 1. Probar en el móvil el mapa, el ejercicio de escribir con pista y la estrella de favoritas del tutor.
-2. Decidir si se generalizan los mazos I y R (llevan datos del perfil de Yoel y el repo es público).
+2. (Hecho 17-dic) Frases con datos personales ahora salen del perfil de cada alumno.
 3. Audio nativo real por frase (hoy, voz del dispositivo).
 4. Puntuar el acento de verdad requiere un servicio de pago; hoy solo se comprueba que se entiende.
 
@@ -95,3 +95,6 @@ Pedido de Yoel: curso desde cero (su pareja va de cero), con gramática coloread
 - **Progreso guardado:** no se pierde nada (va por id de frase). Quien estaba en A2 o más allá verá que le salen las 4 clases nuevas de Casa y recados en A2 (misma regla que con el Nivel 0: cada cosa en su nivel).
 - **Probado solo en laboratorio (Chrome sin cabeza):** carga sin errores, 139 clases con escena, traducciones, mapa en los dos modos (rondas completas simuladas), ejercicio de escribir con pistas, favoritas, otros ejemplos. **No probado:** voz y micrófono reales en el móvil para el mapa y el nuevo ejercicio, y el tutor real con la estrella de favoritas (Gemini no se puede llamar desde aquí).
 - **Pendiente / a decidir:** los mazos I («Tu perfil profesional») y R (r08–r10) contienen datos del perfil de Yoel (estudios, país, trabajo); el repo es público y además no le sirven a su pareja: decidir si se generalizan. Audio nativo real por frase sigue sin hacer (solo voz del dispositivo).
+
+## 17-dic noche · Frases personales desde el perfil de cada alumno
+Decisión de Yoel: quitar sus datos del código (repo público) pero que sigan saliendo frases sobre uno mismo. Ahora en Lo que ya sé → Mi perfil hay «Tus datos para las frases»: a qué te dedicas (22 profesiones, en masculino o femenino según el perfil), de dónde eres (29 países), ciudad y años que llevas allí. Se guarda solo en el dispositivo (`M.pf`). Las frases usan marcadores `{job}`, `{job_es}`, `{country}`, `{country_es}`, `{city}`, `{years}`, `{years_es}` que rellena `pfFill` en `buildCards` (mazos I, R r08–r10, B b05 y b25, la escena «Entrevista junior», el tutor de entrevista y el traductor de frases propias). Sin datos usa valores genéricos (profesor/a, México, Madrid, cinco años). Ya no queda SAP/ABAP ni el perfil de Yoel en el código; Leo, el de la Serie, sigue siendo de Venezuela porque es un personaje. Probado en laboratorio; Yoel tiene que rellenar sus datos una vez en su móvil.
