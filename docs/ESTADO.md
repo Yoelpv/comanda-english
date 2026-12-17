@@ -1,3 +1,6 @@
+# OBJETIVO (manda sobre todo lo demás)
+Inglés NATIVO GLOBAL para toda la vida: viajar, trabajar, ser profesional, bromear, charlar, vivir. No es inglés "para camarero" ni para un solo oficio. Los mazos de Sala/Cliente son un tema más, no el objetivo.
+
 # Comanda English · estado del proyecto
 
 Actualizado: 15-dic-2026. Este documento resume todo lo decidido en el chat de construcción, para poder retomarlo en cualquier otro chat sin perder contexto.
