@@ -67,3 +67,8 @@ Pedido de Yoel: curso desde cero (su pareja va de cero), con gramática coloread
 - Nuevo mazo E "Gramática en uso" (28 frases, 4 clases, inicio de B1) y U "Comunicación real" (35 frases, 5 clases: teléfono, email formal, quejas, emociones/describir gente, contar historia y negociar; inicio de B1+). Total 111 clases / 777 frases.
 - Diccionario: tocar una palabra en la pantalla de explicación abre hoja con definición, ejemplo y audio real (dictionaryapi.dev, datos Wiktionary CC BY-SA; consulta en vivo desde el móvil, no se guarda). Enlace a WordReference para traducción. Probado con mock (red del sandbox bloquea la API).
 - Pendiente: escenas de clases nuevas (L,K,Y,W,X,E,U) y A2+; audio nativo en frases (solo hay audio real por palabra, no por frase).
+
+## 17-dic tarde · vocabulario + diccionario real
+- Mazo F "El tiempo y las estaciones" (21 frases, 3 clases) al final de Nivel 0 (antes de Piensa en inglés): sol/nublado/lluvia/nieve/viento/niebla/calor/frío/previsión/estaciones/meses/fechas. Total 114 clases / 798 frases.
+- Gimnasio de palabras ampliado a 265 palabras (animales, cuerpo, familia, ropa, comida, casa, oficios, objetos, tiempo y estaciones).
+- Diccionario: botón 🔎 en la cabecera (y al tocar una palabra en la explicación). Busca inglés→definición + audio real + sinónimos + traducción, y español→inglés. Guarda en "Mis frases". Fuentes: dictionaryapi.dev (Wiktionary CC BY-SA) y MyMemory. Historial local. Probado con APIs simuladas (red del sandbox bloqueada).
