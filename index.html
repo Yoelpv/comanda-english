@@ -463,6 +463,7 @@ nav span{display:block;font-size:22px;line-height:1.2;filter:grayscale(1);opacit
 nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filter:none;opacity:1}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;max-width:88vw;text-align:center;z-index:30}
 #say{display:none}#v-inicio .ding{width:72px;height:72px}#sline:empty{display:none}
+.pos-v{color:#2f5bff;font-weight:900}.pos-n{color:#1c8a4a;font-weight:900}.pos-a{color:#d9731a;font-weight:900}
 </style>
 <nav aria-label="Secciones"><div>
   <a href="#inicio"><span aria-hidden="true">🏠</span>Hoy</a><a href="#plan"><span aria-hidden="true">📚</span>Curso</a><a href="#tutor"><span aria-hidden="true">💬</span>Tutor</a>
@@ -472,7 +473,7 @@ nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filt
 <script>
 "use strict";
 /* ---------- contenido. Los ids salen de la letra del tema + posición: añade siempre al final, nunca reordenes ---------- */
-const DECKS={O:"Primeros pasos",J:"Viajes",D:"Discusiones y límites",A:"Verbos y tiempos",V:"Opinar y argumentar",Z:"Matices de nativo",S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",L:"Vida diaria",K:"Letras, números y hora",X:"Vida diaria 2",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
+const DECKS={O:"Primeros pasos",J:"Viajes",D:"Discusiones y límites",A:"Verbos y tiempos",V:"Opinar y argumentar",Z:"Matices de nativo",S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",L:"Vida diaria",K:"Letras, números y hora",Y:"Piensa en inglés",W:"Vida real",X:"Vida diaria 2",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
 const LISTEN={C:1,Q:1,N:1};
 const RAW={
  K:[
@@ -585,6 +586,67 @@ const RAW={
 ["¿Lo tiene en negro?","Do you have it in black?"],
 ["Me lo llevo.","I'll take it."],
 ["¿Puedo devolverlo si no me queda bien?","Can I return it if it doesn't fit?"],
+],
+
+ Y:[
+["¿Cómo se llama esto en inglés?","What is this called in English?","Truco 1: etiqueta tu mundo. Mira un objeto y di su nombre en inglés en voz alta, sin pasar por el español."],
+["Esto es una mesa.","This is a table."],
+["Eso es una puerta.","That is a door."],
+["No sé la palabra, pero te lo explico.","I don't know the word, but I can explain it.","Truco 2: si no sabes una palabra, rodéala. Explícala con otras que sí sabes. Así no te quedas callado ni traduces."],
+["Es como una cosa que sirve para…","It's like something you use to…"],
+["Lo que quiero decir es…","What I mean is…"],
+["Déjame pensar un segundo.","Let me think for a second.","Truco 3: gánate tiempo con frases de relleno en inglés (let me think, well, you know). Callarte o decir «eh…» en español te saca del inglés."],
+["Bueno, la verdad es que…","Well, the thing is…"],
+["Sabes, es difícil de explicar.","You know, it's hard to explain."],
+["Cuenta en voz alta lo que haces ahora.","I'm opening the door. I'm turning on the light.","Truco 4: narra en inglés lo que haces mientras lo haces (I'm cooking, I'm walking). Es la forma más rápida de conectar la acción con el inglés."],
+["Hoy voy a hablar solo en inglés diez minutos.","Today I'm going to speak only English for ten minutes.","Truco 5: diez minutos al día hablando solo en inglés, aunque sea contigo mismo, valen más que dos horas leyendo."],
+["Repito la frase junto a la voz.","I repeat the sentence with the voice.","Truco 6: shadowing. Oyes una frase y la dices a la vez, con el mismo ritmo y la misma melodía. Hazlo con las frases de cada clase."],
+["Pienso en imágenes, no en español.","I think in pictures, not in Spanish.","Truco 7: une la palabra con la imagen o la acción, no con la palabra en español. Cierra los ojos y ve la cosa mientras la dices."],
+],
+ W:[
+["Te echo de menos.","I miss you."],
+["Te quiero mucho.","I love you so much."],
+["¿Estás enfadado conmigo?","Are you mad at me?","«Mad» en inglés americano = enfadado. «Angry» suena más fuerte."],
+["Tenemos que hablar.","We need to talk."],
+["Perdóname, me equivoqué.","I'm sorry, I was wrong."],
+["¿Hacemos las paces?","Can we make up?"],
+["Nunca me escuchas.","You never listen to me."],
+["¡Cuánto tiempo sin verte!","Long time no see!"],
+["¿Qué has estado haciendo?","What have you been up to?"],
+["Nos ponemos al día pronto.","Let's catch up soon."],
+["Eres un gran amigo.","You're such a good friend."],
+["Cuenta conmigo.","Count me in.","Para decir «me apunto». Lo contrario: «count me out»."],
+["Yo te cubro.","I've got your back."],
+["No vuelvas a llegar tarde.","Don't be late again."],
+["Es hora de ir a la cama.","It's time to go to bed."],
+["Para ya mismo.","Stop that right now."],
+["Por favor, no grites.","Please don't yell."],
+["Usa tus palabras.","Use your words.","Frase típica de padres americanos para una pataleta: «dime con palabras lo que quieres, sin gritar»."],
+["Estás castigado.","You're grounded.","«Grounded» = castigado sin salir."],
+["Porque lo digo yo.","Because I said so."],
+["Respira hondo.","Take a deep breath."],
+["Sé que estás molesto, pero gritar no ayuda.","I know you're upset, but screaming won't help."],
+["¡Estás de broma!","You're kidding!"],
+["¡Ni de broma!","No way!"],
+["Te pillé.","Gotcha!"],
+["Solo te estoy tomando el pelo.","I'm just messing with you."],
+["Eso es graciosísimo.","That's hilarious."],
+["No te lo tomes a mal.","Don't take it personally."],
+["Buen intento.","Nice try."],
+["Estás muy guapo esta noche.","You look great tonight."],
+["¿Te invito a una copa?","Can I buy you a drink?"],
+["Me gusta tu sonrisa.","I like your smile."],
+["¿Vienes mucho por aquí?","Do you come here often?"],
+["¿Te gustaría salir un día?","Would you like to go out sometime?"],
+["Lo pasé genial esta noche.","I had a great time tonight."],
+["¿Me das tu número?","Can I have your number?"],
+["Yo no fui.","I didn't do it."],
+["Eso no es verdad.","That's not true."],
+["¿Me estás mintiendo?","Are you lying to me?"],
+["Te juro que digo la verdad.","I swear I'm telling the truth."],
+["¡Has hecho trampa!","You cheated!"],
+["Eso no vale, rompiste las reglas.","That's not fair, you broke the rules."],
+["No me mientas.","Don't lie to me."],
 ],
 
  O:[
@@ -1292,7 +1354,7 @@ let toastT;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;c
 
 /* ---------- imagen de cada frase: un emoji elegido por lo que dice ---------- */
 const PICS=[[/water|sparkling/,"💧"],[/wine|grapes/,"🍷"],[/beer|on tap/,"🍺"],[/coffee|dessert/,"☕"],[/steak|rare|medium/,"🥩"],[/octopus/,"🐙"],[/sea bass|salmon|shellfish/,"🐟"],[/soup/,"🍲"],[/bread/,"🍞"],[/fries|salad|sides/,"🍟"],[/pork|peppers/,"🫑"],[/spicy/,"🌶️"],[/nuts|allerg/,"🥜"],[/gluten|dairy/,"🌾"],[/vegetables/,"🥦"],[/tapas|sharing|share/,"🍢"],[/check|bill|pay|cash|card|fifty|change|afford/,"💳"],[/receipt/,"🧾"],[/tip/,"💶"],[/menu/,"📖"],[/kitchen/,"👨‍🍳"],[/plate|hot\b/,"🍽️"],[/restroom/,"🚻"],[/phone|call\b|breaking up/,"📞"],[/photo|cheese/,"📸"],[/cheers|on the house|on me/,"🥂"],[/pouring|rain/,"🌧️"],[/hot out|boiling/,"☀️"],[/soccer/,"⚽"],[/metro|get off/,"🚇"],[/walk|straight|lost|miss it|way/,"🧭"],[/pharmacy/,"💊"],[/ambulance|sit down/,"🚑"],[/translate|english|spanish|accent|say that|slowly|catch/,"🗣️"],[/screen|meeting|call it a day/,"🖥️"],[/deadline|friday|tomorrow|days/,"📅"],[/data|numbers|number/,"📊"],[/code|review|api/,"💻"],[/deploy|production|system|fix/,"🚀"],[/email|touch/,"✉️"],[/idea|approach/,"💡"],[/battery/,"🔋"],[/form|write/,"📝"],[/friend|team|coworkers|hand/,"🤝"],[/worn out|swamped|overslept/,"😮‍💨"],[/family|miss/,"👨‍👩‍👧"],[/think|sure|clue|bell|mean/,"🤔"],[/position|job|start|salary|weakness|living/,"💼"],[/engineer|platform|built|process|bottleneck/,"🛠️"],[/bank/,"🏦"],[/kidding|messing|good one|finest/,"😄"],[/sorry|mistake|my bad|on me\./,"🙏"],[/wait|minute|hurry|rush|time/,"⏳"],[/welcome|evening|night|trip|visiting|madrid/,"👋"],[/reservation|table|sit/,"🪑"],[/starving|spot|good here|recommend|tasting|meal/,"😋"],[/window|door/,"🪟"],[/weekend|late|get up/,"🛋️"]];
-const DPIC={O:"👋",J:"✈️",D:"🛡️",A:"🔤",V:"🗣️",Z:"🎩",S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",L:"🗺️",K:"🔢",X:"🩺",T:"🖥️",R:"⚡",M:"⭐"};
+const DPIC={O:"👋",J:"✈️",D:"🛡️",A:"🔤",V:"🗣️",Z:"🎩",S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",L:"🗺️",K:"🔢",Y:"🧠",W:"❤️",X:"🩺",T:"🖥️",R:"⚡",M:"⭐"};
 function pic(c){if(c.p)return c.p;const t=c.en.toLowerCase();for(const[r,e]of PICS)if(r.test(t))return c.p=e;return c.p=DPIC[c.k]||"💬"}
 
 /* ---------- estado y guardado ---------- */
@@ -1346,9 +1408,9 @@ function nextState(st0,g,now){const st=Object.assign({reps:0,lap:0},st0);let rq=
 
 /* ---------- el curso: cuatro fases, clases de 7 frases en orden fijo y un test cada 5 clases ---------- */
 const PHASES=[
- {lv:"A0",t:"Nivel 0 · Primeros pasos",d:"Saludar, dar las gracias y pedir ayuda",q:{O:99,K:35},f:["O","K"],p:["O"]},
+ {lv:"A0",t:"Nivel 0 · Primeros pasos",d:"Saludar, dar las gracias y pedir ayuda",q:{O:99,K:35,Y:13},f:["O","K","Y"],p:["O"]},
  {lv:"A1",t:"Nivel A1 · Base",d:"Los verbos de cada día en presente, pasado y futuro",q:{A:99},p:["A"]},
- {lv:"A2",f:["L"],t:"Nivel A2 · Sala",d:"Atender una mesa entera sin bloquearte",q:{L:42,S:48,C:30,R:16,N:16,H:10,J:99},p:["L","S","C","S","R","J","S","N","C","H"]},
+ {lv:"A2",f:["L","W"],t:"Nivel A2 · Sala",d:"Atender una mesa entera sin bloquearte",q:{L:42,W:42,S:48,C:30,R:16,N:16,H:10,J:99},p:["L","S","C","S","R","J","S","N","C","H"]},
  {lv:"B1",t:"Nivel B1 · Conversación",d:"Charlar, responder rápido y guiar a otros",q:{X:28,B:32,R:99,H:99,G:28,D:99},f:["X"],p:["B","R","G","D","B","H","G"]},
  {lv:"B1+",t:"Nivel B1+ · Ingeniería",d:"Presentarte, entrevistas y reuniones",q:{I:26,Q:8,T:30},p:["I","T","I","Q","T"]},
  {lv:"B2",t:"Nivel B2 · Inglés de nativo",d:"Giros, frases hechas y oído real",q:{N:99,P:36,V:99},p:["P","N","V"]},
@@ -1359,7 +1421,7 @@ function buildCourse(){CLASSES=[];CMAP={};const pos={};
     while(ph.p.some(can)){const k=ph.p[i++%ph.p.length];if(can(k)){const j=pos[k]||0;ids.push(BYK[k][j]);pos[k]=j+1;left[k]--}}
     for(let a=0;a<ids.length;a+=7){const part=ids.slice(a,a+7),last=CLASSES[CLASSES.length-1];if(part.length<4&&last&&last.ph===pi)last.cards.push(...part);else CLASSES.push({ph:pi,cards:part})}});
   CLASSES.forEach((cl,n)=>{const cnt={};cl.cards.forEach(c=>{cnt[c.k]=(cnt[c.k]||0)+1;CMAP[c.id]=n});
-    cl.title=cl.cards.every(c=>c.k==="K")?["El abecedario","Deletrear tu nombre","Los números","La hora y los días","Colores, familia y edad"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:cl.cards.every(c=>c.k==="X")?["Lo que llevas haciendo: have + participio","Planes y futuro","Salud y farmacia","Ropa y tiendas"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:cl.cards.every(c=>c.k==="L")?["Cómo llegar a un sitio","Dar pasos: first, then, next","Contar tu día en orden","Pedir ayuda y aclarar","Transporte y compras","Planes y opiniones"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(k=>DECKS[k].replace(" · oído","")).join(" + ")})}
+    cl.title=cl.cards.every(c=>c.k==="Y")?["Piensa en inglés: etiqueta tu mundo","Piensa en inglés: cuando no sabes la palabra"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]||"Piensa en inglés: tus trucos":cl.cards.every(c=>c.k==="W")?["Pareja: reconciliarse y hablar claro","Amigos: quedar y ponerse al día","Padres e hijos: límites y pataletas","Bromear y vacilar","Ligar con educación","Mentiras, trampas y decir la verdad"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:cl.cards.every(c=>c.k==="K")?["El abecedario","Deletrear tu nombre","Los números","La hora y los días","Colores, familia y edad"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:cl.cards.every(c=>c.k==="X")?["Lo que llevas haciendo: have + participio","Planes y futuro","Salud y farmacia","Ropa y tiendas"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:cl.cards.every(c=>c.k==="L")?["Cómo llegar a un sitio","Dar pasos: first, then, next","Contar tu día en orden","Pedir ayuda y aclarar","Transporte y compras","Planes y opiniones"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(k=>DECKS[k].replace(" · oído","")).join(" + ")})}
 const graduated=id=>{const s=ST.cards[id];return !!(s&&s.s)};
 const classDone=k=>CLASSES[k].cards.every(c=>graduated(c.id));
 function curClass(){for(let k=0;k<CLASSES.length;k++)if(!classDone(k))return k;return CLASSES.length}
@@ -1444,7 +1506,7 @@ function pickType(c,st){const n=words(c).length,short=c.en.length<=42,r=(st.reps
   if(c.l)return(!st.s&&st.lrn!==2)||n<3?"hearMeaning":"hearOrder";
   if(!st.s)return st.lrn===2?(n>=3?"order":"gap"):"choice";
   if(st.s<6)return n>=3&&r?(r===2?"spot":"order"):"gap";
-  if(st.s<21)return r===0?"gap":r===1&&n>=3?"order":short?"type":"order";
+  if(st.s<21)return r===0?"gap":r===1&&n>=3?((st.reps||0)%2?"shadow":"order"):short?"type":"order";
   return r===0||!short?"speak":"type"}
 let L=null,IT=null,fbText="";
 function begin(cs,meta){if(!cs.length){toast("No hay nada pendiente ahora mismo.");return}
@@ -1514,7 +1576,7 @@ function head(kind,c,o){const x=$("ex");x.textContent="";if(L&&L.flow!=null)x.ap
 function footer(label,fn){const b=$("l-check");$("l-foot").hidden=!label;$("fb").hidden=true;if(!label)return b;b.textContent=label;b.disabled=!!fn.wait;b.onclick=fn;return b}
 function nextItem(){IT=L.items.shift();if(!IT)return L.flow!=null&&!L.scn&&sceneFor(L.flow)?classScene():finishLesson();$("l-prev").hidden=!L.prevC;$("l-prev").onclick=()=>{const c=L.prevC;if(!c)return;const b=sheet(c.en,pron(c.en)?"Suena: "+pron(c.en):"");b.append(el("p",null,c.es+(c.n?"  ·  "+c.n:"")));const pb=el("button","btn gh","Oírla otra vez");pb.style.marginTop="12px";pb.onclick=()=>say(c.en);b.append(pb,el("p","hs","Es la frase anterior. Cierra para seguir donde ibas."));say(c.en)};
   const done=L.n,tot=L.n+L.items.length+1;$("l-bar").style.width=(done/tot*100)+"%";$("l-combo").textContent=L.combo>=3?"🔥 "+L.combo:"";
-  const c=IT.c;({intro:exIntro,choice:exChoice,spot:exSpot,gap:exGap,hearGap:exGap,order:exOrder,type:exType,speak:exSpeak,echo:exSpeak,hearMeaning:exHearMeaning,hearOrder:exOrder,reply:exReply,replySay:exReply})[IT.t](c);
+  const c=IT.c;({intro:exIntro,choice:exChoice,spot:exSpot,shadow:exShadow,gap:exGap,hearGap:exGap,order:exOrder,type:exType,speak:exSpeak,echo:exSpeak,hearMeaning:exHearMeaning,hearOrder:exOrder,reply:exReply,replySay:exReply})[IT.t](c);
   document.querySelector(".lbody").scrollTop=0}
 function peek(c){const b=el("button","peek","¿Qué significa?"),w=el("div");w.style.textAlign="center";b.onclick=()=>b.replaceWith(el("p","sub",c.es+(c.n?"  ·  💡 "+c.n:"")));w.append(b);return w}
 function selfRate(x,c){x.append(el("p","big",c.en));x.append(M.imm!==0?peek(c):el("p","sub",c.es));say(c.en);const box=el("div","opts two");[["No me salió","bad"],["Me salió","ok"]].forEach(([t,r])=>{const b=el("button","opt",t);b.onclick=()=>answer(r,null,true);box.append(b)});x.append(box);footer(null,{})}
@@ -1536,8 +1598,15 @@ function breakEn(en){const w=en.split(" ");const tries=[];
   w.forEach((t,i)=>{const core=t.replace(/[.,!?]$/,""),pun=t.slice(core.length);for(const[a,b]of sw)if(core.toLowerCase()===a.toLowerCase())tries.push(()=>{const n=w.slice();const nw=/^[A-Z]/.test(core)?b.charAt(0).toUpperCase()+b.slice(1):b;if(nw)n[i]=nw+pun;else n.splice(i,1);return n.join(" ")})});
   if(w.length>=4)tries.push(()=>{const n=w.slice(),i=1+Math.floor(Math.random()*(w.length-3));[n[i],n[i+1]]=[n[i+1],n[i]];return n.join(" ")});
   const r=tries.length?tries[Math.floor(Math.random()*tries.length)]():null;return r&&norm(r)!==norm(en)?r:null}
-function exSpot(c){const bad=breakEn(c.en);if(!bad)return exChoice(c);const x=head("¿Cuál está bien escrita?",c,{q:c.es});
+function exSpot(c){const bad=c.k==="K"?null:breakEn(c.en);if(!bad)return exChoice(c);const x=head("¿Cuál está bien escrita?",c,{q:c.es});
   const pe=pron(c.en);optList(x,shuffle([c.en,bad]),c.en,ok=>answer(ok?"ok":"bad"))}
+
+function exShadow(c){const x=head("Shadowing: dilo a la vez que la voz",c,{q:c.es});
+  const big=el("p","big");big.append(posEl(c.en));x.append(big);const pe=pronEl(c.en);if(pe.style)pe.style.textAlign="center";x.append(pe);
+  x.append(el("p","sub","1) Escúchala. 2) Escúchala lenta. 3) Dila a la vez que la voz, con su ritmo y su melodía. 4) Dila tú solo y la app te escucha."));
+  const r=el("div","");r.style.cssText="text-align:center;display:flex;gap:8px;justify-content:center;flex-wrap:wrap";const mk=(t,f)=>{const b=el("button","play",t);b.onclick=f;r.append(b)};
+  mk("1 · Oír",()=>say(c.en));mk("2 · Lento",()=>say(c.en,0.7));mk("3 · A la vez",()=>{say(c.en,0.85)});x.append(r);
+  const go=()=>{answer("ok")};const fo=footer(null,{});sayCheck(x,c.en,()=>{answer("ok")})}
 function exChoice(c){const x=head("¿Cómo se dice en inglés?",c,{q:c.es});optList(x,shuffle(others(c,3,"en").map(o=>o.en).concat(c.en)),c.en,ok=>answer(ok?"ok":"bad"))}
 function exHearMeaning(c){const x=head("Escucha: ¿qué significa?",c,{audio:c.en});say(c.en,c.k==="N"?1:null,"airy",true);
   optList(x,shuffle(others(c,3,"es").map(o=>o.es).concat(c.es)),c.es,ok=>answer(ok?"ok":"bad"))}
@@ -1768,7 +1837,7 @@ const VOC=[["Comida","chicken=pollo;beef=ternera;pork=cerdo;lamb=cordero;shrimp=
 
 const TENSES=[["Presente simple", "Rutinas, hechos y cosas que son siempre así.", "Verbo tal cual. Con he, she, it se añade -s. Negación: don't / doesn't + verbo. Pregunta: Do / Does + sujeto + verbo.", "always, usually, every day, never", [["I work nights.", "Trabajo de noche."], ["She lives in Madrid.", "Ella vive en Madrid."], ["I don't drink coffee.", "No bebo café."], ["Do you work here?", "¿Trabajas aquí?"]]], ["Presente continuo", "Lo que está pasando ahora mismo, y planes ya cerrados.", "am / is / are + verbo acabado en -ing. Negación: I'm not, he isn't. Pregunta: Are you…?", "now, right now, today, tonight", [["I'm working right now.", "Estoy trabajando ahora mismo."], ["She's talking on the phone.", "Está hablando por teléfono."], ["I'm not listening.", "No estoy escuchando."], ["Are you coming tonight?", "¿Vienes esta noche?"]]], ["Pasado simple", "Algo que empezó y terminó en el pasado.", "Regulares: verbo + ed (worked). Irregulares: cambian (go → went). Negación: didn't + verbo sin cambiar. Pregunta: Did + sujeto + verbo sin cambiar.", "yesterday, last week, two days ago, in 2020", [["I worked yesterday.", "Trabajé ayer."], ["I went home early.", "Me fui a casa pronto."], ["I didn't see him.", "No lo vi."], ["Did you call her?", "¿La llamaste?"]]], ["Pasado continuo", "Lo que estaba pasando en un momento del pasado.", "was / were + verbo acabado en -ing. I, he, she, it → was. You, we, they → were.", "while, when, at that moment", [["I was sleeping when you called.", "Estaba durmiendo cuando llamaste."], ["They were waiting outside.", "Estaban esperando fuera."], ["I wasn't looking.", "No estaba mirando."], ["What were you doing?", "¿Qué estabas haciendo?"]]], ["Futuro", "Planes, predicciones y decisiones.", "going to + verbo: plan ya decidido. will ('ll) + verbo: decisión del momento, promesa o predicción. Negación de will: won't.", "tomorrow, next week, later, soon", [["I'm going to call him tomorrow.", "Voy a llamarle mañana."], ["I'll help you with that.", "Te ayudo con eso."], ["It won't take long.", "No va a tardar mucho."], ["Are you going to tell her?", "¿Se lo vas a decir?"]]], ["Present perfect (he hecho)", "Experiencias de tu vida y cosas que empezaron antes y llegan hasta hoy.", "have / has + participio (la tercera forma: gone, seen, worked). Contraído: I've, she's.", "ever, never, already, yet, just, for, since", [["I've been to London twice.", "He estado en Londres dos veces."], ["She's already left.", "Ya se ha ido."], ["I haven't finished yet.", "Todavía no he terminado."], ["Have you ever tried it?", "¿Lo has probado alguna vez?"]]], ["Llevo un tiempo… (perfect continuous)", "Algo que empezó antes y sigue ahora, con énfasis en cuánto dura.", "have / has been + verbo acabado en -ing.", "for two years, since Monday, all day, lately", [["I've been working here for two years.", "Llevo dos años trabajando aquí."], ["It's been raining all day.", "Lleva todo el día lloviendo."], ["I haven't been sleeping well.", "No estoy durmiendo bien últimamente."], ["How long have you been waiting?", "¿Cuánto llevas esperando?"]]], ["Past perfect (había hecho)", "Lo que ya había pasado antes de otro momento del pasado.", "had + participio. Contraído: I'd, she'd.", "already, before, by the time, never", [["I had already eaten when he arrived.", "Yo ya había comido cuando llegó."], ["She'd never seen snow before.", "Nunca había visto la nieve."], ["I hadn't noticed.", "No me había dado cuenta."], ["Had you met him before?", "¿Lo conocías de antes?"]]], ["Condicionales", "Hablar de lo que pasa, pasaría o habría pasado si…", "Real: If + presente, will. Imaginario: If + pasado, would. Imposible ya: If + had + participio, would have + participio.", "if, unless, I wish", [["If it rains, I'll stay home.", "Si llueve, me quedo en casa."], ["If I had time, I'd go with you.", "Si tuviera tiempo, iría contigo."], ["If I had known, I would have called.", "Si lo hubiera sabido, habría llamado."], ["I wish I spoke better English.", "Ojalá hablara mejor inglés."]]], ["Verbos modales", "Poder, deber, tener que y posibilidad.", "Modal + verbo sin «to» y sin cambios: can, could, should, must, might. Excepción: have to. No llevan -s ni do.", "can, could, should, must, have to, might", [["I can help you.", "Puedo ayudarte."], ["You should get some rest.", "Deberías descansar."], ["I have to go now.", "Tengo que irme ya."], ["It might rain later.", "Puede que llueva luego."]]], ["Pasiva", "Cuando importa lo que se hace, no quién lo hace.", "to be (en el tiempo que toque) + participio.", "by, already, being", [["The table is reserved.", "La mesa está reservada."], ["The order was sent yesterday.", "El pedido se envió ayer."], ["Your food is being prepared.", "Están preparando su comida."], ["It has been fixed.", "Ya está arreglado."]]]];
 const NOTAS_A=["El verbo to be. En inglés «ser» y «estar» son el mismo verbo: I'm, you're, he's, she's, we're, they're. Negación: I'm not. Para preguntar se le da la vuelta: Are you…? Y una ventaja: los adjetivos no tienen género ni plural. «ready» es listo, lista, listos y listas; quién es lo dice el sujeto (I, she, we).", "Have, want y need en presente. Para negar se usa don't: I don't have. Para preguntar, do delante: Do you have…?", "Presente simple: lo que haces siempre. Con he y she el verbo lleva -s: she comes. Preguntas con do: What do you do?", "Lo que pasa ahora mismo: am / is / are + verbo con -ing (I'm working). Y can para «poder»: I can, I can't, Can you…?", "El pasado. Regulares: se añade -ed (worked). Irregulares: cambian y hay que aprenderlos (go → went, have → had, tell → told). Para negar y preguntar: didn't y did, con el verbo sin cambiar.", "Pasado de to be: was para I, he, she, it; were para you, we, they. Y más irregulares: get → got, forget → forgot, do → did, buy → bought.", "El futuro. going to para planes decididos; will ('ll) para decidir en el momento o prometer; y el presente con -ing para lo que ya está quedado.", "Gustos y opinión: like + verbo con -ing. «Hay» se dice there is (una cosa) o there are (varias). I'd love to = me encantaría.", "Palabras para preguntar (how much, what time, why, whose) y obligación: have to = tener que; should = debería."];
-const DNOTE={"O":"Las primeras palabras: saludar, dar las gracias y pedir ayuda. Di cada una en voz alta varias veces, sin prisa.","S": "Frases de sala. Se pide con could y would porque suenan educados. Apréndelas enteras, como un bloque.", "C": "Esto es lo que te va a decir el cliente. El objetivo es entenderlo a la primera, a velocidad real.", "R": "Respuestas cortas que tienen que salir sin pensar. Aquí manda la rapidez, no la perfección.", "N": "Inglés real, con contracciones y palabras comidas. Es entrenamiento de oído.", "H": "Humor y trato cercano: lo que hace que un cliente vuelva.", "J": "Viajes: aeropuerto, hotel y transporte. Son frases fijas, siempre las mismas.", "B": "Conversación: hablar de ti, opinar y mantener la charla.", "G": "Guiar y ayudar: indicaciones claras y cortas.", "D": "Poner límites con calma: firme, educado y sin insultar.", "I": "Ingeniería: presentarte y explicar tu trabajo.", "Q": "Preguntas de entrevista. Lo primero es entenderlas a la primera.", "T": "Reuniones: dar el estado, los plazos y los problemas.", "P": "Giros y phrasal verbs. No se traducen palabra por palabra: se aprenden enteros.", "V": "Opinar y argumentar. Aquí entran I've… (present perfect), If I had… (condicional) y should have…", "Z": "Matices: ironía, tacto y registro formal.", "A": "La base: los verbos de cada día."};
+const DNOTE={"Y":"Aquí no aprendes frases sueltas: aprendes a PENSAR en inglés. Lee cada truco y practícalo hoy mismo, aunque sea cinco minutos. La idea es no pasar por el español: une la palabra con la cosa, con la imagen y con la acción.","W":"Inglés de la vida real: pareja, amigos, niños, bromas, ligar y decir la verdad. Son frases que se usan de verdad. Dilas con la emoción que tienen: no suenan igual en serio que de broma.","O":"Las primeras palabras: saludar, dar las gracias y pedir ayuda. Di cada una en voz alta varias veces, sin prisa.","S": "Frases de sala. Se pide con could y would porque suenan educados. Apréndelas enteras, como un bloque.", "C": "Esto es lo que te va a decir el cliente. El objetivo es entenderlo a la primera, a velocidad real.", "R": "Respuestas cortas que tienen que salir sin pensar. Aquí manda la rapidez, no la perfección.", "N": "Inglés real, con contracciones y palabras comidas. Es entrenamiento de oído.", "H": "Humor y trato cercano: lo que hace que un cliente vuelva.", "J": "Viajes: aeropuerto, hotel y transporte. Son frases fijas, siempre las mismas.", "B": "Conversación: hablar de ti, opinar y mantener la charla.", "G": "Guiar y ayudar: indicaciones claras y cortas.", "D": "Poner límites con calma: firme, educado y sin insultar.", "I": "Ingeniería: presentarte y explicar tu trabajo.", "Q": "Preguntas de entrevista. Lo primero es entenderlas a la primera.", "T": "Reuniones: dar el estado, los plazos y los problemas.", "P": "Giros y phrasal verbs. No se traducen palabra por palabra: se aprenden enteros.", "V": "Opinar y argumentar. Aquí entran I've… (present perfect), If I had… (condicional) y should have…", "Z": "Matices: ironía, tacto y registro formal.", "A": "La base: los verbos de cada día."};
 const FAM=[["No cambian nunca", "Las tres formas son iguales. Solo el contexto (yesterday, already) te dice el tiempo.", ["put put put", "cut cut cut", "hit hit hit", "let let let", "cost cost cost", "shut shut shut", "hurt hurt hurt", "set set set"]], ["Acaban en -ought o -aught", "Pasado y participio son iguales y suenan «ot».", ["buy bought bought", "bring brought brought", "think thought thought", "catch caught caught", "teach taught taught", "fight fought fought"]], ["Cambian la vocal: i, a, u", "Presente con i, pasado con a, participio con u.", ["sing sang sung", "drink drank drunk", "swim swam swum", "ring rang rung", "begin began begun"]], ["Acaban en -t o -d", "Pasado y participio iguales, con el final más corto y seco.", ["send sent sent", "spend spent spent", "build built built", "lend lent lent", "feel felt felt", "keep kept kept", "sleep slept slept", "leave left left", "meet met met", "lose lost lost"]], ["El participio acaba en -en", "Tres formas distintas; la tercera termina en -en.", ["eat ate eaten", "write wrote written", "speak spoke spoken", "break broke broken", "choose chose chosen", "forget forgot forgotten", "give gave given", "take took taken", "drive drove driven"]], ["Con ow, ew, own", "Presente en -ow, pasado en -ew, participio en -own.", ["know knew known", "grow grew grown", "throw threw thrown", "fly flew flown", "draw drew drawn"]], ["Los rebeldes", "Son los más usados y no siguen familia. Se aprenden sueltos, de tres en tres.", ["be was been", "go went gone", "do did done", "have had had", "see saw seen", "make made made", "say said said", "get got gotten", "come came come", "run ran run"]]];
 function renderFam(){const box=$("fam-box");if(box.firstChild)return;FAM.forEach(([t,d,vs])=>{const det=el("details");det.style.marginTop="10px";const sm=el("summary",null,t+" · "+vs.length);sm.style.cssText="font-weight:800;cursor:pointer";det.append(sm,el("p","hs",d));
     vs.forEach(v=>{const a=v.split(" "),r=el("div","vr"),b=el("button","play","Oír"),dd=el("div");b.onclick=()=>say(a.join(". "),0.8);dd.append(el("b",null,a.join(" · ")),el("small",null,(VES[a[0]]||"")+" · toca para ver todos sus tiempos"));dd.style.cursor="pointer";dd.onclick=()=>{$("lx-v").value=a[0];showVerb(a[0]);$("lx-out").scrollIntoView({block:"center",behavior:"smooth"})};r.append(b,dd);det.append(r)});box.append(det)})}
@@ -1779,12 +1848,31 @@ function renderTenses(){const tg=$("tn-th");if(!tg.firstChild)TENSES.forEach((t,
   box.append(el("div","lbl","Ejemplos"));box.lastChild.style.marginTop="12px";T[4].forEach(([en,es])=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(en);d.append(el("b",null,en),pronEl(en),el("small",null,es));r.append(b,d);box.append(r)});
   const add=el("button","btn gh","Meter estos ejemplos en mi repaso");add.style.marginTop="14px";add.onclick=()=>{const n=addMany(T[4].map(([en,es])=>[es,en,T[0]]));toast(n?n+" ejemplos añadidos a tu repaso.":"Ya los tienes en tu repaso.")};box.append(add)}
 function paraQue(t){const m=[[/^Di que /,"Para decir que "],[/^Di /,"Para decir "],[/^Pregunta /,"Para preguntar "],[/^Pide /,"Para pedir "],[/^Pídele /,"Para pedirle "],[/^Ofrécete a /,"Para ofrecerte a "],[/^Despídete /,"Para despedirte "],[/^Propón /,"Para proponer "],[/^Avisa de /,"Para avisar de "]];for(const[r,x]of m)if(r.test(t))return t.replace(r,x);return t}
+
+/* ---------- colores de gramática: verbo, sustantivo, adjetivo (solo se colorea lo que el diccionario conoce) ---------- */
+const POSV=new Set(),POSN=new Set(),POSA=new Set(),POSF=new Set("a an the i you he she it we they me him her us them my your his its our their this that these those and or but so because if when while to of in on at for with from about into out up down over under after before by as not no yes do does did is are am was were be been being have has had can could will would should must may might shall there here what who where why how which whose all some any one two three very too more most much many".split(" "));
+(function(){
+ const B="get take go see say make give know think look want need help work call leave speak put let check meet start walk eat try pay wait open send show bring enjoy fix pick stay write catch arrive hear love hate drink live come follow run decide cook find learn tell skip update sit translate break push review close ask finish forget buy change play watch turn wake choose grab return fit feel hurt hold exchange declare delay recommend share prefer complain listen realize solve schedule suggest blame report appreciate agree understand repeat mean miss spell lose cheat lie swear yell scream mess kidding explain count cover stop breathe drive rest sleep pass reply answer introduce invite order book rent visit travel cross arrive wash clean cut add press hit hang disagree argue convince believe trust wish hope pretend promise remember rain".split(" ");
+ const IRR={go:"went gone goes going",get:"got gotten gets getting",take:"took taken takes taking",see:"saw seen sees seeing",say:"said says saying",make:"made makes making",give:"gave given gives giving",know:"knew known knows knowing",think:"thought thinks thinking",come:"came comes coming",buy:"bought buys buying",find:"found finds finding",tell:"told tells telling",eat:"ate eaten eats eating",run:"ran runs running",speak:"spoke spoken speaks speaking",write:"wrote written writes writing",forget:"forgot forgotten forgets forgetting",leave:"left leaves leaving",meet:"met meets meeting",pay:"paid pays paying",send:"sent sends sending",bring:"brought brings bringing",hold:"held holds holding",feel:"felt feels feeling",hear:"heard hears hearing",lose:"lost loses losing",catch:"caught catches catching",sit:"sat sits sitting",wake:"woke woken wakes waking",choose:"chose chosen chooses choosing",put:"puts putting",let:"lets letting",hit:"hits hitting",cut:"cuts cutting",stop:"stops stopped stopping",swear:"swore sworn swears swearing",break:"broke broken breaks breaking",drive:"drove driven drives driving",sleep:"slept sleeps sleeping",do:"",have:"",be:""};
+ B.forEach(v=>{POSV.add(v);const ir=IRR[v];if(ir){ir.split(" ").filter(Boolean).forEach(f=>POSV.add(f))}else{const e=/e$/.test(v);POSV.add(/(s|x|ch|sh)$/.test(v)?v+"es":/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ies":v+"s");POSV.add(e?v+"d":/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ied":v+"ed");POSV.add(e&&!/ee$/.test(v)?v.slice(0,-1)+"ing":v+"ing")}});
+ "time way idea name years minutes reservation bank ticket card point friday corner evening dinner airport downtown weekend coffee week doctor morning flight trip metro question night problem order menu people code team test number pharmacy window friend rain nuts afternoon mouth boss story days dish meal kitchen mistake table engineer report issue speed approach course letter phone station light foot app confirmation shower lunch bed bus train size opinion gym headache cold room hotel gate bag bags shoes laptop backpack vacation baggage suitcase address money wallet voice tone trouble business police line exit city food bread game ear nail salt power disaster budget page timeline patio steak salad dessert receipt bar bill family hand developer position platform data email deadline process battery form piece cake clue case fingers system choice taste age house cheese accent tourist context screen cause password access midnight meeting breath try door mother sister brother brothers husband wife birthday smile drink bed night party number number date tomorrow today monday tuesday saturday sunday lie truth rules rule game kids kid child children parents".split(" ").forEach(w=>POSN.add(w));
+ "good deep sure sorry different great ready last free old expensive late early new big nice hard whole same hot easy fast quick short busy tired fair full rare medium popular friendly honest industrial available comfortable responsible eager mild perfect amazing common nearest smaller black red white blue green allergic hungry delayed spicy calm wrong missing okay hilarious mad upset angry grounded true sweet funny kind bad worst best cheap small long little important difficult".split(" ").forEach(w=>POSA.add(w));
+})();
+const POSD=new Set("a an the my your his her its our their this that some any every no".split(" "));
+const POSPART=new Set("gone done seen been had got gotten taken given known eaten written spoken broken chosen woken left lost met paid sent told made said found bought thought".split(" "));
+function posTag(words){return words.map((raw,i)=>{const w=raw.toLowerCase().replace(/[^a-z']/g,"");if(!w)return"";const nx=words[i+1]?words[i+1].toLowerCase().replace(/[^a-z']/g,""):"";
+ if(w==="left"&&/^turn/i.test(words[i-1]||""))return"";if(w==="like")return/^(i|you|we|they|he|she|really|don't|doesn't|would|do)$/.test((words[i-1]||"").toLowerCase().replace(/[^a-z']/g,""))?"v":"";
+ if(w==="have"||w==="has"||w==="had")return/^(just|already|never|ever|been|to)$/.test(nx)||POSPART.has(nx)||/(ed|en)$/.test(nx)&&POSV.has(nx)?"":"v";
+ if(POSF.has(w))return"";const pv=words[i-1]?words[i-1].toLowerCase().replace(/[^a-z']/g,""):"",isV=POSV.has(w),isN=POSN.has(w),isA=POSA.has(w);
+ if(isV&&isN)return POSD.has(pv)||POSA.has(pv)||/^(.*s)$/.test(pv)&&POSN.has(pv)?"n":/^(to|i|you|we|they|he|she|it|can|could|will|would|should|must|don't|doesn't|didn't|please|let's|never|always|just)$/.test(pv)||!pv?"v":"n";
+ if(isA&&isN)return POSD.has(pv)?"n":"a";if(isV)return"v";if(isN)return"n";if(isA)return"a";return""})}
+function posEl(text,tag){const f=el(tag||"span");const toks=String(text).split(/(\s+)/),ws=toks.filter(t=>t.trim()),tg=posTag(ws);let k=0;toks.forEach(t=>{if(!t.trim()){f.append(document.createTextNode(t));return}const c=tg[k++];if(c){const sp=el("span","pos-"+c,t);f.append(sp)}else f.append(document.createTextNode(t))});return f}
 function materia(k,go){const cl=CLASSES[k],cnt={};cl.cards.forEach(c=>cnt[c.k]=(cnt[c.k]||0)+1);const dk=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
   const k1=k-CLASSES.findIndex(c=>c.ph===cl.ph),note=PHASES[cl.ph].lv==="A1"&&NOTAS_A[k1]?NOTAS_A[k1]:DNOTE[dk]||"";L=null;IT=null;$("lesson").hidden=false;document.body.style.overflow="hidden";$("fb").hidden=true;$("l-bar").style.width="0%";$("l-combo").textContent="";
   $("l-prev").hidden=true;const x=$("ex");x.textContent="";x.append(stepTag("exp",k),el("div","kind","Clase "+(k+1)+" · "+PHASES[cl.ph].t),el("h2",null,cl.title));
   if(note){const n=el("div","add");n.style.marginTop="12px";n.append(el("div","lbl","Lo que vas a aprender"),el("p",null,note));x.append(n)}
-  x.append(el("div","lbl","Las "+cl.cards.length+" frases de hoy"));x.lastChild.style.marginTop="16px";
-  cl.cards.forEach(c=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(c.en);d.append(el("b",null,c.en),pronEl(c.en),el("small",null,c.tr||c.k==="R"||c.l?c.es:paraQue(c.es)));if(c.tr&&c.n)d.append(el("small",null,"💡 "+c.n));r.append(b,d);x.append(r)});
+  x.append(el("div","lbl","Las "+cl.cards.length+" frases de hoy"));x.lastChild.style.marginTop="16px";{const lg=el("p","hs");lg.innerHTML='Colores: <span class="pos-v">verbo</span> · <span class="pos-n">sustantivo</span> · <span class="pos-a">adjetivo</span>';x.append(lg)}
+  cl.cards.forEach(c=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(c.en);d.append(posEl(c.en,"b"),pronEl(c.en),el("small",null,c.tr||c.k==="R"||c.l?c.es:paraQue(c.es)));if(c.tr&&c.n)d.append(el("small",null,"💡 "+c.n));r.append(b,d);x.append(r)});
   x.append(el("p","hs","Óyelas una vez. Después las dices tú y la app comprueba que se te entiende; luego los ejercicios"+(sceneFor(k)?", una escena":"")+" y el tutor."));
   footer("Paso 2 · Oírlas y repetirlas",go)}
 
