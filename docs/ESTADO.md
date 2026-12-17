@@ -43,3 +43,6 @@ Un solo archivo `index.html` (HTML+CSS+JS), `sw.js` (copia sin conexión y aviso
 
 ## 17-dic · Ejercicio nuevo «¿Cuál está bien escrita?»
 Inspirado en la dinámica de Wall Street English (dos respuestas casi iguales, una con errores). Se genera solo desde cada frase (`breakEn` cambia is/are, a/an, I/me, orden de palabras). Sale en la práctica de frases de 3+ palabras. Pendiente adaptar: resultado de clase con puntuación y «Continuar/Repetir», autoevaluación 1-4 por objetivo, preguntas «What about you?» con tus datos, y modelos Encounter cuando los pase.
+
+## 17-dic · Encuentros (a partir de los cue cards de Wall Street English)
+Estructura aprendida de 20 PDFs de cue cards (Encounters 18 a 59): hablar en pareja con tarjetas A/B, preguntas abiertas, role-plays de situación (teléfono, tienda, farmacia, cómo llegar, entrevista, ordenador) y ejercicios de gramática oral (unir frases con who/which, «qué pasó y qué pasa ahora»). No se copian sus textos: los 12 escenarios del tutor «Encuentros» son originales. Los PDFs NO están en el repo (material de terceros). Pendiente: ejercicios de unir frases con who/which y tarjetas A/B con tus datos.

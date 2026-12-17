@@ -222,7 +222,7 @@ html,body{overflow-x:hidden;max-width:100%}select,input,textarea{max-width:100%}
 <style>
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tags button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-size:15px;font-weight:800}
-.tags button[aria-pressed="true"]{border-color:var(--pri);background:var(--tint);color:var(--pri)}
+.tags button[hidden]{display:none}.tags button[aria-pressed="true"]{border-color:var(--pri);background:var(--tint);color:var(--pri)}
 .fix{margin-top:8px;border-left:4px solid var(--sun);padding:2px 0 2px 10px;font-size:15px}
 .fix b{color:var(--ok)}.fix s{color:var(--bad)}.fix i{color:var(--mute);display:block}
 .sayf{display:flex;gap:8px;margin-top:14px}.sayf textarea{flex:1;min-width:0;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 12px;resize:none}
@@ -1149,7 +1149,19 @@ const TUTOR=[
 {id:"libre",t:"Charla libre",p:"You are a friendly colleague chatting about everyday life, work and plans."},
 {id:"broma",t:"Bromear con un cliente",p:"You are a chatty, funny tourist at a bar in Madrid who loves small talk and gentle teasing. The learner is the waiter. Joke around and see if the learner can banter back."},
 {id:"guiar",t:"Guiar a un turista",p:"You are a lost tourist in Madrid asking the learner for directions, local tips and how things work here."},
-{id:"reunion",t:"Reunión técnica",p:"You are a senior engineer running a project meeting. Ask the learner, a junior SAP developer, for a status update, question the estimate and ask them to justify a technical decision."}
+{id:"reunion",t:"Reunión técnica",p:"You are a senior engineer running a project meeting. Ask the learner, a junior SAP developer, for a status update, question the estimate and ask them to justify a technical decision."},
+{id:"e_tel",t:"Encuentro: invitar por teléfono",p:"Role-play as the learner's friend. You phone the learner to invite them to something this weekend (a concert, a dinner or a trip). The learner must accept or politely decline and suggest another plan. Keep your turns short, like a real call, and wait for their answer each time."},
+{id:"e_dev",t:"Encuentro: devolver algo en una tienda",p:"You are a shop assistant in a clothes or electronics store. The learner wants to return something that does not work or does not fit. Ask what the problem is, ask for the receipt, and offer a refund or an exchange. Ask one short question at a time."},
+{id:"e_farm",t:"Encuentro: farmacia y consejos",p:"You are a pharmacist. The learner describes a minor health problem such as a cold, a headache or a sore back. Ask a few questions, recommend something using 'you should' and 'you shouldn't', and mention one side effect. Keep it simple and friendly."},
+{id:"e_dir",t:"Encuentro: cómo llegar a un sitio",p:"You are a visitor in the learner's neighborhood. Ask the learner how to get to three different places (a bank, a metro station, a pharmacy). Check you understood by repeating the directions back, and ask one follow-up each time."},
+{id:"e_tv",t:"Encuentro: series, libros y películas",p:"You are a classmate. Take turns with the learner talking about TV shows, a book and a movie: characters, setting, genre and whether you would recommend it. Ask one question, answer one, and keep the turns balanced."},
+{id:"e_prefs",t:"Encuentro: preferencias y razones",p:"You are a classmate. Give the learner pairs of options (working in an office or outdoors, city or countryside, cooking or eating out). They choose one and must explain why. Challenge a reason politely and ask 'why?' once per pair."},
+{id:"e_pers",t:"Encuentro: describir a una persona",p:"You are a classmate. Ask the learner to describe a person: a family member, a friend and a famous person. Ask about appearance, personality and what that person likes doing. React naturally and ask one follow-up."},
+{id:"e_hr",t:"Encuentro: entrevista de oficina",p:"The learner is the candidate for an office assistant job and you are the HR interviewer. Ask about previous jobs, strengths, a difficult situation and availability. Ask for the name of a previous boss as a reference. Finish by asking if they have questions."},
+{id:"e_pc",t:"Encuentro: problema con el ordenador",p:"You are a friend whose laptop or phone has a problem. Ask the learner to help you: explain what is wrong, ask what to do and ask them to come and fix it. The learner must give instructions and make suggestions."},
+{id:"e_esc",t:"Encuentro: recuerdos del colegio",p:"You are a classmate. Ask the learner about their school years: favorite and least favorite subjects, a teacher they remember, and what they would change. Use the past simple and 'used to'. One question at a time."},
+{id:"e_gen",t:"Encuentro: opinar y dar la razón",p:"You are a classmate. Say a general statement (for example 'Children learn faster than adults' or 'Healthy food is expensive'). The learner says whether they agree and gives a reason or an example. Then you disagree a little and let them respond."},
+{id:"e_ayer",t:"Encuentro: qué pasó y qué pasa ahora",p:"You are a classmate. Tell the learner a short thing that just happened (for example 'She just bought a new bike') and ask 'and now...?'. They must say what is happening now as a result, using the present perfect or the present continuous. Give five of these, one by one."}
 ];
 
 /* ---------- utilidades ---------- */
@@ -1749,7 +1761,8 @@ const gnorm=t=>String(t).toLowerCase().replace(/[^a-z' ]/g,"").replace(/\s+/g," 
 function goalsShow(){const g=$("tu-goals"),box=$("tu-gl");box.textContent="";if(tsc.id!=="clase"){g.hidden=true;return}const L2=learned();g.hidden=!L2.length;L2.forEach(en=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(en);r.dataset.k=gnorm(en);d.append(el("b",null,en),pronEl(en));r.append(b,d);box.append(r)})}
 function goalsCheck(text){const t=gnorm(text);[...$("tu-gl").children].forEach(r=>{if(r.dataset.k&&t.includes(r.dataset.k)&&!r.dataset.ok){r.dataset.ok=1;r.querySelector("b").textContent="✓ "+r.querySelector("b").textContent;r.style.opacity=".6"}})}
 function tutorGate(){try{if(document.activeElement!==$("tu-notes"))$("tu-notes").value=M.notes||""}catch(e){}const lock=curClass()<1;$("tu-lock").hidden=!lock;for(const id of ["tu-tags","tu-start"])$(id).hidden=lock;const l=$("tu-lvl").closest("label");if(l)l.hidden=lock;if(!lock){const n=curClass();$("tu-tags").firstChild.textContent="Práctica de mi clase "+(TCLS!=null?TCLS+1:n)}}
-TUTOR.forEach((s,i)=>{const b=el("button",null,s.t);b.setAttribute("aria-pressed",i?"false":"true");b.onclick=()=>{tsc=s;$("tu-tags").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))};$("tu-tags").append(b)});
+TUTOR.forEach((s,i)=>{const b=el("button",null,s.t);b.setAttribute("aria-pressed",i?"false":"true");b.onclick=()=>{tsc=s;$("tu-tags").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"))};if(s.id.startsWith("e_")){b.hidden=true;b.dataset.enc=1;b.textContent=s.t.replace("Encuentro: ","")}$("tu-tags").append(b)});
+{const tg=el("button",null,"Encuentros (hablar en pareja) ▾");tg.setAttribute("aria-pressed","false");tg.onclick=()=>{const q=[...$("tu-tags").querySelectorAll("[data-enc]")],o=q[0].hidden;q.forEach(x=>x.hidden=!o);tg.textContent=o?"Encuentros ▴":"Encuentros (hablar en pareja) ▾"};$("tu-tags").append(tg)}
 function bubble(who,text){const d=el("div","ln "+(who==="Y"?"y":"g"));d.append(el("div","who",who==="Y"?"Tú":"Tutor"),el("p","e",text));if(who==="Y")try{goalsCheck(text)}catch(e){}$("tu-log").append(d);d.scrollIntoView({block:"nearest",behavior:"smooth"});return d}
 async function tutorTurn(){if(!brain()){toast(SOLO?"Falta la clave de Gemini: pégala arriba y pulsa Guardar.":"El tutor necesita la app abierta dentro de Claude con tu sesión.");return}
   busy=true;$("tu-send").disabled=true;const wait=bubble("G","…");
