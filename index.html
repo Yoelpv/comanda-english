@@ -472,9 +472,53 @@ nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filt
 <script>
 "use strict";
 /* ---------- contenido. Los ids salen de la letra del tema + posición: añade siempre al final, nunca reordenes ---------- */
-const DECKS={O:"Primeros pasos",J:"Viajes",D:"Discusiones y límites",A:"Verbos y tiempos",V:"Opinar y argumentar",Z:"Matices de nativo",S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
+const DECKS={O:"Primeros pasos",J:"Viajes",D:"Discusiones y límites",A:"Verbos y tiempos",V:"Opinar y argumentar",Z:"Matices de nativo",S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",L:"Vida diaria",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
 const LISTEN={C:1,Q:1,N:1};
 const RAW={
+ L:[
+["¿Perdone, cómo llego a la estación?","Excuse me, how do I get to the station?"],
+["Sigue recto.","Go straight ahead.","«Straight» = recto. «Go straight» también se dice «keep going»."],
+["Gira a la izquierda en la esquina.","Turn left at the corner."],
+["Gira a la derecha en el semáforo.","Turn right at the traffic light."],
+["Está al lado del banco.","It's next to the bank."],
+["Está a unos cinco minutos andando.","It's about five minutes on foot."],
+["No tiene pérdida.","You can't miss it."],
+["Primero, abres la aplicación.","First, you open the app."],
+["Luego eliges tu asiento.","Then you choose your seat."],
+["Después, pagas en línea.","After that, you pay online."],
+["A continuación, esperas la confirmación.","Next, you wait for the confirmation.","«Next» = lo siguiente que hay que hacer."],
+["Por último, recibes tu billete.","Finally, you get your ticket."],
+["Antes de salir, mira la hora.","Before you leave, check the time."],
+["Cuando llegues, llámame.","When you arrive, call me."],
+["Me despierto a las siete.","I wake up at seven."],
+["Primero, me doy una ducha.","First, I take a shower."],
+["Luego desayuno.","Then I have breakfast."],
+["Después, voy al trabajo.","After that, I go to work."],
+["A mediodía como con mis compañeros.","At lunch, I eat with my coworkers."],
+["Por la noche preparo la cena.","In the evening, I cook dinner."],
+["Por último, me acuesto sobre las once.","Finally, I go to bed around eleven."],
+["¿Me puedes ayudar con esto?","Can you help me with this?"],
+["¿Podría repetirlo, por favor?","Could you repeat that, please?"],
+["¿Qué significa eso?","What does that mean?"],
+["¿Cómo se dice esto en inglés?","How do you say this in English?"],
+["¿Me lo puedes escribir?","Can you write it down?"],
+["Perdona, no lo he entendido.","Sorry, I didn't catch that."],
+["¿Sabes dónde está la farmacia más cercana?","Do you know where the nearest pharmacy is?"],
+["¿Qué autobús va al aeropuerto?","Which bus goes to the airport?"],
+["¿Cuánto cuesta un billete al centro?","How much is a ticket to downtown?"],
+["¿Este tren va al aeropuerto?","Does this train go to the airport?"],
+["Quiero un billete de ida.","I'd like a one-way ticket."],
+["¿Lo tiene en una talla más pequeña?","Do you have this in a smaller size?"],
+["¿Cuánto es?","How much is it?"],
+["¿Puedo pagar con tarjeta?","Can I pay by card?"],
+["¿Qué haces este fin de semana?","What are you doing this weekend?"],
+["¿Quieres tomar un café?","Do you want to grab a coffee?"],
+["Estoy libre el sábado.","I'm free on Saturday."],
+["¿Y si quedamos a las seis?","How about we meet at six?"],
+["¿Qué te parece esto?","What do you think about this?"],
+["En mi opinión, es buena idea.","In my opinion, it's a good idea."],
+["No estoy seguro, déjame pensarlo.","I'm not sure, let me think about it."],
+],
  O:[
 ["Saluda", "Hello!"],
 ["Da los buenos días", "Good morning."],
@@ -1180,7 +1224,7 @@ let toastT;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;c
 
 /* ---------- imagen de cada frase: un emoji elegido por lo que dice ---------- */
 const PICS=[[/water|sparkling/,"💧"],[/wine|grapes/,"🍷"],[/beer|on tap/,"🍺"],[/coffee|dessert/,"☕"],[/steak|rare|medium/,"🥩"],[/octopus/,"🐙"],[/sea bass|salmon|shellfish/,"🐟"],[/soup/,"🍲"],[/bread/,"🍞"],[/fries|salad|sides/,"🍟"],[/pork|peppers/,"🫑"],[/spicy/,"🌶️"],[/nuts|allerg/,"🥜"],[/gluten|dairy/,"🌾"],[/vegetables/,"🥦"],[/tapas|sharing|share/,"🍢"],[/check|bill|pay|cash|card|fifty|change|afford/,"💳"],[/receipt/,"🧾"],[/tip/,"💶"],[/menu/,"📖"],[/kitchen/,"👨‍🍳"],[/plate|hot\b/,"🍽️"],[/restroom/,"🚻"],[/phone|call\b|breaking up/,"📞"],[/photo|cheese/,"📸"],[/cheers|on the house|on me/,"🥂"],[/pouring|rain/,"🌧️"],[/hot out|boiling/,"☀️"],[/soccer/,"⚽"],[/metro|get off/,"🚇"],[/walk|straight|lost|miss it|way/,"🧭"],[/pharmacy/,"💊"],[/ambulance|sit down/,"🚑"],[/translate|english|spanish|accent|say that|slowly|catch/,"🗣️"],[/screen|meeting|call it a day/,"🖥️"],[/deadline|friday|tomorrow|days/,"📅"],[/data|numbers|number/,"📊"],[/code|review|api/,"💻"],[/deploy|production|system|fix/,"🚀"],[/email|touch/,"✉️"],[/idea|approach/,"💡"],[/battery/,"🔋"],[/form|write/,"📝"],[/friend|team|coworkers|hand/,"🤝"],[/worn out|swamped|overslept/,"😮‍💨"],[/family|miss/,"👨‍👩‍👧"],[/think|sure|clue|bell|mean/,"🤔"],[/position|job|start|salary|weakness|living/,"💼"],[/engineer|platform|built|process|bottleneck/,"🛠️"],[/bank/,"🏦"],[/kidding|messing|good one|finest/,"😄"],[/sorry|mistake|my bad|on me\./,"🙏"],[/wait|minute|hurry|rush|time/,"⏳"],[/welcome|evening|night|trip|visiting|madrid/,"👋"],[/reservation|table|sit/,"🪑"],[/starving|spot|good here|recommend|tasting|meal/,"😋"],[/window|door/,"🪟"],[/weekend|late|get up/,"🛋️"]];
-const DPIC={O:"👋",J:"✈️",D:"🛡️",A:"🔤",V:"🗣️",Z:"🎩",S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",T:"🖥️",R:"⚡",M:"⭐"};
+const DPIC={O:"👋",J:"✈️",D:"🛡️",A:"🔤",V:"🗣️",Z:"🎩",S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",L:"🗺️",T:"🖥️",R:"⚡",M:"⭐"};
 function pic(c){if(c.p)return c.p;const t=c.en.toLowerCase();for(const[r,e]of PICS)if(r.test(t))return c.p=e;return c.p=DPIC[c.k]||"💬"}
 
 /* ---------- estado y guardado ---------- */
@@ -1236,18 +1280,18 @@ function nextState(st0,g,now){const st=Object.assign({reps:0,lap:0},st0);let rq=
 const PHASES=[
  {lv:"A0",t:"Nivel 0 · Primeros pasos",d:"Saludar, dar las gracias y pedir ayuda",q:{O:99},p:["O"]},
  {lv:"A1",t:"Nivel A1 · Base",d:"Los verbos de cada día en presente, pasado y futuro",q:{A:99},p:["A"]},
- {lv:"A2",t:"Nivel A2 · Sala",d:"Atender una mesa entera sin bloquearte",q:{S:48,C:30,R:16,N:16,H:10,J:99},p:["S","C","S","R","J","S","N","C","H"]},
+ {lv:"A2",f:["L"],t:"Nivel A2 · Sala",d:"Atender una mesa entera sin bloquearte",q:{L:42,S:48,C:30,R:16,N:16,H:10,J:99},p:["L","S","C","S","R","J","S","N","C","H"]},
  {lv:"B1",t:"Nivel B1 · Conversación",d:"Charlar, responder rápido y guiar a otros",q:{B:32,R:99,H:99,G:28,D:99},p:["B","R","G","D","B","H","G"]},
  {lv:"B1+",t:"Nivel B1+ · Ingeniería",d:"Presentarte, entrevistas y reuniones",q:{I:26,Q:8,T:30},p:["I","T","I","Q","T"]},
  {lv:"B2",t:"Nivel B2 · Inglés de nativo",d:"Giros, frases hechas y oído real",q:{N:99,P:36,V:99},p:["P","N","V"]},
  {lv:"C1",t:"Nivel C1 · Matices",d:"Ironía, tacto, registro formal y frases de nativo culto",q:{Z:99},p:["Z"]}];
 let CLASSES=[],CMAP={};
 function buildCourse(){CLASSES=[];CMAP={};const pos={};
-  PHASES.forEach((ph,pi)=>{const left=Object.assign({},ph.q),ids=[];let i=0;const can=k=>left[k]>0&&(pos[k]||0)<(BYK[k]||[]).length;
+  PHASES.forEach((ph,pi)=>{const left=Object.assign({},ph.q),ids=[];let i=0;(ph.f||[]).forEach(k=>{while(left[k]>0&&(pos[k]||0)<(BYK[k]||[]).length){ids.push(BYK[k][pos[k]||0]);pos[k]=(pos[k]||0)+1;left[k]--}});const can=k=>left[k]>0&&(pos[k]||0)<(BYK[k]||[]).length;
     while(ph.p.some(can)){const k=ph.p[i++%ph.p.length];if(can(k)){const j=pos[k]||0;ids.push(BYK[k][j]);pos[k]=j+1;left[k]--}}
     for(let a=0;a<ids.length;a+=7){const part=ids.slice(a,a+7),last=CLASSES[CLASSES.length-1];if(part.length<4&&last&&last.ph===pi)last.cards.push(...part);else CLASSES.push({ph:pi,cards:part})}});
   CLASSES.forEach((cl,n)=>{const cnt={};cl.cards.forEach(c=>{cnt[c.k]=(cnt[c.k]||0)+1;CMAP[c.id]=n});
-    cl.title=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(k=>DECKS[k].replace(" · oído","")).join(" + ")})}
+    cl.title=cl.cards.every(c=>c.k==="L")?["Cómo llegar a un sitio","Dar pasos: first, then, next","Contar tu día en orden","Pedir ayuda y aclarar","Transporte y compras","Planes y opiniones"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(k=>DECKS[k].replace(" · oído","")).join(" + ")})}
 const graduated=id=>{const s=ST.cards[id];return !!(s&&s.s)};
 const classDone=k=>CLASSES[k].cards.every(c=>graduated(c.id));
 function curClass(){for(let k=0;k<CLASSES.length;k++)if(!classDone(k))return k;return CLASSES.length}
