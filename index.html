@@ -462,6 +462,7 @@ nav a{padding:9px 1px 12px;text-align:center;font-size:13px;font-weight:800;colo
 nav span{display:block;font-size:22px;line-height:1.2;filter:grayscale(1);opacity:.6}
 nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filter:none;opacity:1}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;max-width:88vw;text-align:center;z-index:30}
+#say{display:none}#v-inicio .ding{width:72px;height:72px}#sline:empty{display:none}
 </style>
 <nav aria-label="Secciones"><div>
   <a href="#inicio"><span aria-hidden="true">🏠</span>Hoy</a><a href="#plan"><span aria-hidden="true">📚</span>Curso</a><a href="#tutor"><span aria-hidden="true">💬</span>Tutor</a>
@@ -1162,6 +1163,9 @@ const TUTOR=[
 {id:"e_pc",t:"Encuentro: problema con el ordenador",p:"You are a friend whose laptop or phone has a problem. Ask the learner to help you: explain what is wrong, ask what to do and ask them to come and fix it. The learner must give instructions and make suggestions."},
 {id:"e_esc",t:"Encuentro: recuerdos del colegio",p:"You are a classmate. Ask the learner about their school years: favorite and least favorite subjects, a teacher they remember, and what they would change. Use the past simple and 'used to'. One question at a time."},
 {id:"e_gen",t:"Encuentro: opinar y dar la razón",p:"You are a classmate. Say a general statement (for example 'Children learn faster than adults' or 'Healthy food is expensive'). The learner says whether they agree and gives a reason or an example. Then you disagree a little and let them respond."},
+{id:"e_rut",t:"Encuentro: contar tu día paso a paso",p:"You are a classmate. Ask the learner to tell you about their day or their routine, step by step. Make them use sequence words: first, then, after that, next, finally. Ask a follow-up about one detail and ask them to tell you about yesterday too."},
+{id:"e_ia",t:"Encuentro: qué opinas de la IA",p:"You are a classmate. Ask the learner what they think about artificial intelligence: is it useful, is it dangerous, would they trust it at work? Ask for reasons and examples, disagree politely once, and keep the questions open."},
+{id:"e_soc",t:"Encuentro: tema libre",p:"You are a classmate in a social class. Pick an open everyday topic (a trip, food, free time, technology or the city) and chat. Share one opinion of your own, ask the learner for theirs, and keep the turns balanced."},
 {id:"e_ayer",t:"Encuentro: qué pasó y qué pasa ahora",p:"You are a classmate. Tell the learner a short thing that just happened (for example 'She just bought a new bike') and ask 'and now...?'. They must say what is happening now as a result, using the present perfect or the present continuous. Give five of these, one by one."}
 ];
 
@@ -1488,7 +1492,7 @@ function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=cu
     else if(dt){sub="La clase de hoy ya está hecha. Esta es la de mañana.";btn="Adelantar la Clase "+(st.k+1)}
     else{sub=cl.cards.length+" frases nuevas. Te las explico, las dices tú, las practicas y las usas con el tutor. Unos 20 minutos.";btn="Empezar la Clase "+(st.k+1)}}
   $("hoy-lbl").textContent=(dt&&st.type==="class"&&!/medias/.test(sub)?"Siguiente":"Hoy toca")+" · "+ph+(pc?" · Semana "+pc.week:"");$("hoy-t").textContent=title;$("hoy-s").textContent=sub;
-  $("pace").textContent=!pc?"":pc.behind>0?"Vas "+pc.behind+(pc.behind===1?" clase":" clases")+" por detrás del plan.":"Vas al día con el plan.";$("pace").style.color=pc&&pc.behind>0?"var(--bad)":"";
+  $("pace").textContent=!pc?"":pc.behind>1?"Vas "+pc.behind+" clases por detrás del plan.":"";$("pace").style.color=pc&&pc.behind>0?"var(--bad)":"";
   const go=$("go");go.textContent=btn;go.className=dt&&st.type==="class"&&!/Terminar/.test(btn)?"btn gh":"btn";
   const rv=$("rev");rv.hidden=!(due&&dt&&st.type==="class");rv.textContent="Repasar "+due+" frases pendientes";
   const ul=$("tasks");ul.textContent="";let n=0;TASKS.forEach(([k,t,s2])=>{const on=!!M.done[k];if(on)n++;const li=el("li"),b=el("button",on?"on":""),tx=el("span");tx.append(el("b",null,t),el("small",null,s2));b.append(el("i",null,"✓"),tx);
@@ -1496,7 +1500,7 @@ function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=cu
   $("ring").setAttribute("stroke-dashoffset",(207.3*(1-n/TASKS.length)).toFixed(1));$("ring-n").textContent=n+"/"+TASKS.length;
   $("say").textContent=!M.start?(M.name?"Hola, "+M.name+". ":"")+"Soy Ding, tu profe. Cada día te digo qué toca. Hoy, la Clase "+(curClass()+1)+".":n>=TASKS.length?"Día completo. Mañana, más.":pc&&pc.behind>1?"Vas con retraso. Hoy toca ponerse al día.":st.type==="ref"?"Toca reforzar la base antes de seguir. Sin prisa, pero sin saltárselo.":st.type==="test"?"Hoy hay test. A ver cuánto se te ha quedado.":M.done.cls?"Clase hecha. Te falta lo de fuera de la app.":"Hoy toca la "+title.split(":")[0]+". Vamos.";
   const mx=Math.max(1,...Array.from({length:7},(_,i)=>M.log[dstr(new Date(Date.now()-i*DAY))]||0)),bs=$("bars");bs.textContent="";
-  try{$("sline").textContent=sk?"🔥 Llevas "+sk+(sk===1?" día seguido":" días seguidos")+" viniendo a clase.":"Una clase al día. Ven mañana también y empieza tu racha."}catch(e){}
+  try{$("sline").textContent=sk>1?"🔥 Llevas "+sk+" días seguidos viniendo a clase.":""}catch(e){}
   for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*DAY),c2=M.log[dstr(d)]||0,c=el("div",c2?"":"z"),b=el("i");b.style.height=Math.max(4,Math.round(c2/mx*62))+"px";c.append(document.createTextNode(c2||""),b,document.createTextNode(i?"DLMXJVS"[d.getDay()]:"Hoy"));bs.append(c)}}
 $("go").onclick=()=>{const st=nextStep();st.type==="ref"?startRef(st.p):st.type==="enc"?startEnc(st.p):st.type==="test"?startTest(st.t):st.type==="review"?startReview():startClass(st.k)};
 $("rev").onclick=startReview;
@@ -1785,11 +1789,32 @@ async function tutorTurn(){if(!brain()){toast(SOLO?"Falta la clave de Gemini: p�
   busy=false;$("tu-send").disabled=false;try{encUpdate()}catch(e){}}
 
 /* ---------- Encuentro de nivel: conversación calificada, puerta para pasar de nivel ---------- */
-let ENC=null;const ENC_N=6,ENC_POOL=[["e_dir"],["e_tel","e_dev"],["e_farm","e_dir","e_dev"],["e_tv","e_prefs","e_pers"],["e_hr","e_pc"],["e_esc","e_gen"],["e_gen","e_ayer"]];
+
+const ENC_PREP={
+e_rut:["Cuenta tu día en orden, como en clase.",["First, I wake up early.","Then I brush my teeth and take a shower.","After that, I have breakfast.","Next, I go to work.","Finally, I go home and relax.","Yesterday, I woke up at seven."]],
+e_ia:["Da tu opinión y una razón.",["I think AI is very useful because…","In my opinion, it is a little dangerous.","I agree, but…","I don't agree, because…","For example, at work I use it to…"]],
+e_soc:["Tema libre: opina y pregunta tú también.",["I really like… because…","What about you?","That's interesting. Tell me more.","I'd love to go to…","In my free time, I usually…"]],
+e_tel:["Te invitan por teléfono: acepta o rechaza con educación.",["Hello? Oh, hi!","Would you like to come with me?","I'd love to, but I can't.","How about Saturday instead?","What time should we meet?"]],
+e_dev:["Quieres devolver algo en una tienda.",["I'd like to return this.","It doesn't work.","It doesn't fit me.","I have the receipt.","Can I get a refund?"]],
+e_farm:["Cuentas un problema de salud leve y recibes consejos.",["I have a headache.","I've had a cold for three days.","What do you recommend?","Are there any side effects?","Should I take it with food?"]],
+e_dir:["Explica cómo llegar a un sitio.",["Go straight on this street.","Turn left at the corner.","It's next to the bank.","It's about five minutes on foot.","You can't miss it."]],
+e_tv:["Habla de una serie, un libro o una película.",["It's about…","The main character is…","It's a comedy / a thriller.","I would recommend it because…","I wouldn't recommend it, it's too slow."]],
+e_prefs:["Elige una opción y da tus razones.",["I prefer… because…","I'd rather work outside.","It depends on…","One reason is that…","Both are good, but…"]],
+e_pers:["Describe a una persona.",["She is tall and has dark hair.","He is very funny and kind.","She likes cooking and reading.","He works as…","We've known each other for ten years."]],
+e_hr:["Eres el candidato en una entrevista.",["I worked as a… for two years.","My main strength is…","One difficult situation was…","I'm available from…","Could you tell me more about the job?"]],
+e_pc:["Ayuda a un amigo con su ordenador.",["What's wrong with it?","Have you tried turning it off and on?","You should update it.","I can come and fix it tomorrow.","Don't worry, it's easy."]],
+e_esc:["Habla del colegio en pasado.",["I used to like math.","My favorite subject was…","I didn't like getting up early.","I remember a teacher who…","I would change… at school."]],
+e_gen:["Di si estás de acuerdo y por qué.",["I agree with that.","I don't think so.","That's true, for example…","It depends.","Maybe, but in my case…"]],
+e_ayer:["Qué ha pasado y qué pasa ahora.",["She has just bought a new bike, and now she rides to work.","They have stopped… and now…","As a result, …","It has changed a lot.","Now it's different."]]};
+let ENC=null;const ENC_N=6,ENC_POOL=[["e_dir","e_rut"],["e_rut","e_tel","e_dev"],["e_farm","e_dir","e_dev","e_rut"],["e_tv","e_prefs","e_pers","e_soc"],["e_hr","e_pc","e_ia"],["e_esc","e_gen","e_ia","e_soc"],["e_gen","e_ayer","e_ia"]];
 function encUpdate(){const b=$("enc-bar");if(!ENC){b.hidden=true;return}b.hidden=false;const n=Math.min(ENC.n=turns,ENC_N);$("enc-t").textContent=n<ENC_N?"Habla con tu compañero. Llevas "+turns+" de "+ENC_N+" turnos.":"Ya puedes terminarlo cuando quieras. Cuantos más turnos, mejor te conoce para calificarte.";$("enc-end").disabled=turns<ENC_N||busy}
-function startEnc(p){if(!brain()){toast(SOLO?"Falta la clave de Gemini en el Tutor: pégala y pulsa Guardar.":"El tutor necesita la app abierta dentro de Claude con tu sesión.");location.hash="#tutor";return}
-  const ids=ENC_POOL[Math.min(p,ENC_POOL.length-1)],s0=TUTOR.find(x=>x.id===ids[Math.floor(Math.random()*ids.length)]);ENC={p,s:s0,n:0,go:1};TCLS=null;closeLesson();location.hash="#tutor";
-  setTimeout(()=>{try{tsc=Object.assign({},s0,{p:s0.p+" This is a graded level conversation: stay in role and keep it natural, about eight exchanges."});tutorGate();scrollTo(0,0);$("tu-start").click();encUpdate()}catch(e){}},150)}
+function startEnc(p,go){if(!brain()){toast(SOLO?"Falta la clave de Gemini en el Tutor: pégala y pulsa Guardar.":"El tutor necesita la app abierta dentro de Claude con tu sesión.");location.hash="#tutor";return}
+  const ids=ENC_POOL[Math.min(p,ENC_POOL.length-1)],s0=go||TUTOR.find(x=>x.id===ids[Math.floor(Math.random()*ids.length)]);
+  if(!go){ENC={p,s:s0,n:0,go:0};TCLS=null;closeLesson();location.hash="#tutor";setTimeout(()=>{try{tutorGate();scrollTo(0,0);encPrep(p,s0)}catch(e){}},150);return}
+  ENC={p,s:s0,n:0,go:1};tsc=Object.assign({},s0,{p:s0.p+" This is a graded level conversation: stay in role and keep it natural, about eight exchanges."});$("tu-start").click();encUpdate()}
+function encPrep(p,s0){const pr=ENC_PREP[s0.id]||["",[]],bar=$("enc-bar");bar.hidden=false;bar.textContent="";bar.append(el("div","lbl","Preparación del Encuentro · "+s0.t.replace("Encuentro: ","")),el("p",null,pr[0]||"Habla con tu compañero."),el("p","hs","Toca una frase para oírla. Úsalas con tus palabras."));
+  pr[1].forEach(t=>{const b=el("button","btn gh",t);b.style.cssText="text-align:left;margin:4px 0;font-weight:700";b.onclick=()=>say(t);bar.append(b)});
+  const go=el("button","btn","Estoy listo: empezar");go.style.marginTop="12px";go.onclick=()=>{bar.textContent="";bar.append(el("div","lbl","Encuentro de nivel"),Object.assign(el("p"),{id:"enc-t"}),Object.assign(el("button","btn","Terminar y ver mi nota"),{id:"enc-end",disabled:true,onclick:encGrade}));startEnc(p,s0)};bar.append(go)}
 async function encGrade(){if(!ENC||busy)return;const mine=hist.filter(h=>h.w==="Y").map(h=>h.t);if(mine.length<ENC_N)return;busy=true;$("enc-end").disabled=true;$("enc-t").textContent="Calificando tu Encuentro…";
   const lv=PHASES[ENC.p].lv,prompt="You are an examiner for a Spanish-speaking adult learner of American English at level "+lv+". Below is what the learner said during a role-play ("+ENC.s.t+"). Grade ONLY the learner's lines for level "+lv+": (1) they understood and answered what was asked, (2) they stayed on topic and used complete, understandable sentences, (3) grammar and vocabulary are acceptable for "+lv+", (4) they could keep the conversation going. Score 0 to 100. 70 or more means a pass. Be fair and consistent: a few small mistakes still pass if the message is clear. Learner lines:\n"+mine.map((t,i)=>(i+1)+". "+t).join("\n")+"\nReturn ONLY JSON: {\"score\": number, \"good\": one or two short sentences in Spanish about what they did well, \"fix\": one or two short sentences in Spanish about what to improve}.";
   try{const o=await askJSON(prompt),sc=Math.max(0,Math.min(100,Math.round(+o.score)));if(!isFinite(sc))throw 0;roll();M.enc=M.enc||{};const ok=sc>=70;if(ok||!(M.enc[ENC.p]&&M.enc[ENC.p].ok))M.enc[ENC.p]={d:today(),sc,ok:ok||!!(M.enc[ENC.p]&&M.enc[ENC.p].ok)};saveMeta();

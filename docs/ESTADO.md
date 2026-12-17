@@ -49,3 +49,6 @@ Estructura aprendida de 20 PDFs de cue cards (Encounters 18 a 59): hablar en par
 
 ## 17-dic · Encuentro de nivel (puerta para pasar de nivel)
 Como en Wall Street English, el Encounter es parte de aprobar el nivel. Ahora, para pasar de nivel hacen falta DOS cosas: examen de nivel ≥80 % y Encuentro aprobado (`M.enc[fase]`, `encOk`). El Encuentro es una conversación del tutor (Gemini) con un escenario de la lista `ENC_POOL` según el nivel; tras 6 turnos tuyos el examinador (Gemini) puntúa 0-100 con una rúbrica y aprueba con ≥70. Pendiente de probar con Gemini real y su voz: la nota depende de lo que escribas/dictes en el tutor (no puntúa el acento).
+
+## 17-dic · Estructura tipo Wall Street English (lo que cuenta Yoel)
+En WSE: clases diarias (gramática, situaciones, narrar con first/then/next, opinar), clases sociales de tema libre, una clase de PREPARACIÓN antes del Encounter con su tutor, y el Encounter con un compañero de tu nivel o, si no hay, con el profesor haciendo de compañero. Aquí: Preparación (frases útiles por situación, `ENC_PREP`) → Encuentro con el tutor como compañero (`ENC_POOL`, 15 escenarios incl. narrar tu día, opinar de la IA y tema libre) → nota ≥70. Pantalla Hoy simplificada (sin burbuja, sin avisos de ritmo salvo >1 clase de retraso, mascota pequeña). Yoel pide una app menos cargada y más clara: criterio para futuras pantallas.
