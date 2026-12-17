@@ -3,7 +3,7 @@ Inglés NATIVO GLOBAL para toda la vida: viajar, trabajar, ser profesional, brom
 
 # Comanda English · estado del proyecto
 
-Actualizado: 15-dic-2026. Este documento resume todo lo decidido en el chat de construcción, para poder retomarlo en cualquier otro chat sin perder contexto.
+Actualizado: 17-dic-2026. Este documento resume todo lo decidido en el chat de construcción, para poder retomarlo en cualquier otro chat sin perder contexto.
 
 ## Qué es
 Curso de inglés americano para hispanohablantes, de cero a C1, en una sola página web instalable (PWA). Vive en GitHub Pages: https://yoelpv.github.io/comanda-english/ . No consume límites de Claude: el audio y el micrófono son del móvil, y el tutor usa Gemini con la clave del propio usuario (guardada solo en su dispositivo, nunca en este repo).
@@ -35,9 +35,10 @@ Tres pestañas, ensayo de la serie con micrófono, etiqueta «Vuelve…», aviso
 Curso → Palabras. 157 palabras concretas repartidas por nivel, cada una con foto real traída de Wikipedia en el momento (no se guardan imágenes en el repo). Palabra nueva: imagen + oír + decir al micrófono. Repaso: solo la imagen y cuatro opciones en inglés. Repetición espaciada FSRS, misma que las frases. Sin probar con la red real: en laboratorio la imagen se simuló. Si una foto no corresponde, se corrige el título de Wikipedia de esa palabra en la lista `WGL` de `index.html`.
 
 ## Pendiente, por orden
-1. Escena propia (paso 4): hechas las 12 clases de Nivel 0 y A1. Faltan las 67 de A2 en adelante.
-2. Traducción directa de A2 en adelante (469 frases siguen con el texto «Di que…»).
-3. Ideas tomadas de la app de referencia que enseñó el dueño: hueco para escribir la palabra con pista inteligente cuando fallas, «otros ejemplos» de una palabra y lista de correcciones favoritas.
+(Actualizado 17-dic noche: lo de traducción directa, escenas, mapa y las ideas de la app de referencia ya está hecho; ver la última sección.)
+1. Probar en el móvil el mapa, el ejercicio de escribir con pista y la estrella de favoritas del tutor.
+2. Decidir si se generalizan los mazos I y R (llevan datos del perfil de Yoel y el repo es público).
+3. Audio nativo real por frase (hoy, voz del dispositivo).
 4. Puntuar el acento de verdad requiere un servicio de pago; hoy solo se comprueba que se entiende.
 
 ## Técnica
@@ -83,3 +84,14 @@ Pedido de Yoel: curso desde cero (su pareja va de cero), con gramática coloread
 - Escenas: las 115 clases tienen escena. Las 12 primeras son las hechas a mano (`CSC`); el resto en `SC2` (clave = id de la primera frase de la clase → [título, descripción, nombre del compañero, [[réplica EN, ES] por frase]]). `autoScene` pone las frases de la clase como líneas del alumno.
 - Honestidad: las escenas de A2 temático (Sala/Cliente) y de B1+ en adelante son más flojas que las 35 primeras (el compañero a veces da instrucciones en vez de diálogo natural); reescribir con calidad si se quiere. Si cambia el orden o la composición de una clase, la clave (id de la 1ª frase) cambia y la escena deja de aplicarse.
 - Progreso del usuario: las clases de A2 en adelante cambian de posición. El progreso por tarjeta (FSRS) no se pierde.
+
+## 17-dic noche · Bloque «terminar la app» (139 clases / 980 frases)
+- **Traducción directa en todo el curso.** Las ≈310 frases que aún decían «Di que…», «Pregunta…», «Pide…» (decks J, D, V, Z, S, I, H, G, T y 8 de K) tienen ya su traducción directa, con la nota de género cuando el inglés no lo marca y, si hacía falta, la situación en la nota (`TRX` ampliado; `null` = se deja como estaba). Solo quedan como instrucción k01–k05 (decir el abecedario), a propósito.
+- **Sala y Cliente dejan de ser el centro.** A2 ya no lleva Sala: queda Vida diaria, Vida real, Casa y recados (nuevo), Comer fuera (Cliente, de cliente), Viajes, Respuestas rápidas y Nativo real, agrupado por mazo (`blk:1`). Sala (48 frases) pasa a ser un bloque más de B1+ «Trabajo» («Sala: …», hostelería). B1+ se llama ahora «Trabajo» (antes «Ingeniería»).
+- **6 mazos nuevos de vida general (186 frases, todas originales):** Hg «Casa y recados» (A2), Of «Trabajo en cualquier empresa» (B1+), Ch «Charlar de verdad» y Vj «Viajar a fondo» (B2), Br «Bromear y vacilar» y Vd «Vida adulta» (C1). Claves de 2 letras (ids hg01, of01…). Títulos de clase por mazo en `DTT`.
+- **Escenas reescritas:** las 92 clases de A2 en adelante tienen escena nueva coherente (el compañero dice algo que provoca justo tu frase). Se conservan las 35 buenas (K, F, Y, L, W, X, E, U) y las 12 a mano (`CSC`). Las 139 clases tienen escena.
+- **Mapa de direcciones:** Curso → Palabras → «Mapa: cómo llegar», y botón «Practicar en el mapa» en las clases de cómo llegar / guiar. Dos modos: oír indicaciones y tocar adónde llegas; o guiar tú a un turista con botones (go straight, turn left/right, it's on your left/right) y luego decirlo de corrido con el micro. Mapas aleatorios, 6 por ronda.
+- **Ideas de la app de referencia:** (1) ejercicio nuevo «Escribe la palabra que falta» (`write`) con pista inteligente: al fallar te dice si vas cerca, y muestra la primera letra y luego la mitad; al tercer fallo, la solución. (2) «Otros ejemplos en tu curso» en el diccionario y al tocar una palabra (funciona sin internet). (3) «⭐ Mis correcciones» en Lo que ya sé: todo lo que el tutor te corrige, con estrella para favoritas y botón «Repasar mis favoritas».
+- **Progreso guardado:** no se pierde nada (va por id de frase). Quien estaba en A2 o más allá verá que le salen las 4 clases nuevas de Casa y recados en A2 (misma regla que con el Nivel 0: cada cosa en su nivel).
+- **Probado solo en laboratorio (Chrome sin cabeza):** carga sin errores, 139 clases con escena, traducciones, mapa en los dos modos (rondas completas simuladas), ejercicio de escribir con pistas, favoritas, otros ejemplos. **No probado:** voz y micrófono reales en el móvil para el mapa y el nuevo ejercicio, y el tutor real con la estrella de favoritas (Gemini no se puede llamar desde aquí).
+- **Pendiente / a decidir:** los mazos I («Tu perfil profesional») y R (r08–r10) contienen datos del perfil de Yoel (estudios, país, trabajo); el repo es público y además no le sirven a su pareja: decidir si se generalizan. Audio nativo real por frase sigue sin hacer (solo voz del dispositivo).

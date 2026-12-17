@@ -71,6 +71,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .add label{display:block;margin:12px 0 6px}
 .add textarea,.add input{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 12px;resize:vertical}
 .add .msg{font-size:15px;color:var(--mute);margin-top:10px;min-height:1.4em}
+.wtype{width:100%;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin-top:14px;text-align:center}
+.hint{min-height:1.4em;margin-top:10px;font-size:16px;text-align:center}.hint span{font-family:ui-monospace,monospace;letter-spacing:1px}
 #mapx{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
 #mapx .mtop{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--bg);z-index:2}
 #mapx .mtabs{display:flex;gap:6px;flex:1}#mapx .mtabs button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 6px;font-weight:800;font-size:14px}
@@ -359,6 +361,12 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
     <div class="bars" id="pg-fc"></div>
     <div class="lbl" style="margin-top:18px">Por tema</div>
     <div class="dk" id="pg-dk"></div>
+  </div>
+  <div class="card">
+    <h3>⭐ Mis correcciones</h3>
+    <p class="hs">Lo que el tutor te ha corregido. Marca con la estrella las que quieras tener a mano y repásalas aparte.</p>
+    <div id="fx-box"></div>
+    <button class="btn gh" id="fx-go" style="margin-top:12px" hidden>Repasar mis favoritas</button>
   </div>
   <div class="card">
     <h3>Frases rebeldes</h3>
@@ -1819,12 +1827,12 @@ function pickType(c,st){const n=words(c).length,short=c.en.length<=42,r=(st.reps
   if(M.imm!==0){ /* inmersión: oír, entender, repetir. El español solo aparece como significado */
     if(!st.s)return st.lrn===2?(n>=3?"hearOrder":"hearGap"):"hearMeaning";
     if(st.s<6)return n>=3&&r?"hearOrder":"hearGap";
-    if(st.s<21)return r===0?"hearGap":r===1||n<3?"echo":"hearOrder";
+    if(st.s<21)return r===0?((st.reps||0)%2?"write":"hearGap"):r===1||n<3?"echo":"hearOrder";
     return r===0&&!c.l?"speak":"echo"}
   if(c.l)return(!st.s&&st.lrn!==2)||n<3?"hearMeaning":"hearOrder";
   if(!st.s)return st.lrn===2?(n>=3?"order":"gap"):"choice";
   if(st.s<6)return n>=3&&r?(r===2?"spot":"order"):"gap";
-  if(st.s<21)return r===0?"gap":r===1&&n>=3?((st.reps||0)%2?"shadow":"order"):short?"type":"order";
+  if(st.s<21)return r===0?((st.reps||0)%2?"write":"gap"):r===1&&n>=3?((st.reps||0)%2?"shadow":"order"):short?"type":"order";
   return r===0||!short?"speak":"type"}
 let L=null,IT=null,fbText="";
 function begin(cs,meta){if(!cs.length){toast("No hay nada pendiente ahora mismo.");return}
@@ -1896,7 +1904,7 @@ function head(kind,c,o){const x=$("ex");x.textContent="";if(L&&L.flow!=null)x.ap
 function footer(label,fn){const b=$("l-check");$("l-foot").hidden=!label;$("fb").hidden=true;if(!label)return b;b.textContent=label;b.disabled=!!fn.wait;b.onclick=fn;return b}
 function nextItem(){IT=L.items.shift();if(!IT)return L.flow!=null&&!L.scn&&sceneFor(L.flow)?classScene():finishLesson();$("l-prev").hidden=!L.prevC;$("l-prev").onclick=()=>{const c=L.prevC;if(!c)return;const b=sheet(c.en,pron(c.en)?"Suena: "+pron(c.en):"");b.append(el("p",null,c.es+(c.n?"  ·  "+c.n:"")));const pb=el("button","btn gh","Oírla otra vez");pb.style.marginTop="12px";pb.onclick=()=>say(c.en);b.append(pb,el("p","hs","Es la frase anterior. Cierra para seguir donde ibas."));say(c.en)};
   const done=L.n,tot=L.n+L.items.length+1;$("l-bar").style.width=(done/tot*100)+"%";$("l-combo").textContent=L.combo>=3?"🔥 "+L.combo:"";
-  const c=IT.c;({intro:exIntro,choice:exChoice,spot:exSpot,shadow:exShadow,gap:exGap,hearGap:exGap,order:exOrder,type:exType,speak:exSpeak,echo:exSpeak,hearMeaning:exHearMeaning,hearOrder:exOrder,reply:exReply,replySay:exReply})[IT.t](c);
+  const c=IT.c;({intro:exIntro,choice:exChoice,spot:exSpot,shadow:exShadow,gap:exGap,hearGap:exGap,write:exWrite,order:exOrder,type:exType,speak:exSpeak,echo:exSpeak,hearMeaning:exHearMeaning,hearOrder:exOrder,reply:exReply,replySay:exReply})[IT.t](c);
   document.querySelector(".lbody").scrollTop=0}
 function peek(c){const b=el("button","peek","¿Qué significa?"),w=el("div");w.style.textAlign="center";b.onclick=()=>b.replaceWith(el("p","sub",c.es+(c.n?"  ·  💡 "+c.n:"")));w.append(b);return w}
 function selfRate(x,c){x.append(el("p","big",c.en));x.append(M.imm!==0?peek(c):el("p","sub",c.es));say(c.en);const box=el("div","opts two");[["No me salió","bad"],["Me salió","ok"]].forEach(([t,r])=>{const b=el("button","opt",t);b.onclick=()=>answer(r,null,true);box.append(b)});x.append(box);footer(null,{})}
@@ -2019,7 +2027,7 @@ function renderPlan(){roll();const cur=curClass(),st=nextStep(),pc=pace(),box=$(
 }
 $("eco").onclick=eco;
 $("add-open").onclick=()=>{const a=$("add");a.hidden=!a.hidden;if(!a.hidden){a.scrollIntoView({block:"center",behavior:"smooth"});$("add-es").focus()}};
-function addCard(es,en,n){const id="m"+Date.now().toString(36);ST.cards[id]={k:"M",es,en,n:n||"",last:Date.now()};buildCards();saveCard(id);renderHome()}
+function addCard(es,en,n){const id="m"+Date.now().toString(36);ST.cards[id]={k:"M",es,en,n:n||"",last:Date.now()};buildCards();saveCard(id);renderHome();return id}
 $("add-btn").onclick=async()=>{const es=$("add-es").value.trim();let en=$("add-en").value.trim();const msg=$("add-msg");
   if(!es){msg.textContent="Escribe primero la frase en español.";return}
   if(!en){if(!brain()){msg.textContent=SOLO?"Escribe también el inglés, o conecta Gemini en la pestaña Tutor para que lo redacte.":"Aquí no puedo redactarla: escribe también el inglés.";return}
@@ -2038,7 +2046,7 @@ function pronEl(t){const p0=pron(t);if(!p0)return document.createTextNode("");co
 function wordify(text,sentence){const f=document.createDocumentFragment();String(text).split(/(\s+)/).forEach(tok=>{if(!tok.trim()){f.append(document.createTextNode(tok));return}const k=wkey(tok);if(!k){f.append(document.createTextNode(tok));return}const sp=el("span","w",tok);sp.onclick=ev=>{ev.stopPropagation();wordSheet(k,sentence||text)};f.append(sp)});return f}
 function sheet(title,sub){const o=$("ws");o.hidden=false;$("ws-t").textContent=title;$("ws-s").textContent=sub||"";const b=$("ws-b");b.textContent="";return b}
 function wordSheet(w,sentence){const b=sheet(w,PRON[w]?"Suena: "+PRON[w]:"");const row=el("div","row"),hear1=el("button","btn gh","Oír la palabra"),hear2=el("button","btn gh","Oír la frase");hear1.onclick=()=>say(w,0.8);hear2.onclick=()=>say(sentence);row.append(hear1,hear2);b.append(row);
-  const out=el("div");out.style.marginTop="12px";const ask=el("button","btn","Significado y ejemplos");ask.style.marginTop="12px";
+  {const ox=courseEx(w,4);if(ox)b.append(ox)}const out=el("div");out.style.marginTop="12px";const ask=el("button","btn","Significado y ejemplos");ask.style.marginTop="12px";
   ask.onclick=async()=>{if(!brain()){out.textContent="";out.append(el("p","hs","Para ver significado y ejemplos hace falta activar el tutor (pestaña Tutor). Mientras, puedes guardarla tú en Verbos → Palabra nueva."));return}
     ask.disabled=true;out.textContent="Buscando…";let o=null;for(let k=0;k<2&&!o;k++){try{const r=await askJSON('You are a careful bilingual English-Spanish lexicographer. The learner tapped the word "'+w+'" in this sentence: "'+String(sentence).replace(/"/g,"")+'". Return ONLY JSON: {"es": the meaning of the word in this sentence, in Spanish from Spain (max 6 words), "note": one short sentence in Spanish on how or when it is used, "ex":[three objects {"en": a short natural spoken American English sentence that contains the word or one of its forms, "es": its Spanish translation}]}.');if(r&&typeof r.es==="string"&&Array.isArray(r.ex)&&r.ex.length)o=r}catch(e){}}
     ask.disabled=false;out.textContent="";if(!o){out.append(el("p","hs","No hubo respuesta fiable. Prueba otra vez."));return}
@@ -2224,7 +2232,7 @@ async function dictRun(q,res,again){res.textContent="Buscando…";dictHist(q);
   else if(ed){tr=await dtrans(q,"en|es")}
   else{const t1=await dtrans(q,"en|es");tr=t1;if(!tr||!tr.length){tr=await dtrans(q,"es|en");res.dataset.dir="es"}}
   res.textContent="";
-  if(ed===undefined&&tr===null){res.append(el("p",null,"Sin conexión. El diccionario necesita internet."));return}
+  if(ed===undefined&&tr===null){res.append(el("p",null,"Sin conexión. El diccionario necesita internet."));const ox=courseEx(q);if(ox)res.append(ox);return}
   const es2en=isEs||res.dataset.dir==="es";delete res.dataset.dir;
   const card=el("div","dr");card.append(el("div","dw",q));
   if(tr&&tr.length){const lb=el("div","lbl",es2en?"En inglés":"En español");lb.style.marginTop="8px";card.append(lb);const b=el("div","dh");tr.forEach(t=>{const x=el("button",null,t);x.type="button";if(es2en)x.onclick=()=>{if(!/\s/.test(t))again(t);else say(t)};else x.onclick=()=>{};b.append(x)});card.append(b);
@@ -2241,6 +2249,7 @@ async function dictRun(q,res,again){res.textContent="Buscando…";dictHist(q);
   if(en&&es){const sv=el("button",null,"Guardar en mis frases");sv.type="button";sv.onclick=()=>{if(CARDS.some(c=>c.en&&c.en.toLowerCase()===en.toLowerCase())){toast("Ya la tienes.");return}addCard(es,en,"Del diccionario");toast("Guardada. Saldrá en tu repaso.")};bar.append(sv)}
   const wr=el("a",null,"WordReference");wr.href="https://www.wordreference.com/"+(es2en?"es":"en")+"en/"+encodeURIComponent(q);wr.target="_blank";wr.rel="noopener";bar.append(wr);card.append(bar);
   if(ed&&ed[0])card.append(Object.assign(el("small",null,"Definiciones: Wiktionary (CC BY-SA) · Traducciones: MyMemory"),{style:"display:block;opacity:.55;margin-top:8px"}));
+  {const ox=courseEx(q);if(ox)card.append(ox)}
   res.append(card)}
 function dictLookup(w){dictOpen(w)}
 function materia(k,go){const cl=CLASSES[k],cnt={};cl.cards.forEach(c=>cnt[c.k]=(cnt[c.k]||0)+1);const dk=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
@@ -2318,6 +2327,34 @@ function mFb(ok,msg,sent){const d=el("div","mfb "+(ok?"ok":"bad"));d.append(el("
     d.append(p,row)}
   const n=el("button","btn",MX.n>=6?"Ver resultado":"Siguiente");n.style.marginTop="12px";n.onclick=mNext;d.append(n);return d}
 
+
+/* ---------- correcciones favoritas, otros ejemplos y escribir con pista ---------- */
+function favToggle(id){const s=ST.cards[id];if(!s)return;if(s.fav)delete s.fav;else s.fav=1;saveCard(id);try{renderFix()}catch(e){}}
+const isFix=c=>c.k==="M"&&/^Dilo bien/.test(c.es||"");
+function renderFix(){const box=$("fx-box");if(!box)return;box.textContent="";const fx=CARDS.filter(isFix).sort((a,b)=>(((ST.cards[b.id]||{}).fav?1:0)-((ST.cards[a.id]||{}).fav?1:0))||(((ST.cards[b.id]||{}).last||0)-((ST.cards[a.id]||{}).last||0)));
+  if(!fx.length){box.append(el("p","hs","Todavía no hay ninguna. Habla con el tutor: cada vez que te corrija, aparecerá aquí."));$("fx-go").hidden=true;return}
+  fx.slice(0,30).forEach(c=>{const s=ST.cards[c.id]||{},r=el("div","vr"),pb=el("button","play","Oír"),d=el("div"),st=el("button","play",s.fav?"★":"☆");pb.onclick=()=>say(c.en);st.title="Favorita";st.setAttribute("aria-label",s.fav?"Quitar de favoritas":"Marcar como favorita");st.onclick=()=>favToggle(c.id);
+    const said=(c.es.match(/«(.*)»/)||[])[1]||"";d.append(el("b",null,c.en));if(said)d.append(el("small",null,"Dijiste: "+said));if(c.n)d.append(el("small",null,"💡 "+c.n));r.append(pb,d,st);box.append(r)});
+  const fav=fx.filter(c=>(ST.cards[c.id]||{}).fav);const g=$("fx-go");g.hidden=!fav.length;g.textContent="Repasar mis favoritas ("+fav.length+")";g.onclick=()=>begin(shuffle(fav).slice(0,12),{})}
+function courseEx(q,max){q=String(q||"").trim().toLowerCase();if(!q||q.length<2)return null;const isEs=/[áéíóúñ¿¡ü]/i.test(q);const esc=q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const re=isEs?new RegExp("(^|[^a-záéíóúñü])"+esc+"($|[^a-záéíóúñü])","i"):new RegExp("\\b"+esc+"\\b","i");
+  const reEs=new RegExp("(^|[^a-záéíóúñü])"+esc+"($|[^a-záéíóúñü])","i");const find=(es,rx)=>{const hits=[],seen=new Set();for(const c of CARDS){if(c.k==="M")continue;const t=es?c.es:c.en;if(t&&rx.test(t)&&!seen.has(c.en)){seen.add(c.en);hits.push(c)}if(hits.length>=(max||5))break}return hits};
+  let hits=isEs?find(true,reEs):find(false,re);if(!hits.length&&!isEs)hits=find(true,reEs);
+  if(!hits.length)return null;const w=el("div");w.style.marginTop="12px";w.append(el("div","lbl","Otros ejemplos en tu curso"));
+  hits.forEach(c=>{const r=el("div","vr"),pb=el("button","play","Oír"),d=el("div");pb.onclick=()=>say(c.en);d.append(el("b",null,c.en),el("small",null,c.es));r.append(pb,d);w.append(r)});return w}
+function hintMask(w,lvl){/* lvl1: primera letra y huecos; lvl2: la mitad de las letras */const ch=[...w];return ch.map((x,i)=>!/[A-Za-z]/.test(x)?x:i===0||(lvl>=2&&i%2===0)||(lvl>=2&&i===ch.length-1)?x:"_").join(" ")}
+function exWrite(c){const g=gapWord(c);if(!g)return exType(c);const hear=M.imm!==0;if(hear)say(c.en,null,"airy",true);
+  const x=head(hear?"Escucha y escribe la palabra que falta":"Escribe la palabra que falta",c,hear?{audio:c.en}:{q:c.es}),ws=words(c),raw=ws[g.i],p=el("p","big");
+  ws.forEach((w,i)=>{if(i)p.append(" ");if(i===g.i){const s=el("span","gap"," ");s.id="gap";p.append(raw.slice(0,raw.indexOf(g.w)),s,raw.slice(raw.indexOf(g.w)+g.w.length))}else p.append(w)});x.append(p);
+  const inp=el("input");inp.type="text";inp.autocapitalize="off";inp.autocomplete="off";inp.spellcheck=false;inp.lang="en";inp.placeholder="Escribe la palabra";inp.className="wtype";const hint=el("p","hint");x.append(inp,hint);
+  let tries=0;const want=g.w.toLowerCase();
+  const chk=footer("Comprobar",Object.assign(()=>{const a=inp.value.trim().toLowerCase().replace(/[^a-z']/g,"");if(!a)return;
+      if(a===want){$("gap").textContent=g.w;answer(tries===0?"ok":"near",inp.value);return}
+      tries++;const d=lev(a,want);
+      if(tries>=3){$("gap").textContent=g.w;answer("bad",inp.value);return}
+      hint.textContent="";hint.append(el("b",null,d<=1?"Casi: revisa una letra. ":d<=2&&a.length===want.length?"Vas bien: fallan un par de letras. ":a[0]!==want[0]?"No es esa palabra. ":"Te acercas. "),el("span",null,"Pista: "+hintMask(g.w,tries)+" ("+want.length+" letras)"));
+      if(tries===2)say(g.w,.7);inp.select()},{wait:1}));
+  inp.oninput=()=>{chk.disabled=!inp.value.trim()};inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim()){e.preventDefault();chk.click()}};setTimeout(()=>{try{inp.focus()}catch(e){}},150)}
 /* ---------- gimnasio de tiempos: frases generadas con el conjugador revisado ---------- */
 const GV=[["work","nights","trabajar de noche"],["go","to the gym","ir al gimnasio"],["eat","at home","comer en casa"],["call","my mom","llamar a mi madre"],["buy","bread","comprar pan"],["see","my friends","ver a mis amigos"],["take","the bus","coger el autobús"],["make","dinner","hacer la cena"],["watch","TV","ver la tele"],["study","English","estudiar inglés"],["drink","coffee","tomar café"],["write","emails","escribir correos"],["drive","to work","ir en coche al trabajo"],["clean","the kitchen","limpiar la cocina"],["pay","the bill","pagar la cuenta"],["play","soccer","jugar al fútbol"],["tell","the truth","decir la verdad"],["meet","my boss","reunirse con mi jefe"],["have","lunch","almorzar"],["get","home late","llegar tarde a casa"],["leave","early","salir pronto"],["speak","English","hablar inglés"],["sleep","eight hours","dormir ocho horas"],["run","in the park","correr en el parque"],["help","my coworkers","ayudar a mis compañeros"],["send","the report","enviar el informe"],["wear","a uniform","llevar uniforme"],["bring","the menu","traer la carta"],["cook","for my family","cocinar para mi familia"],["open","the restaurant","abrir el restaurante"]];
 const GS=[["I","am","I'm","I'm not"],["She","is","She's","She isn't"],["He","is","He's","He isn't"],["We","are","We're","We aren't"],["They","are","They're","They aren't"]];
@@ -2426,7 +2463,7 @@ async function tutorTurn(){if(!brain()){toast(SOLO?"Falta la clave de Gemini: p�
     const pb=el("button","play","Oír");pb.onclick=()=>say(reply,null,"airy");wait.append(pb);say(reply,null,"airy");
     const f=o.fix;if(f&&typeof f.better==="string"&&f.better.trim()){const last=$("tu-log").querySelectorAll(".ln.y");const tgt=last[last.length-1];
       if(tgt){const x=el("div","fix");const ln=(a,b2)=>{const d2=el("div");d2.append(el("small",null,a+" "),b2);d2.style.marginTop="4px";return d2};x.append(ln("Dijiste:",el("s",null,String(f.said||""))),ln("Mejor:",el("b",null,f.better)),ln("Por qué:",el("span",null,String(f.why||""))));if(f.also&&String(f.also).trim())x.append(ln("También puedes decir:",el("span",null,String(f.also))));x.append(el("i",null,"Guardada en tus lecciones."));const pb2=el("button","play","Oír la buena");pb2.style.marginTop="6px";pb2.onclick=()=>say(f.better);x.append(pb2);tgt.append(x);
-        addCard("Dilo bien: «"+String(f.said||hist[hist.length-2].t)+"»",f.better.trim(),String(f.why||""))}}
+        const fid=addCard("Dilo bien: «"+String(f.said||hist[hist.length-2].t)+"»",f.better.trim(),String(f.why||""));const st=el("button","play","☆ Favorita");st.style.margin="6px 0 0 6px";st.onclick=()=>{favToggle(fid);st.textContent=(ST.cards[fid]||{}).fav?"★ Favorita":"☆ Favorita"};x.append(st)}}
   }catch(e){wait.querySelector(".e").textContent=e&&e.code==="rate_limited"?"Demasiadas peticiones seguidas. Espera un momento y reenvía.":e&&e.code==="bad_key"?"Esa clave de Gemini no vale. Revísala arriba.":e&&e.code==="no_model"?"Tu clave no da acceso a ningún modelo Flash de Gemini.":"No hubo respuesta. Vuelve a enviar.";if(e&&e.code==="not_granted")AI=null}
   busy=false;$("tu-send").disabled=false;try{encUpdate()}catch(e){}}
 
@@ -2480,7 +2517,7 @@ function renderKnown(){const box=$("kn-box");box.textContent="";const words=new 
   $("kn-sum").textContent=n?n+" frases vistas y "+words.size+" palabras distintas. Abre una clase para repasarlas con audio; toca cualquier palabra para verla.":"Aquí aparecerán las frases y palabras que vayas aprendiendo, clase a clase."}
 const rebels=()=>CARDS.filter(c=>(ST.cards[c.id]||{}).lap>=3).sort((a,b)=>ST.cards[b.id].lap-ST.cards[a.id].lap);
 function renderReb(){const R=rebels(),box=$("pg-reb");box.textContent="";if(!R.length){box.append(el("p","hs","Ninguna todavía. Buena señal."))}R.slice(0,12).forEach(c=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(c.en);d.append(el("b",null,c.en),el("small",null,c.es+" · fallada "+ST.cards[c.id].lap+" veces"));r.append(b,d);box.append(r)});$("pg-rebgo").hidden=!R.length;$("pg-rebgo").onclick=()=>begin(R.slice(0,12),{})}
-function renderProg(){try{renderReb()}catch(e){}try{$("pf-txt").textContent=M.name?M.name+" · te hablo en "+(M.gen==="f"?"femenino":"masculino")+" · "+(M.zero?"empezaste de cero":"ya sabías algo"):"";$("pf-edit").onclick=openProfile}catch(e){}const now=Date.now();let learn=0,firm=0;const by={};
+function renderProg(){try{renderReb()}catch(e){}try{renderFix()}catch(e){}try{$("pf-txt").textContent=M.name?M.name+" · te hablo en "+(M.gen==="f"?"femenino":"masculino")+" · "+(M.zero?"empezaste de cero":"ya sabías algo"):"";$("pf-edit").onclick=openProfile}catch(e){}const now=Date.now();let learn=0,firm=0;const by={};
   for(const c of CARDS){const s=ST.cards[c.id],o=by[c.k]||(by[c.k]={n:0,l:0});o.n++;if(s&&s.s){learn++;o.l++;if(s.s>=21)firm++}}
   $("pg-learn").textContent=learn;$("pg-firm").textContent=firm;$("pg-total").textContent=CARDS.length;
   const end=new Date();end.setHours(23,59,59,999);const e0=end.getTime(),cnt=[0,0,0,0,0,0,0];
