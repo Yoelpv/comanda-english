@@ -46,3 +46,6 @@ Inspirado en la dinámica de Wall Street English (dos respuestas casi iguales, u
 
 ## 17-dic · Encuentros (a partir de los cue cards de Wall Street English)
 Estructura aprendida de 20 PDFs de cue cards (Encounters 18 a 59): hablar en pareja con tarjetas A/B, preguntas abiertas, role-plays de situación (teléfono, tienda, farmacia, cómo llegar, entrevista, ordenador) y ejercicios de gramática oral (unir frases con who/which, «qué pasó y qué pasa ahora»). No se copian sus textos: los 12 escenarios del tutor «Encuentros» son originales. Los PDFs NO están en el repo (material de terceros). Pendiente: ejercicios de unir frases con who/which y tarjetas A/B con tus datos.
+
+## 17-dic · Encuentro de nivel (puerta para pasar de nivel)
+Como en Wall Street English, el Encounter es parte de aprobar el nivel. Ahora, para pasar de nivel hacen falta DOS cosas: examen de nivel ≥80 % y Encuentro aprobado (`M.enc[fase]`, `encOk`). El Encuentro es una conversación del tutor (Gemini) con un escenario de la lista `ENC_POOL` según el nivel; tras 6 turnos tuyos el examinador (Gemini) puntúa 0-100 con una rúbrica y aprueba con ≥70. Pendiente de probar con Gemini real y su voz: la nota depende de lo que escribas/dictes en el tutor (no puntúa el acento).

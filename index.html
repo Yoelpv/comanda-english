@@ -254,6 +254,7 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
       <textarea id="tu-notes" rows="4" placeholder="Me lío con el pasado. Quiero practicar llamadas de teléfono. Hablo demasiado despacio…"></textarea>
       <p class="msg" id="tu-nmsg"></p>
     </details>
+    <div id="enc-bar" class="add" hidden style="margin-top:14px"><div class="lbl">Encuentro de nivel</div><p id="enc-t" style="margin:6px 0 10px"></p><button class="btn" id="enc-end" disabled>Terminar y ver mi nota</button></div>
     <form class="sayf" id="tu-form" hidden>
       <textarea id="tu-in" rows="2" placeholder="Type or dictate in English…" autocapitalize="sentences" lang="en"></textarea>
       <button type="button" class="btn gh" id="tu-mic" hidden aria-label="Dictar">Mic</button>
@@ -1256,10 +1257,10 @@ function startRepeat(n){roll();materia(n,()=>beginFlow(n,true))}
 function nextStep(){roll();const k=curClass();
   {const cp=k<CLASSES.length?CLASSES[k].ph:PHASES.length;for(let pi=0;pi<cp;pi++){const h=health(pi);if(h.n>=15&&h.pc<70)return{type:"ref",p:pi}}}
   if(k>0&&(k%5===0||k===CLASSES.length)&&!M.tests[testAfter(k)])return{type:"test",t:testAfter(k)};
-  if(k>0&&(k>=CLASSES.length||CLASSES[k].ph!==CLASSES[k-1].ph)){const pp=CLASSES[k-1].ph;if(!examOk(pp))return{type:"test",t:"N"+pp}}
+  if(k>0&&(k>=CLASSES.length||CLASSES[k].ph!==CLASSES[k-1].ph)){const pp=CLASSES[k-1].ph;if(!examOk(pp))return{type:"test",t:"N"+pp};if(!encOk(pp))return{type:"enc",p:pp}}
   return k>=CLASSES.length?{type:"review"}:{type:"class",k}}
 const isEx=t=>typeof t==="string"&&t[0]==="N",exPh=t=>+String(t).slice(1);
-const examOk=pi=>{const r=M.tests["N"+pi];return !!(r&&r.sc>=80)};
+const encOk=pi=>!!(M.enc&&M.enc[pi]&&M.enc[pi].ok);const examOk=pi=>{const r=M.tests["N"+pi];return !!(r&&r.sc>=80)};
 const tname=t=>isEx(t)?"Examen de nivel "+PHASES[exPh(t)].lv:"Test "+t;
 const doneToday=()=>Object.keys(M.cls).filter(k=>M.cls[k]===today()).length;
 /* ritmo del plan: 6 clases por semana desde el día en que empezaste */
@@ -1467,6 +1468,7 @@ function finishLesson(){roll();$("l-bar").style.width="100%";$("fb").hidden=true
   const nx=nextStep();
   if(fk!=null&&nx.type!=="ref"){const tb=el("button","btn"+(nx.type==="test"?" gh":""),"Último paso · Usarlas con el tutor");tb.style.marginTop="14px";tb.onclick=()=>toTutor(fk);d.append(tb)}
   if(nx.type==="ref"&&L.ref!=null){footer("Repetir el refuerzo",()=>startRef(nx.p));const b=el("button","btn gh","Dejarlo para luego");b.style.marginTop="12px";b.onclick=closeLesson;d.append(b)}
+  else if(nx.type==="enc"){footer("Hacer ahora el Encuentro",()=>startEnc(nx.p));const b=el("button","btn gh","Dejarlo para luego");b.style.marginTop="12px";b.onclick=closeLesson;d.append(b)}
   else if(nx.type==="test"){footer((isEx(nx.t)&&M.tests[nx.t]?"Repetir el ":"Hacer ahora el ")+tname(nx.t),()=>startTest(nx.t));const b=el("button","btn gh","Dejarlo para luego");b.style.marginTop="12px";b.onclick=closeLesson;d.append(b)}
   else if(fk!=null){footer(null,{});const b=el("button","btn gh","Dejar el tutor para luego");b.style.marginTop="12px";b.onclick=closeLesson;d.append(b)}else footer("Volver al inicio",closeLesson)}
 
@@ -1477,6 +1479,7 @@ function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=cu
   const wk=$("week");wk.textContent="";for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*DAY),k=dstr(d),n=el("div",(M.log[k]?"on":"")+(i?"":" now"));n.append(el("span",null,"🔥"),document.createTextNode(i?"DLMXJVS"[d.getDay()]:"Hoy"));wk.append(n)}
   let title,sub,btn,ph=PHASES[PHASES.length-1].t;
   if(st.type==="ref"){const h=health(st.p);ph=PHASES[st.p].t;title="Refuerzo de nivel "+PHASES[st.p].lv;sub="Estás fallando frases de este nivel: aciertas el "+h.pc+" %. Antes de seguir, 15 frases de refuerzo. Hace falta un 80 %.";btn="Hacer el refuerzo"}
+  else if(st.type==="enc"){ph=PHASES[st.p].t;title="Encuentro de nivel "+PHASES[st.p].lv;sub="Una conversación de unos 8 turnos con tu compañero, como en un Encounter. Te califica por lo que dices y necesitas aprobarla para pasar de nivel.";btn="Hacer el Encuentro"}
   else if(st.type==="test"&&isEx(st.t)){const r=M.tests[st.t];title=tname(st.t);sub="25 preguntas de todo el nivel, sin ayudas. Necesitas 80 % para pasar al siguiente."+(r?" Último intento: "+r.sc+" %.":"");btn=(r?"Repetir el ":"Hacer el ")+"examen"}
   else if(st.type==="test"){title="Test "+st.t;sub="15 preguntas de las últimas clases, sin ayudas. Hay que hacerlo para seguir.";btn="Hacer el Test "+st.t}
   else if(st.type==="review"){title="Curso completo";sub="Ahora toca mantenerlo: repaso diario, tus frases y el tutor en nivel nativo.";btn="Repaso de hoy"}
@@ -1495,7 +1498,7 @@ function renderHome(){try{if(SOLO)$("sync").hidden=true}catch(e){}try{const k=cu
   const mx=Math.max(1,...Array.from({length:7},(_,i)=>M.log[dstr(new Date(Date.now()-i*DAY))]||0)),bs=$("bars");bs.textContent="";
   try{$("sline").textContent=sk?"🔥 Llevas "+sk+(sk===1?" día seguido":" días seguidos")+" viniendo a clase.":"Una clase al día. Ven mañana también y empieza tu racha."}catch(e){}
   for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*DAY),c2=M.log[dstr(d)]||0,c=el("div",c2?"":"z"),b=el("i");b.style.height=Math.max(4,Math.round(c2/mx*62))+"px";c.append(document.createTextNode(c2||""),b,document.createTextNode(i?"DLMXJVS"[d.getDay()]:"Hoy"));bs.append(c)}}
-$("go").onclick=()=>{const st=nextStep();st.type==="ref"?startRef(st.p):st.type==="test"?startTest(st.t):st.type==="review"?startReview():startClass(st.k)};
+$("go").onclick=()=>{const st=nextStep();st.type==="ref"?startRef(st.p):st.type==="enc"?startEnc(st.p):st.type==="test"?startTest(st.t):st.type==="review"?startReview():startClass(st.k)};
 $("rev").onclick=startReview;
 /* ---------- plan ---------- */
 function renderPlan(){roll();const cur=curClass(),st=nextStep(),pc=pace(),box=$("pl-ph");box.textContent="";
@@ -1779,10 +1782,25 @@ async function tutorTurn(){if(!brain()){toast(SOLO?"Falta la clave de Gemini: p�
       if(tgt){const x=el("div","fix");const ln=(a,b2)=>{const d2=el("div");d2.append(el("small",null,a+" "),b2);d2.style.marginTop="4px";return d2};x.append(ln("Dijiste:",el("s",null,String(f.said||""))),ln("Mejor:",el("b",null,f.better)),ln("Por qué:",el("span",null,String(f.why||""))));if(f.also&&String(f.also).trim())x.append(ln("También puedes decir:",el("span",null,String(f.also))));x.append(el("i",null,"Guardada en tus lecciones."));const pb2=el("button","play","Oír la buena");pb2.style.marginTop="6px";pb2.onclick=()=>say(f.better);x.append(pb2);tgt.append(x);
         addCard("Dilo bien: «"+String(f.said||hist[hist.length-2].t)+"»",f.better.trim(),String(f.why||""))}}
   }catch(e){wait.querySelector(".e").textContent=e&&e.code==="rate_limited"?"Demasiadas peticiones seguidas. Espera un momento y reenvía.":e&&e.code==="bad_key"?"Esa clave de Gemini no vale. Revísala arriba.":e&&e.code==="no_model"?"Tu clave no da acceso a ningún modelo Flash de Gemini.":"No hubo respuesta. Vuelve a enviar.";if(e&&e.code==="not_granted")AI=null}
-  busy=false;$("tu-send").disabled=false}
-$("tu-go").onclick=()=>{location.hash="inicio"};$("tu-start").onclick=()=>{try{goalsShow()}catch(e){}if(!brain()){tutorTurn();return}hist=[];turns=0;$("tu-log").textContent="";$("tu-form").hidden=false;$("tu-tip").hidden=!!(DICT||SR);tutorTurn()};
+  busy=false;$("tu-send").disabled=false;try{encUpdate()}catch(e){}}
+
+/* ---------- Encuentro de nivel: conversación calificada, puerta para pasar de nivel ---------- */
+let ENC=null;const ENC_N=6,ENC_POOL=[["e_dir"],["e_tel","e_dev"],["e_farm","e_dir","e_dev"],["e_tv","e_prefs","e_pers"],["e_hr","e_pc"],["e_esc","e_gen"],["e_gen","e_ayer"]];
+function encUpdate(){const b=$("enc-bar");if(!ENC){b.hidden=true;return}b.hidden=false;const n=Math.min(ENC.n=turns,ENC_N);$("enc-t").textContent=n<ENC_N?"Habla con tu compañero. Llevas "+turns+" de "+ENC_N+" turnos.":"Ya puedes terminarlo cuando quieras. Cuantos más turnos, mejor te conoce para calificarte.";$("enc-end").disabled=turns<ENC_N||busy}
+function startEnc(p){if(!brain()){toast(SOLO?"Falta la clave de Gemini en el Tutor: pégala y pulsa Guardar.":"El tutor necesita la app abierta dentro de Claude con tu sesión.");location.hash="#tutor";return}
+  const ids=ENC_POOL[Math.min(p,ENC_POOL.length-1)],s0=TUTOR.find(x=>x.id===ids[Math.floor(Math.random()*ids.length)]);ENC={p,s:s0,n:0,go:1};TCLS=null;closeLesson();location.hash="#tutor";
+  setTimeout(()=>{try{tsc=Object.assign({},s0,{p:s0.p+" This is a graded level conversation: stay in role and keep it natural, about eight exchanges."});tutorGate();scrollTo(0,0);$("tu-start").click();encUpdate()}catch(e){}},150)}
+async function encGrade(){if(!ENC||busy)return;const mine=hist.filter(h=>h.w==="Y").map(h=>h.t);if(mine.length<ENC_N)return;busy=true;$("enc-end").disabled=true;$("enc-t").textContent="Calificando tu Encuentro…";
+  const lv=PHASES[ENC.p].lv,prompt="You are an examiner for a Spanish-speaking adult learner of American English at level "+lv+". Below is what the learner said during a role-play ("+ENC.s.t+"). Grade ONLY the learner's lines for level "+lv+": (1) they understood and answered what was asked, (2) they stayed on topic and used complete, understandable sentences, (3) grammar and vocabulary are acceptable for "+lv+", (4) they could keep the conversation going. Score 0 to 100. 70 or more means a pass. Be fair and consistent: a few small mistakes still pass if the message is clear. Learner lines:\n"+mine.map((t,i)=>(i+1)+". "+t).join("\n")+"\nReturn ONLY JSON: {\"score\": number, \"good\": one or two short sentences in Spanish about what they did well, \"fix\": one or two short sentences in Spanish about what to improve}.";
+  try{const o=await askJSON(prompt),sc=Math.max(0,Math.min(100,Math.round(+o.score)));if(!isFinite(sc))throw 0;roll();M.enc=M.enc||{};const ok=sc>=70;if(ok||!(M.enc[ENC.p]&&M.enc[ENC.p].ok))M.enc[ENC.p]={d:today(),sc,ok:ok||!!(M.enc[ENC.p]&&M.enc[ENC.p].ok)};saveMeta();
+    const bar=$("enc-bar");bar.textContent="";bar.append(el("div","lbl","Encuentro de nivel "+lv+": "+sc+" %"),el("p",null,ok?"Aprobado. "+String(o.good||""):"Todavía no. "+String(o.fix||"")),el("p","hs",ok?"Ya puedes seguir con el siguiente nivel.":"Repítelo con otra situación cuando quieras. Hace falta un 70 %."));
+    const b1=el("button","btn",ok?"Volver al inicio":"Repetir el Encuentro");b1.style.marginTop="10px";b1.onclick=()=>{const q=ENC.p;ENC=null;ok?(location.hash="inicio"):startEnc(q)};bar.append(b1);try{M.enc[ENC.p].ok&&(M.done.tutor=1)}catch(e){}}
+  catch(e){$("enc-t").textContent="No pude calificarlo ahora. Pulsa otra vez.";$("enc-end").disabled=false}
+  busy=false}
+$("enc-end").onclick=encGrade;
+$("tu-go").onclick=()=>{location.hash="inicio"};$("tu-start").onclick=()=>{if(ENC&&!ENC.go){ENC=null;encUpdate()}else if(ENC)ENC.go=0;try{goalsShow()}catch(e){}if(!brain()){tutorTurn();return}hist=[];turns=0;$("tu-log").textContent="";$("tu-form").hidden=false;$("tu-tip").hidden=!!(DICT||SR);tutorTurn()};
 $("tu-form").onsubmit=e=>{e.preventDefault();const t=$("tu-in").value.trim();if(!t||busy)return;$("tu-in").value="";bubble("Y",t);hist.push({w:"Y",t});
-  roll();M.xp=(M.xp||0)+5;if(++turns>=4&&!M.done.tutor){M.done.tutor=1;M.done.talk=1;toast("Cuatro turnos hablados. Sigue si quieres.")}saveMeta();tutorTurn()};
+  roll();M.xp=(M.xp||0)+5;if(++turns>=4&&!M.done.tutor){M.done.tutor=1;M.done.talk=1;toast("Cuatro turnos hablados. Sigue si quieres.")}saveMeta();try{encUpdate()}catch(e){}tutorTurn()};
 $("tu-lvl").value=M.lvl||"base";$("tu-lvl").onchange=e=>{M.lvl=e.target.value;saveMeta()};
 $("tu-mic").onclick=()=>{if(SR&&!DICT){const b=$("tu-mic");b.classList.add("on");hear().then(a=>{const i=$("tu-in");i.value=(i.value+" "+a[0]).trim()},()=>toast("No te oí. Toca Mic, espera el pitido y habla cerca del móvil.")).then(()=>b.classList.remove("on"));return}if(!DICT)return;if($("tu-mic").classList.contains("on"))DICT.stop().catch(()=>{});
   else DICT.start().catch(e=>{if(e&&e.code==="not_granted"){$("tu-mic").hidden=true;$("tu-tip").hidden=false}})};
