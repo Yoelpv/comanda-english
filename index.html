@@ -71,6 +71,18 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
 .add label{display:block;margin:12px 0 6px}
 .add textarea,.add input{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 12px;resize:vertical}
 .add .msg{font-size:15px;color:var(--mute);margin-top:10px;min-height:1.4em}
+#mapx{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+#mapx .mtop{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--bg);z-index:2}
+#mapx .mtabs{display:flex;gap:6px;flex:1}#mapx .mtabs button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 6px;font-weight:800;font-size:14px}
+#mapx .mtabs button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+#mapx .mx{border:0;background:var(--card);color:var(--ink);border-radius:12px;width:42px;height:42px;font-size:18px}
+#mapx .mbody{max-width:520px;margin:0 auto;padding:4px 16px 40px}
+#mapx .mwrap{margin:12px 0}.mapsvg{width:100%;height:auto;display:block;border-radius:18px;touch-action:manipulation}
+#mapx .mline{font-weight:800;font-size:18px;margin:8px 0}
+#mapx .mrow{display:flex;gap:8px;margin:10px 0}#mapx .mrow .btn{flex:1;font-size:15px;padding:11px 8px}
+#mapx .mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#mapx .mbtns .btn{font-size:15px;padding:10px 8px;text-align:center}#mapx .mbtns .btn b,#mapx .mbtns .btn small{display:block}#mapx .mbtns .btn small{font-weight:600;color:var(--mute);font-size:12px}
+#mapx .mbtns .btn:first-child{grid-column:1/-1}
+#mapx .mfb{border-radius:16px;padding:12px 14px;margin-top:12px}#mapx .mfb.ok{background:var(--okbg)}#mapx .mfb.bad{background:var(--badbg)}
 </style>
 <section id="v-inicio" class="view">
   <div class="card">
@@ -149,6 +161,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:f
     <p class="hs">Cada palabra entra con una imagen real, la oyes y la dices. Después solo ves la imagen y tienes que saber la palabra en inglés, sin pasar por el español. Si aciertas, tarda más en volver; si fallas, vuelve antes.</p>
     <button class="btn" id="wg-go" style="margin-top:14px">Entrenar ahora</button>
   </div>
+  <div class="card"><h3>🗺️ Mapa: cómo llegar</h3><p class="hs">Practica direcciones en un mapa: oyes las indicaciones y tocas adónde llegas, o un turista te pregunta y le guías tú (go straight, turn left…). Cada mapa es distinto.</p><div class="mrowp" style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="map-oir" style="flex:1">Seguir indicaciones</button><button class="btn gh" id="map-dar" style="flex:1">Dar indicaciones</button></div></div>
   <div class="card"><h3>Mis palabras</h3><div id="wg-list"></div><p class="hs" style="margin-top:12px">Imágenes: Wikipedia / Wikimedia Commons.</p></div>
 </section>
 <section id="v-plan" class="view" hidden>
@@ -2236,8 +2249,74 @@ function materia(k,go){const cl=CLASSES[k],cnt={};cl.cards.forEach(c=>cnt[c.k]=(
   if(note){const n=el("div","add");n.style.marginTop="12px";n.append(el("div","lbl","Lo que vas a aprender"),el("p",null,note));x.append(n)}
   x.append(el("div","lbl","Las "+cl.cards.length+" frases de hoy"));x.lastChild.style.marginTop="16px";{const lg=el("p","hs");lg.innerHTML='Toca una palabra para ver su significado. Colores: <span class="pos-v">verbo</span> · <span class="pos-n">sustantivo</span> · <span class="pos-a">adjetivo</span>';x.append(lg)}
   cl.cards.forEach(c=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(c.en);d.append(posEl(c.en,"b",1),pronEl(c.en),el("small",null,c.tr||c.k==="R"||c.l?c.es:paraQue(c.es)));if(c.tr&&c.n)d.append(el("small",null,"💡 "+c.n));r.append(b,d);x.append(r)});
+  if(cl.cards.some(c=>/^(l0[1-7]|g0[1-6]|g28|j26)$/.test(c.id))){const mb=el("button","btn gh","🗺️ Practicar en el mapa");mb.style.marginTop="14px";mb.onclick=()=>openMap("oir");x.append(mb)}
   x.append(el("p","hs","Óyelas una vez. Después las dices tú y la app comprueba que se te entiende; luego los ejercicios"+(sceneFor(k)?", una escena":"")+" y el tutor."));
   footer("Paso 2 · Oírlas y repetirlas",go)}
+
+/* ---------- mapa: seguir y dar direcciones ---------- */
+const MPL=[["bank","el banco","🏦"],["pharmacy","la farmacia","💊"],["café","la cafetería","☕"],["hotel","el hotel","🏨"],["museum","el museo","🏛️"],["supermarket","el supermercado","🛒"],["bakery","la panadería","🥖"],["post office","correos","📮"],["gym","el gimnasio","🏋️"],["library","la biblioteca","📚"],["movie theater","el cine","🎬"],["bookstore","la librería","📖"]];
+const MNUM=["","one","two","three","four"],MNUMES=["","una","dos","tres","cuatro"];
+const MD=[[0,-1],[1,0],[0,1],[-1,0]];/* N E S O */
+const aEs=s=>s.startsWith("el ")?"al "+s.slice(3):"a "+s;
+const MX={mode:"oir",n:0,ok:0,round:null,me:null,steps:[],done:false};
+const mp=(i,j)=>[40+80*i,40+80*j];
+function mSlot(a,b,dir,side){const[x1,y1]=mp(a[0],a[1]),[x2,y2]=mp(b[0],b[1]),d=MD[dir],l=[d[1],-d[0]],s=side==="left"?1:-1;return[(x1+x2)/2+l[0]*26*s,(y1+y2)/2+l[1]*26*s]}
+const mKey=(a,b,side,dir)=>{/* misma acera, sin importar el sentido */const d=MD[dir],l=[d[1],-d[0]],s=side==="left"?1:-1;const p=[(a[0]+b[0])/2+l[0]*.3*s,(a[1]+b[1])/2+l[1]*.3*s];return p[0].toFixed(2)+","+p[1].toFixed(2)};
+function mRoute(){const n=1+Math.floor(Math.random()*3),turn=["","left","right"][Math.floor(Math.random()*3)],m=turn?1+Math.floor(Math.random()*2):0,side=Math.random()<.5?"left":"right";
+  let pos=[2,4],dir=0,path=[[2,4]],prev=null;for(let i=0;i<n;i++){prev=pos;pos=[pos[0],pos[1]-1];path.push(pos)}
+  if(turn){dir=turn==="left"?3:1;for(let i=0;i<m;i++){prev=pos;pos=[pos[0]+MD[dir][0],pos[1]+MD[dir][1]];path.push(pos)}}
+  const en=(n===1?"Go straight for one block":"Go straight for "+MNUM[n]+" blocks")+(turn?", then turn "+turn+". Walk "+(m===1?"one more block":"two more blocks")+".":".")+" It's on your "+side+".";
+  const es=(n===1?"Sigue recto una manzana":"Sigue recto "+MNUMES[n]+" manzanas")+(turn?" y luego gira a la "+(turn==="left"?"izquierda":"derecha")+". Camina "+(m===1?"una manzana más":"dos manzanas más")+".":".")+" Está a tu "+(side==="left"?"izquierda":"derecha")+".";
+  return{a:prev,b:pos,dir,side,path,en,es}}
+function mPlaces(r){const pl=shuffle(MPL).slice(0,6),used=new Set(),out=[];const t={p:pl[0],a:r.a,b:r.b,dir:r.dir,side:r.side,goal:1};used.add(mKey(r.a,r.b,r.side,r.dir));out.push(t);
+  /* un vecino justo enfrente, para obligar a fijarse en izquierda/derecha */
+  const opp=r.side==="left"?"right":"left";out.push({p:pl[1],a:r.a,b:r.b,dir:r.dir,side:opp});used.add(mKey(r.a,r.b,opp,r.dir));
+  let k=2,guard=0;while(k<pl.length&&guard++<200){const vert=Math.random()<.5,i=Math.floor(Math.random()*5),j=Math.floor(Math.random()*4);const a=vert?[i,j]:[j,i],b=vert?[i,j+1]:[j+1,i],dir=vert?0:1,side=Math.random()<.5?"left":"right";const key=mKey(a,b,side,dir);if(used.has(key))continue;const xy=mSlot(a,b,dir,side);if(xy[0]<34||xy[0]>366||xy[1]<34||xy[1]>360)continue;if(out.some(q=>{const z=mSlot(q.a,q.b,q.dir,q.side);return Math.hypot(z[0]-xy[0],z[1]-xy[1])<58}))continue;if(Math.hypot(xy[0]-200,xy[1]-360)<50)continue;used.add(key);out.push({p:pl[k++],a,b,dir,side})}
+  return out}
+function mSvg(round,showPath){const NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 400 400");s.setAttribute("class","mapsvg");
+  const add=(t,at)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);s.append(e);return e};
+  add("rect",{x:0,y:0,width:400,height:400,fill:"#DDE7D4",rx:18});
+  for(let i=0;i<5;i++){add("line",{x1:40+80*i,y1:20,x2:40+80*i,y2:380,stroke:"#FFFFFF","stroke-width":24,"stroke-linecap":"round"});add("line",{x1:20,y1:40+80*i,x2:380,y2:40+80*i,stroke:"#FFFFFF","stroke-width":24,"stroke-linecap":"round"})}
+  if(showPath){const pts=round.r.path.map(p=>mp(p[0],p[1]).join(",")).join(" ");add("polyline",{points:pts,fill:"none",stroke:"#2F5BFF","stroke-width":7,"stroke-dasharray":"10 8","stroke-linecap":"round"})}
+  round.pl.forEach((q,ix)=>{const[x,y]=mSlot(q.a,q.b,q.dir,q.side),g=document.createElementNS(NS,"g");g.setAttribute("data-i",ix);g.style.cursor="pointer";
+    const bg=document.createElementNS(NS,"circle");bg.setAttribute("cx",x);bg.setAttribute("cy",y);bg.setAttribute("r",19);bg.setAttribute("fill",q.mark||"#FFFFFF");bg.setAttribute("stroke",q.ring||"#98A2B3");bg.setAttribute("stroke-width",q.ring?4:2);
+    const tx=document.createElementNS(NS,"text");tx.setAttribute("x",x);tx.setAttribute("y",y+7);tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size",20);tx.textContent=q.p[2];
+    const lb=document.createElementNS(NS,"text");lb.setAttribute("x",x);lb.setAttribute("y",y+33);lb.setAttribute("text-anchor","middle");lb.setAttribute("font-size",11);lb.setAttribute("font-weight",800);lb.setAttribute("fill","#1C2333");lb.textContent=q.p[0];
+    g.append(bg,tx,lb);s.append(g)});
+  const me=round.me||{p:[2,4],dir:0},[mx,my]=mp(me.p[0],me.p[1]),rot=me.dir*90;
+  add("circle",{cx:mx,cy:my,r:15,fill:"#2F5BFF",stroke:"#fff","stroke-width":3});
+  const ar=add("path",{d:"M0,-9 L7,6 L0,2 L-7,6 Z",fill:"#fff"});ar.setAttribute("transform","translate("+mx+","+my+") rotate("+rot+")");
+  if(!round.me||(round.me.p[0]===2&&round.me.p[1]===4)){const t=add("text",{x:mx,y:my+34,"text-anchor":"middle","font-size":11,"font-weight":800,fill:"#2F5BFF"});t.textContent="You are here"}
+  return s}
+function openMap(mode){MX.mode=mode||MX.mode||"oir";MX.n=0;MX.ok=0;let o=$("mapx");if(!o){o=el("div");o.id="mapx";document.body.append(o)}o.hidden=false;mNext()}
+function closeMap(){const o=$("mapx");if(o)o.hidden=true;try{speechSynthesis.cancel()}catch(e){}}
+function mHead(o){o.textContent="";const top=el("div","mtop"),x=el("button","mx","✕");x.onclick=closeMap;const tabs=el("div","mtabs");[["oir","Sigue las indicaciones"],["dar","Da tú las indicaciones"]].forEach(([m,t])=>{const b=el("button",MX.mode===m?"on":"",t);b.onclick=()=>{MX.mode=m;MX.n=0;MX.ok=0;mNext()};tabs.append(b)});top.append(tabs,x);o.append(top)}
+function mNext(){const o=$("mapx");mHead(o);if(MX.n>=6){const d=el("div","mbody");d.append(el("h2",null,MX.ok+" de 6"),el("p","hs",MX.ok>=5?"Muy bien. Ya te mueves por la ciudad en inglés.":"Repite otra ronda: cada mapa es distinto."));const b=el("button","btn","Otra ronda");b.onclick=()=>{MX.n=0;MX.ok=0;mNext()};const c=el("button","btn gh","Cerrar");c.style.marginTop="10px";c.onclick=closeMap;d.append(b,c);o.append(d);return}
+  const r=mRoute(),round={r,pl:mPlaces(r),me:null};MX.round=round;MX.steps=[];MX.done=false;MX.n++;
+  const body=el("div","mbody");o.append(body);body.append(el("div","kind",MX.n+" / 6"));
+  if(MX.mode==="oir"){body.append(el("h3",null,"Escucha y toca el sitio al que llegas"));const es=el("p","hs",r.es);es.hidden=true;const en=el("p","mline",r.en);en.hidden=true;
+    const row=el("div","mrow"),b1=el("button","btn gh","🔊 Oír"),b2=el("button","btn gh","🐢 Despacio"),b3=el("button","btn gh","Ver texto");b1.onclick=()=>say(r.en);b2.onclick=()=>say(r.en,.65);b3.onclick=()=>{en.hidden=false;es.hidden=false};row.append(b1,b2,b3);body.append(row,en,es);
+    const wrap=el("div","mwrap");body.append(wrap);const draw=(path)=>{wrap.textContent="";const s=mSvg(round,path);wrap.append(s);if(!MX.done)s.querySelectorAll("g[data-i]").forEach(g=>g.onclick=()=>mPick(+g.getAttribute("data-i"),draw,body,en,es))};draw(false);setTimeout(()=>say(r.en),350)}
+  else{const t=round.pl[0];t.ring="#F59E0B";t.mark="#FFF4DB";body.append(el("h3",null,"Un turista te para: «Excuse me, how do I get to the "+t.p[0]+"?»"),el("p","hs","Lleva el punto azul hasta "+t.p[1]+" con las indicaciones. Cada botón lo dice en voz alta."));
+    const wrap=el("div","mwrap"),said=el("p","mline","");body.append(wrap,said);round.me={p:[2,4],dir:0};const draw=()=>{wrap.textContent="";wrap.append(mSvg(round,false))};draw();
+    const grid=el("div","mbtns");const B=(en,es,f)=>{const b=el("button","btn gh");b.append(el("b",null,en),el("small",null,es));b.onclick=()=>{if(MX.done)return;if(f()===false)return;say(en);draw();said.textContent=mSentence(MX.steps)};grid.append(b)};
+    B("Go straight one block","Sigue recto una manzana",()=>{const d=MD[round.me.dir],n=[round.me.p[0]+d[0],round.me.p[1]+d[1]];if(n[0]<0||n[0]>4||n[1]<0||n[1]>4){toast("Por ahí no hay calle.");return false}round.me.prev=round.me.p;round.me.p=n;MX.steps.push("S")});
+    B("Turn left","Gira a la izquierda",()=>{round.me.dir=(round.me.dir+3)%4;MX.steps.push("L")});
+    B("Turn right","Gira a la derecha",()=>{round.me.dir=(round.me.dir+1)%4;MX.steps.push("R")});
+    B("It's on your left","Está a tu izquierda",()=>{MX.steps.push("l");mCheck(round,"left",body,said)});
+    B("It's on your right","Está a tu derecha",()=>{MX.steps.push("r");mCheck(round,"right",body,said)});
+    const z=el("button","btn gh","↺ Empezar de nuevo");z.onclick=()=>{if(MX.done)return;round.me={p:[2,4],dir:0};MX.steps=[];said.textContent="";draw()};
+    body.append(grid,z)}}
+function mPick(i,draw,body,en,es){if(MX.done)return;MX.done=true;const q=MX.round.pl[i],ok=!!q.goal,t=MX.round.pl[0];if(ok)MX.ok++;q.mark=ok?"#DDF6EA":"#FCE3E4";q.ring=ok?"#12996A":"#D93A40";t.mark="#DDF6EA";t.ring="#12996A";draw(true);en.hidden=false;es.hidden=false;
+  body.append(mFb(ok,ok?"¡Eso es! Has llegado "+aEs(t.p[1])+".":"No. Era "+t.p[1]+" ("+t.p[0]+"). Mira la ruta en azul.",null))}
+function mSentence(st){const out=[];let i=0;while(i<st.length){const c=st[i];if(c==="S"){let n=0;while(st[i]==="S"){n++;i++}out.push(n===1?"go straight for one block":"go straight for "+(MNUM[n]||n)+" blocks");continue}out.push(c==="L"?"turn left":c==="R"?"turn right":c==="l"?"it's on your left":"it's on your right");i++}
+  if(!out.length)return"";let s=out.join(", ");const k=s.lastIndexOf(", ");if(out.length>1&&/^it's/.test(out[out.length-1]))s=s.slice(0,k)+", and "+s.slice(k+2);return s[0].toUpperCase()+s.slice(1)+"."}
+function mCheck(round,side,body,said){MX.done=true;const me=round.me,t=round.pl[0];let ok=false;if(me.prev){const d=MD[me.dir],moved=[me.p[0]-me.prev[0],me.p[1]-me.prev[1]];if(moved[0]===d[0]&&moved[1]===d[1]&&mKey(me.prev,me.p,side,me.dir)===mKey(t.a,t.b,t.side,t.dir))ok=true}
+  if(ok)MX.ok++;said.textContent=mSentence(MX.steps);const sent=said.textContent;body.append(mFb(ok,ok?"¡Perfecto! El turista llega "+aEs(t.p[1])+". Ahora dilo todo de corrido:":"Así no llega "+aEs(t.p[1])+". Fíjate: el sitio tiene que quedar en la última manzana que recorres, y a ese lado. Una forma de decirlo: «"+MX.round.r.en+"» (desde el punto de salida puede haber otros caminos).",ok?sent:MX.round.r.en))}
+function mFb(ok,msg,sent){const d=el("div","mfb "+(ok?"ok":"bad"));d.append(el("p",null,msg));if(sent){const p=el("p","mline",sent);const row=el("div","mrow"),o=el("button","btn gh","🔊 Oír");o.onclick=()=>say(sent);row.append(o);
+    if(SR){const m=el("button","btn gh","🎤 Decirlo");m.onclick=async()=>{m.disabled=true;m.textContent="Te escucho…";try{const alts=await hear(),t=norm(sent);let bd=1e9;for(const a of alts)bd=Math.min(bd,lev(norm(a),t));const r=bd/Math.max(1,t.length);m.textContent=r<=.2?"✅ Se te entiende":r<=.4?"🟡 Casi: repítelo":"❌ Otra vez";m.disabled=false}catch(e){m.disabled=false;m.textContent="🎤 No te oí. Otra vez"}};row.append(m)}
+    d.append(p,row)}
+  const n=el("button","btn",MX.n>=6?"Ver resultado":"Siguiente");n.style.marginTop="12px";n.onclick=mNext;d.append(n);return d}
 
 /* ---------- gimnasio de tiempos: frases generadas con el conjugador revisado ---------- */
 const GV=[["work","nights","trabajar de noche"],["go","to the gym","ir al gimnasio"],["eat","at home","comer en casa"],["call","my mom","llamar a mi madre"],["buy","bread","comprar pan"],["see","my friends","ver a mis amigos"],["take","the bus","coger el autobús"],["make","dinner","hacer la cena"],["watch","TV","ver la tele"],["study","English","estudiar inglés"],["drink","coffee","tomar café"],["write","emails","escribir correos"],["drive","to work","ir en coche al trabajo"],["clean","the kitchen","limpiar la cocina"],["pay","the bill","pagar la cuenta"],["play","soccer","jugar al fútbol"],["tell","the truth","decir la verdad"],["meet","my boss","reunirse con mi jefe"],["have","lunch","almorzar"],["get","home late","llegar tarde a casa"],["leave","early","salir pronto"],["speak","English","hablar inglés"],["sleep","eight hours","dormir ocho horas"],["run","in the park","correr en el parque"],["help","my coworkers","ayudar a mis compañeros"],["send","the report","enviar el informe"],["wear","a uniform","llevar uniforme"],["bring","the menu","traer la carta"],["cook","for my family","cocinar para mi familia"],["open","the restaurant","abrir el restaurante"]];
@@ -2452,7 +2531,7 @@ function renderWords(){const pool=wgPool(),seen=pool.filter(w=>wst(w).seen),due=
   $("wg-go").textContent=due||nw?"Entrenar ahora · unos 5 minutos":"Hoy no hay pendientes";
   const box=$("wg-list");box.textContent="";if(!seen.length){box.append(el("p","hs","Aquí irán apareciendo tus palabras, con su imagen y cuándo vuelven."));return}
   seen.forEach(w=>{const r=el("div","vr"),b=el("button","play","Oír"),d=el("div");b.onclick=()=>say(w.en);wpic(r,w,true);d.append(el("b",null,w.en),pronEl(w.en),el("small",null,w.es+" · vuelve "+vuelve(wst(w).due||Date.now())));r.append(d,b);box.append(r)})}
-$("wg-go").onclick=wgStart;
+$("wg-go").onclick=wgStart;$("map-oir").onclick=()=>openMap("oir");$("map-dar").onclick=()=>openMap("dar");
 const CURSO=["plan","palabras","escenas","lexico","progreso"];
 (function(){CURSO.forEach(v=>{const d=el("div","subnav");[["plan","Clases"],["palabras","Palabras"],["escenas","Serie"],["lexico","Verbos y tiempos"],["progreso","Lo que ya sé"]].forEach(([h,t])=>{const a=el("a",null,t);a.href="#"+h;d.append(a)});$("v-"+v).prepend(d)});
   const vi=$("v-inicio"),hero=vi.querySelector(".hero");vi.prepend(hero);[$("week").closest(".card"),$("tasks"),vi.querySelector(".ring"),$("eco"),vi.querySelector(".grid"),$("bars").closest(".card")].forEach(e=>{if(e)e.style.display="none"});
