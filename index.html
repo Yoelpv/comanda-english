@@ -18,7 +18,7 @@ main{max-width:520px;margin:0 auto}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .card{background:var(--card);border-radius:22px;padding:18px;margin-top:14px}
 .btn{display:block;width:100%;border:0;border-radius:16px;background:var(--pri);color:var(--on);font-weight:900;font-size:19px;padding:15px 18px;box-shadow:0 5px 0 var(--prid);transition:transform .06s,box-shadow .06s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--prid)}.btn:disabled{opacity:.45}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--prid)}.btn:disabled{background:var(--card);color:var(--mute);box-shadow:none;border:2px solid var(--line);cursor:default}
 .btn.gh{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:17px}
 .lbl{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 [hidden]{display:none!important}
@@ -420,7 +420,8 @@ select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padd
 #ex textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:18px;resize:none;font-size:19px;font-weight:800}
 .lfoot{position:fixed;left:0;right:0;bottom:0;padding:14px 16px 18px;background:var(--bg);border-top:2px solid var(--line)}
 .lfoot>div{max-width:520px;margin:0 auto}
-#fb{border-top:0;animation:up .22s ease-out}@keyframes up{from{transform:translateY(100%)}}
+#fb{border-top:0;animation:up .22s ease-out}
+@media(min-width:800px){.lbody{flex:0 1 auto;padding-bottom:6px}.lfoot{position:static;border-top:0;padding-top:6px}#lesson:has(#fb:not([hidden])) #l-foot{display:none}}@keyframes up{from{transform:translateY(100%)}}
 #fb.ok{background:var(--okbg)}#fb.bad{background:var(--badbg)}#fb.near{background:color-mix(in srgb,var(--sun) 22%,var(--card))}
 #fb h3{font-size:22px}#fb.ok h3{color:var(--ok)}#fb.bad h3{color:var(--bad)}
 #fb .en{font-weight:900;font-size:19px;margin-top:6px}#fb .es{color:var(--mute);font-size:15px}
