@@ -472,9 +472,46 @@ nav a[aria-current="page"]{color:var(--pri)}nav a[aria-current="page"] span{filt
 <script>
 "use strict";
 /* ---------- contenido. Los ids salen de la letra del tema + posición: añade siempre al final, nunca reordenes ---------- */
-const DECKS={O:"Primeros pasos",J:"Viajes",D:"Discusiones y límites",A:"Verbos y tiempos",V:"Opinar y argumentar",Z:"Matices de nativo",S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",L:"Vida diaria",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
+const DECKS={O:"Primeros pasos",J:"Viajes",D:"Discusiones y límites",A:"Verbos y tiempos",V:"Opinar y argumentar",Z:"Matices de nativo",S:"Sala",C:"Cliente · oído",B:"Conversación",I:"Ingeniería",Q:"Entrevista · oído",L:"Vida diaria",K:"Letras, números y hora",X:"Vida diaria 2",N:"Nativo real · oído",P:"Giros y phrasal verbs",H:"Humor y trato",G:"Guiar y ayudar",T:"Ingeniería en reuniones",R:"Respuestas rápidas",M:"Mis frases"};
 const LISTEN={C:1,Q:1,N:1};
 const RAW={
+ K:[
+["Di las primeras letras del abecedario.","A, B, C, D, E.","Las vocales suenan distinto que en español: A = éi, E = i, I = ái, O = óu, U = iú."],
+["Sigue con las letras F a J.","F, G, H, I, J.","G = yi, J = yei, H = eich."],
+["Sigue con las letras K a P.","K, L, M, N, O, P."],
+["Sigue con las letras Q a V.","Q, R, S, T, U, V.","Q = kiú, R = ar, V = vi (no se confunde con la B: B = bi)."],
+["Termina con las letras W a Z.","W, X, Y, Z.","W = dáblyu, Y = uái, Z = zi (en inglés americano)."],
+["Pregunta cómo se pronuncia una letra.","How do you say this letter?"],
+["Pregunta si es con A o con E.","Is that with an A or an E?"],
+["¿Cómo se escribe tu nombre?","How do you spell your name?","«Spell» es deletrear: dices las letras una a una."],
+["Deletrea un apellido.","It's S-M-I-T-H."],
+["Pide que te lo deletreen.","Can you spell that, please?"],
+["Pregunta si es una L o dos.","Is that with one L or two?"],
+["Pide que lo repitan despacio.","Could you say that again slowly?"],
+["¿Cuál es tu apellido?","What's your last name?"],
+["Dile tu apellido.","My last name is Smith."],
+["Cuenta de uno a cinco.","One, two, three, four, five."],
+["Cuenta de seis a diez.","Six, seven, eight, nine, ten."],
+["Cuenta de once a quince.","Eleven, twelve, thirteen, fourteen, fifteen."],
+["Di las decenas.","Twenty, thirty, forty, fifty.","Cuidado: thirTEEN (13) y THIRty (30) se parecen; en los «-teen» el acento cae al final."],
+["Di cien.","One hundred."],
+["¿Cuál es tu teléfono?","What's your phone number?"],
+["Di un teléfono en voz alta.","It's six one two, four five six."],
+["¿Qué hora es?","What time is it?"],
+["Son las tres en punto.","It's three o'clock."],
+["Son las cuatro y media.","It's half past four."],
+["Son las dos y cuarto.","It's a quarter past two."],
+["Son las seis menos cuarto.","It's a quarter to six."],
+["Hoy es lunes.","Today is Monday."],
+["Mañana es martes.","Tomorrow is Tuesday."],
+["¿De qué color es?","What color is it?"],
+["Es rojo y blanco.","It's red and white."],
+["Esta es mi madre.","This is my mother."],
+["Ella es mi hermana.","She's my sister.","«She» = ella. En inglés no cambia «sister» según quién habla."],
+["Tengo dos hermanos.","I have two brothers."],
+["¿Cuántos años tienes?","How old are you?"],
+["Tengo treinta años.","I'm thirty years old.","En inglés se dice «soy» treinta años (I'm), no «tengo»."],
+],
  L:[
 ["¿Perdone, cómo llego a la estación?","Excuse me, how do I get to the station?"],
 ["Sigue recto.","Go straight ahead.","«Straight» = recto. «Go straight» también se dice «keep going»."],
@@ -519,6 +556,37 @@ const RAW={
 ["En mi opinión, es buena idea.","In my opinion, it's a good idea."],
 ["No estoy seguro, déjame pensarlo.","I'm not sure, let me think about it."],
 ],
+ X:[
+["Llevo tres años viviendo aquí.","I've lived here for three years.","«I've lived» = he vivido. Se usa para algo que empezó antes y sigue hasta ahora."],
+["¿Cuánto tiempo llevas viviendo aquí?","How long have you lived here?"],
+["Nunca he estado en Nueva York.","I've never been to New York."],
+["¿Has probado alguna vez el sushi?","Have you ever tried sushi?"],
+["Ya he comido.","I've already eaten."],
+["Todavía no he terminado.","I haven't finished yet."],
+["Ella acaba de irse.","She has just left."],
+["Mañana la voy a llamar.","I'm going to call her tomorrow."],
+["Yo te ayudo.","I'll help you.","«I'll» = I will. Se usa para decidir algo en el momento."],
+["Estaré allí a las seis.","I'll be there at six."],
+["Va a llover.","It's going to rain."],
+["Esta noche he quedado con un amigo.","I'm meeting a friend tonight.","El presente continuo con hora o día concreto = plan ya acordado."],
+["Quizá vaya al gimnasio.","Maybe I'll go to the gym."],
+["Voy a empezar la semana que viene.","I'm going to start next week."],
+["No me encuentro bien.","I don't feel well."],
+["Me duele la cabeza.","I have a headache."],
+["Me duele la espalda.","My back hurts."],
+["Necesito ir al médico.","I need to see a doctor."],
+["¿Tiene algo para el resfriado?","Do you have anything for a cold?"],
+["Soy alérgico a los frutos secos.","I'm allergic to nuts.","Si eres mujer: «I'm allergic» no cambia. En inglés no hay género en el adjetivo."],
+["Tómelo dos veces al día.","Take it twice a day."],
+["¿Me lo puedo probar?","Can I try this on?"],
+["¿Dónde está el probador?","Where is the fitting room?"],
+["Me queda grande.","It's too big."],
+["Es demasiado caro.","It's too expensive."],
+["¿Lo tiene en negro?","Do you have it in black?"],
+["Me lo llevo.","I'll take it."],
+["¿Puedo devolverlo si no me queda bien?","Can I return it if it doesn't fit?"],
+],
+
  O:[
 ["Saluda", "Hello!"],
 ["Da los buenos días", "Good morning."],
@@ -1224,7 +1292,7 @@ let toastT;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;c
 
 /* ---------- imagen de cada frase: un emoji elegido por lo que dice ---------- */
 const PICS=[[/water|sparkling/,"💧"],[/wine|grapes/,"🍷"],[/beer|on tap/,"🍺"],[/coffee|dessert/,"☕"],[/steak|rare|medium/,"🥩"],[/octopus/,"🐙"],[/sea bass|salmon|shellfish/,"🐟"],[/soup/,"🍲"],[/bread/,"🍞"],[/fries|salad|sides/,"🍟"],[/pork|peppers/,"🫑"],[/spicy/,"🌶️"],[/nuts|allerg/,"🥜"],[/gluten|dairy/,"🌾"],[/vegetables/,"🥦"],[/tapas|sharing|share/,"🍢"],[/check|bill|pay|cash|card|fifty|change|afford/,"💳"],[/receipt/,"🧾"],[/tip/,"💶"],[/menu/,"📖"],[/kitchen/,"👨‍🍳"],[/plate|hot\b/,"🍽️"],[/restroom/,"🚻"],[/phone|call\b|breaking up/,"📞"],[/photo|cheese/,"📸"],[/cheers|on the house|on me/,"🥂"],[/pouring|rain/,"🌧️"],[/hot out|boiling/,"☀️"],[/soccer/,"⚽"],[/metro|get off/,"🚇"],[/walk|straight|lost|miss it|way/,"🧭"],[/pharmacy/,"💊"],[/ambulance|sit down/,"🚑"],[/translate|english|spanish|accent|say that|slowly|catch/,"🗣️"],[/screen|meeting|call it a day/,"🖥️"],[/deadline|friday|tomorrow|days/,"📅"],[/data|numbers|number/,"📊"],[/code|review|api/,"💻"],[/deploy|production|system|fix/,"🚀"],[/email|touch/,"✉️"],[/idea|approach/,"💡"],[/battery/,"🔋"],[/form|write/,"📝"],[/friend|team|coworkers|hand/,"🤝"],[/worn out|swamped|overslept/,"😮‍💨"],[/family|miss/,"👨‍👩‍👧"],[/think|sure|clue|bell|mean/,"🤔"],[/position|job|start|salary|weakness|living/,"💼"],[/engineer|platform|built|process|bottleneck/,"🛠️"],[/bank/,"🏦"],[/kidding|messing|good one|finest/,"😄"],[/sorry|mistake|my bad|on me\./,"🙏"],[/wait|minute|hurry|rush|time/,"⏳"],[/welcome|evening|night|trip|visiting|madrid/,"👋"],[/reservation|table|sit/,"🪑"],[/starving|spot|good here|recommend|tasting|meal/,"😋"],[/window|door/,"🪟"],[/weekend|late|get up/,"🛋️"]];
-const DPIC={O:"👋",J:"✈️",D:"🛡️",A:"🔤",V:"🗣️",Z:"🎩",S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",L:"🗺️",T:"🖥️",R:"⚡",M:"⭐"};
+const DPIC={O:"👋",J:"✈️",D:"🛡️",A:"🔤",V:"🗣️",Z:"🎩",S:"🍽️",C:"🙋",B:"💬",I:"🛠️",Q:"💼",N:"👂",P:"🧩",H:"😄",G:"🧭",L:"🗺️",K:"🔢",X:"🩺",T:"🖥️",R:"⚡",M:"⭐"};
 function pic(c){if(c.p)return c.p;const t=c.en.toLowerCase();for(const[r,e]of PICS)if(r.test(t))return c.p=e;return c.p=DPIC[c.k]||"💬"}
 
 /* ---------- estado y guardado ---------- */
@@ -1278,10 +1346,10 @@ function nextState(st0,g,now){const st=Object.assign({reps:0,lap:0},st0);let rq=
 
 /* ---------- el curso: cuatro fases, clases de 7 frases en orden fijo y un test cada 5 clases ---------- */
 const PHASES=[
- {lv:"A0",t:"Nivel 0 · Primeros pasos",d:"Saludar, dar las gracias y pedir ayuda",q:{O:99},p:["O"]},
+ {lv:"A0",t:"Nivel 0 · Primeros pasos",d:"Saludar, dar las gracias y pedir ayuda",q:{O:99,K:35},f:["O","K"],p:["O"]},
  {lv:"A1",t:"Nivel A1 · Base",d:"Los verbos de cada día en presente, pasado y futuro",q:{A:99},p:["A"]},
  {lv:"A2",f:["L"],t:"Nivel A2 · Sala",d:"Atender una mesa entera sin bloquearte",q:{L:42,S:48,C:30,R:16,N:16,H:10,J:99},p:["L","S","C","S","R","J","S","N","C","H"]},
- {lv:"B1",t:"Nivel B1 · Conversación",d:"Charlar, responder rápido y guiar a otros",q:{B:32,R:99,H:99,G:28,D:99},p:["B","R","G","D","B","H","G"]},
+ {lv:"B1",t:"Nivel B1 · Conversación",d:"Charlar, responder rápido y guiar a otros",q:{X:28,B:32,R:99,H:99,G:28,D:99},f:["X"],p:["B","R","G","D","B","H","G"]},
  {lv:"B1+",t:"Nivel B1+ · Ingeniería",d:"Presentarte, entrevistas y reuniones",q:{I:26,Q:8,T:30},p:["I","T","I","Q","T"]},
  {lv:"B2",t:"Nivel B2 · Inglés de nativo",d:"Giros, frases hechas y oído real",q:{N:99,P:36,V:99},p:["P","N","V"]},
  {lv:"C1",t:"Nivel C1 · Matices",d:"Ironía, tacto, registro formal y frases de nativo culto",q:{Z:99},p:["Z"]}];
@@ -1291,7 +1359,7 @@ function buildCourse(){CLASSES=[];CMAP={};const pos={};
     while(ph.p.some(can)){const k=ph.p[i++%ph.p.length];if(can(k)){const j=pos[k]||0;ids.push(BYK[k][j]);pos[k]=j+1;left[k]--}}
     for(let a=0;a<ids.length;a+=7){const part=ids.slice(a,a+7),last=CLASSES[CLASSES.length-1];if(part.length<4&&last&&last.ph===pi)last.cards.push(...part);else CLASSES.push({ph:pi,cards:part})}});
   CLASSES.forEach((cl,n)=>{const cnt={};cl.cards.forEach(c=>{cnt[c.k]=(cnt[c.k]||0)+1;CMAP[c.id]=n});
-    cl.title=cl.cards.every(c=>c.k==="L")?["Cómo llegar a un sitio","Dar pasos: first, then, next","Contar tu día en orden","Pedir ayuda y aclarar","Transporte y compras","Planes y opiniones"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(k=>DECKS[k].replace(" · oído","")).join(" + ")})}
+    cl.title=cl.cards.every(c=>c.k==="K")?["El abecedario","Deletrear tu nombre","Los números","La hora y los días","Colores, familia y edad"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:cl.cards.every(c=>c.k==="X")?["Lo que llevas haciendo: have + participio","Planes y futuro","Salud y farmacia","Ropa y tiendas"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:cl.cards.every(c=>c.k==="L")?["Cómo llegar a un sitio","Dar pasos: first, then, next","Contar tu día en orden","Pedir ayuda y aclarar","Transporte y compras","Planes y opiniones"][Math.floor((+cl.cards[0].id.slice(1)-1)/7)]:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2).map(k=>DECKS[k].replace(" · oído","")).join(" + ")})}
 const graduated=id=>{const s=ST.cards[id];return !!(s&&s.s)};
 const classDone=k=>CLASSES[k].cards.every(c=>graduated(c.id));
 function curClass(){for(let k=0;k<CLASSES.length;k++)if(!classDone(k))return k;return CLASSES.length}
