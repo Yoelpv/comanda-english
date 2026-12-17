@@ -39,3 +39,7 @@ Curso → Palabras. 157 palabras concretas repartidas por nivel, cada una con fo
 
 ## Técnica
 Un solo archivo `index.html` (HTML+CSS+JS), `sw.js` (copia sin conexión y aviso diario), `manifest.webmanifest`. Datos del alumno en `localStorage` (`comanda.v1`). Para publicar: commit a `main`.
+
+
+## 17-dic · Ejercicio nuevo «¿Cuál está bien escrita?»
+Inspirado en la dinámica de Wall Street English (dos respuestas casi iguales, una con errores). Se genera solo desde cada frase (`breakEn` cambia is/are, a/an, I/me, orden de palabras). Sale en la práctica de frases de 3+ palabras. Pendiente adaptar: resultado de clase con puntuación y «Continuar/Repetir», autoevaluación 1-4 por objetivo, preguntas «What about you?» con tus datos, y modelos Encounter cuando los pase.

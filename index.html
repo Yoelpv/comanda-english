@@ -1314,7 +1314,7 @@ function pickType(c,st){const n=words(c).length,short=c.en.length<=42,r=(st.reps
     return r===0&&!c.l?"speak":"echo"}
   if(c.l)return(!st.s&&st.lrn!==2)||n<3?"hearMeaning":"hearOrder";
   if(!st.s)return st.lrn===2?(n>=3?"order":"gap"):"choice";
-  if(st.s<6)return n>=3&&r?"order":"gap";
+  if(st.s<6)return n>=3&&r?(r===2?"spot":"order"):"gap";
   if(st.s<21)return r===0?"gap":r===1&&n>=3?"order":short?"type":"order";
   return r===0||!short?"speak":"type"}
 let L=null,IT=null,fbText="";
@@ -1385,7 +1385,7 @@ function head(kind,c,o){const x=$("ex");x.textContent="";if(L&&L.flow!=null)x.ap
 function footer(label,fn){const b=$("l-check");$("l-foot").hidden=!label;$("fb").hidden=true;if(!label)return b;b.textContent=label;b.disabled=!!fn.wait;b.onclick=fn;return b}
 function nextItem(){IT=L.items.shift();if(!IT)return L.flow!=null&&!L.scn&&sceneFor(L.flow)?classScene():finishLesson();$("l-prev").hidden=!L.prevC;$("l-prev").onclick=()=>{const c=L.prevC;if(!c)return;const b=sheet(c.en,pron(c.en)?"Suena: "+pron(c.en):"");b.append(el("p",null,c.es+(c.n?"  ·  "+c.n:"")));const pb=el("button","btn gh","Oírla otra vez");pb.style.marginTop="12px";pb.onclick=()=>say(c.en);b.append(pb,el("p","hs","Es la frase anterior. Cierra para seguir donde ibas."));say(c.en)};
   const done=L.n,tot=L.n+L.items.length+1;$("l-bar").style.width=(done/tot*100)+"%";$("l-combo").textContent=L.combo>=3?"🔥 "+L.combo:"";
-  const c=IT.c;({intro:exIntro,choice:exChoice,gap:exGap,hearGap:exGap,order:exOrder,type:exType,speak:exSpeak,echo:exSpeak,hearMeaning:exHearMeaning,hearOrder:exOrder,reply:exReply,replySay:exReply})[IT.t](c);
+  const c=IT.c;({intro:exIntro,choice:exChoice,spot:exSpot,gap:exGap,hearGap:exGap,order:exOrder,type:exType,speak:exSpeak,echo:exSpeak,hearMeaning:exHearMeaning,hearOrder:exOrder,reply:exReply,replySay:exReply})[IT.t](c);
   document.querySelector(".lbody").scrollTop=0}
 function peek(c){const b=el("button","peek","¿Qué significa?"),w=el("div");w.style.textAlign="center";b.onclick=()=>b.replaceWith(el("p","sub",c.es+(c.n?"  ·  💡 "+c.n:"")));w.append(b);return w}
 function selfRate(x,c){x.append(el("p","big",c.en));x.append(M.imm!==0?peek(c):el("p","sub",c.es));say(c.en);const box=el("div","opts two");[["No me salió","bad"],["Me salió","ok"]].forEach(([t,r])=>{const b=el("button","opt",t);b.onclick=()=>answer(r,null,true);box.append(b)});x.append(box);footer(null,{})}
@@ -1402,6 +1402,13 @@ function exReply(c){const sayIt=IT.t==="replySay",x=head(sayIt?"Te dicen esto. R
 function optList(x,list,right,after){const box=el("div","opts");let locked=false;
   list.forEach(t=>{const b=el("button","opt",t);b.onclick=()=>{if(locked)return;locked=true;const ok=t===right;b.classList.add(ok?"good":"wrong");
     if(!ok)[...box.children].find(o=>o.textContent===right).classList.add("good");setTimeout(()=>after(ok),ok?350:700)};box.append(b)});x.append(box);footer(null,{})}
+function breakEn(en){const w=en.split(" ");const tries=[];
+  const sw=[["is","are"],["are","is"],["am","is"],["has","have"],["have","has"],["do","does"],["does","do"],["a","an"],["an","a"],["in","on"],["on","in"],["at","in"],["to","at"],["was","were"],["were","was"],["the",""],["my","me"],["I","me"],["your","you"],["don't","doesn't"],["doesn't","don't"]];
+  w.forEach((t,i)=>{const core=t.replace(/[.,!?]$/,""),pun=t.slice(core.length);for(const[a,b]of sw)if(core.toLowerCase()===a.toLowerCase())tries.push(()=>{const n=w.slice();const nw=/^[A-Z]/.test(core)?b.charAt(0).toUpperCase()+b.slice(1):b;if(nw)n[i]=nw+pun;else n.splice(i,1);return n.join(" ")})});
+  if(w.length>=4)tries.push(()=>{const n=w.slice(),i=1+Math.floor(Math.random()*(w.length-3));[n[i],n[i+1]]=[n[i+1],n[i]];return n.join(" ")});
+  const r=tries.length?tries[Math.floor(Math.random()*tries.length)]():null;return r&&norm(r)!==norm(en)?r:null}
+function exSpot(c){const bad=breakEn(c.en);if(!bad)return exChoice(c);const x=head("¿Cuál está bien escrita?",c,{q:c.es});
+  const pe=pron(c.en);optList(x,shuffle([c.en,bad]),c.en,ok=>answer(ok?"ok":"bad"))}
 function exChoice(c){const x=head("¿Cómo se dice en inglés?",c,{q:c.es});optList(x,shuffle(others(c,3,"en").map(o=>o.en).concat(c.en)),c.en,ok=>answer(ok?"ok":"bad"))}
 function exHearMeaning(c){const x=head("Escucha: ¿qué significa?",c,{audio:c.en});say(c.en,c.k==="N"?1:null,"airy",true);
   optList(x,shuffle(others(c,3,"es").map(o=>o.es).concat(c.es)),c.es,ok=>answer(ok?"ok":"bad"))}
