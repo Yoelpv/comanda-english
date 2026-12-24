@@ -136,3 +136,12 @@ Yoel preguntó si estaba toda la gramática. Había verbos (156 irregulares, 279
 - La pestaña «Verbos y tiempos» se llama ahora «Gramática»; debajo siguen los verbos y tiempos. Los temas no bloquean ninguna clase.
 - `M.gr` va por posición: si se añaden temas, ponerlos al final o migrar.
 - Probado en laboratorio (navegación, notas, repaso, tutor simulado). Sin probar con Gemini real.
+
+## 24-dic · Curso completo hasta nativo, series de verdad y profe con memoria
+Yoel pidió algo completo y nativo, por etapas, con series y «como un profesor real comprometido».
+- **Gramática:** `GRAM` pasa de 25 a 58 temas en 7 etapas (`GST`, de La base a Nativo). Nuevos: infinitivos, -ing, objetos, preguntas, too/enough, adverbios, conectores, deducciones, énfasis, subjuntivo, registro, reacciones, suavizar, muletillas, reducciones (gonna…), modismos, jerga y 10 bloques de phrasal verbs. 17 bloques llevan 10 expresiones (`verbo = significado`) y se pueden meter enteros en el repaso. Se aprueba con el 80 % (`grMin`).
+- **Orden y ritmo:** `GRAM` no se reordena (la nota va por posición): los nuevos van al final y `GORD` ordena para mostrar. `grDue` reparte los temas de cada etapa entre las clases de su nivel (uno cada 2-3 clases). Si toca, Hoy añade el paso «Regla» tras la clase. No bloquea nada.
+- **Series y pelis** (`TV`, `openTv`, Curso → Serie): 17 recomendaciones por nivel, con capítulo, cinco expresiones típicas (originales, no citas del guion), cómo verla y «contárselo al tutor» (`tvTalk`). Enlaces a buscadores (JustWatch España y YouTube) para que no caduquen. «Let's Learn English» (VOA, gobierno de EE. UU.) se ve dentro de la app: 10 lecciones (`VOA`); si el vídeo falla, sale el enlace a su página.
+- **Profe:** al colgar una charla de 4 turnos o más, una petición extra a Gemini (`profe`, `profePrompt`) da qué hiciste bien, qué arreglar y un deber. Guarda hasta 12 datos y 5 focos en `M.pm`, los usa en la siguiente charla (`profeCtx`, nunca en los Encuentros) y se ven y se borran en Tutor → «Lo que tu profe sabe de ti». Ding recuerda el deber, los días sin venir y qué ver esta noche (`profeSay`).
+- **Pregunta a tu profe** (`openAsk`): dudas en español, con ejemplos, audio y mini reto.
+- **Probado en laboratorio** con Gemini, voz y micro simulados. **No probado:** Gemini real en las notas y las dudas, la reproducción de los vídeos de VOA en un móvil (la red de aquí no los deja cargar; el archivo de la lección 1 sí responde) ni los buscadores abiertos desde el móvil.
