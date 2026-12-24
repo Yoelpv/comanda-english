@@ -3,7 +3,7 @@ Inglés NATIVO GLOBAL para toda la vida: viajar, trabajar, ser profesional, brom
 
 # Comanda English · estado del proyecto
 
-Actualizado: 17-dic-2026. Este documento resume todo lo decidido en el chat de construcción, para poder retomarlo en cualquier otro chat sin perder contexto.
+Actualizado: 24-dic-2026. Este documento resume todo lo decidido en el chat de construcción, para poder retomarlo en cualquier otro chat sin perder contexto.
 
 ## Qué es
 Curso de inglés americano para hispanohablantes, de cero a C1, en una sola página web instalable (PWA). Vive en GitHub Pages: https://yoelpv.github.io/comanda-english/ . No consume límites de Claude: el audio y el micrófono son del móvil, y el tutor usa Gemini con la clave del propio usuario (guardada solo en su dispositivo, nunca en este repo).
@@ -98,3 +98,15 @@ Pedido de Yoel: curso desde cero (su pareja va de cero), con gramática coloread
 
 ## 17-dic noche · Frases personales desde el perfil de cada alumno
 Decisión de Yoel: quitar sus datos del código (repo público) pero que sigan saliendo frases sobre uno mismo. Ahora en Lo que ya sé → Mi perfil hay «Tus datos para las frases»: a qué te dedicas (22 profesiones, en masculino o femenino según el perfil), de dónde eres (29 países), ciudad y años que llevas allí. Se guarda solo en el dispositivo (`M.pf`). Las frases usan marcadores `{job}`, `{job_es}`, `{country}`, `{country_es}`, `{city}`, `{years}`, `{years_es}` que rellena `pfFill` en `buildCards` (mazos I, R r08–r10, B b05 y b25, la escena «Entrevista junior», el tutor de entrevista y el traductor de frases propias). Sin datos usa valores genéricos (profesor/a, México, Madrid, cinco años). Ya no queda SAP/ABAP ni el perfil de Yoel en el código; Leo, el de la Serie, sigue siendo de Venezuela porque es un personaje. Probado en laboratorio; Yoel tiene que rellenar sus datos una vez en su móvil.
+
+## 24-dic · Tutor nuevo (instrucciones de Gemini reescritas)
+**En qué cojeaba:** no sabía el nivel del alumno (a un A0 le hablaba como a un B2); no recordaba las correcciones anteriores; no sabía que se dicta, así que podía corregir comas o fallos del micro; en «Nativo» dos reglas se contradecían; sin ayuda si te quedabas en blanco; elegía primero el modelo más flojo (Flash-Lite); el examinador del Encuentro solo leía tus frases, no las preguntas.
+**Ahora** (`tutorPrompt`, `TLV`, `TANG`, `encPrompt`, `gem` en `index.html`):
+- Nivel sacado del curso, con longitud, vocabulario y tipo de pregunta por nivel (`TLV`, mismo orden que `PHASES`). «Exigencia» suma sobre ese nivel: A mi nivel / Un punto más difícil / Nativo.
+- Recibe: frases de la clase aún no dichas, frases que más se olvidan, las 6 últimas correcciones, tus notas y tu perfil (género, y trabajo, país y ciudad solo si los has rellenado). Van a Gemini con tu clave.
+- Corrige como mucho un fallo por turno, priorizando los típicos del español; ante la duda, no corrige. La app descarta además las correcciones que solo cambian puntuación o mayúsculas (`realFix`) y no duplica tarjetas (`fixCard`).
+- Botones: «Dila bien ahora» (micro), «En español» (en A0 la traducción sale siempre), «¿Qué digo?» (pista), «Un nativo diría» (desde A2) y «Reintentar». En el Encuentro con nota no hay traducción ni pista.
+- Encuentro: el examinador ve la conversación entera y puntúa cuatro apartados de 0 a 25; la app hace la suma. Se aprueba con 70, como antes.
+- Modelos: primero Flash completos, del más nuevo al más antiguo; Flash-Lite de reserva si se agota el cupo. Un modelo agotado descansa 10 minutos.
+- Los escenarios usan la ciudad del perfil en vez de Madrid fijo; «Charla libre» es con un amigo.
+**Probado en laboratorio** con Gemini y micrófono simulados (29 comprobaciones). **No probado:** Gemini real (calidad de las respuestas, velocidad y cupo gratis con los modelos Flash completos) ni la voz en el móvil.
