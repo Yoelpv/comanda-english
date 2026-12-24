@@ -129,3 +129,10 @@ La llamada, la voz, el micro y Gemini funcionan en su Android (capturas: 7 turno
 - **Método diario en Hoy:** Clase → Pensar → Hablar → Fluidez. El español del tutor se ve abierto solo hasta la clase 8; luego, al tocar.
 - Probado en laboratorio: 33 comprobaciones de voz y 30 del tutor. Falta probar «Piensa en inglés» y «Fluidez» con micro real.
 - **Fallo antiguo arreglado:** el Encuentro de nivel se quedaba en blanco a veces (el escenario se sorteaba dentro de la búsqueda y podía no encontrar ninguno).
+
+## 24-dic · Gramática completa (Curso → Gramática)
+Yoel preguntó si estaba toda la gramática. Había verbos (156 irregulares, 279 regulares), tiempos, conjugador y gimnasio de tiempos, pero artículos, plurales, contables, in/on/at, modales, comparativos, -ing/to, condicionales, pasiva, etc. solo salían sueltos dentro de las frases.
+- `GRAM`: 25 temas ordenados por nivel (0 a B2), textos originales. Cada uno: regla corta, fallo típico del español, 3 ejemplos con audio, 5 preguntas (4 aprueban, `M.gr`), las falladas entran en el repaso y «Practicarlo hablando» abre una llamada centrada en ese tema (`grTalk`).
+- La pestaña «Verbos y tiempos» se llama ahora «Gramática»; debajo siguen los verbos y tiempos. Los temas no bloquean ninguna clase.
+- `M.gr` va por posición: si se añaden temas, ponerlos al final o migrar.
+- Probado en laboratorio (navegación, notas, repaso, tutor simulado). Sin probar con Gemini real.
