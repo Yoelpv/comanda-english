@@ -118,3 +118,14 @@ Pedido de Yoel: lo más rápido para ser fluido y la app más intuitiva. Lo que 
 - **Base:** técnica 4/3/2 (de Jong y Perfetti 2011: la mejora se mantuvo en temas nuevos, muestra pequeña) con corrección entre rondas (Tran y Saito 2021).
 - **Pantalla Tutor:** dos botones; situaciones y exigencia plegadas. **Hoy:** al acabar la clase propone hablar 5 minutos y luego fluidez. Contador de palabras dichas (`M.spk`).
 - **Probado en laboratorio** (voz, micro y Gemini simulados): 25 comprobaciones nuevas y las 29 del tutor. **No probado:** micro y voz reales del móvil. Vigilar: si corta antes de tiempo (subir `grace`), el pitido de Android al reabrir el micro y si el micro oye la voz del propio tutor.
+
+## 24-dic · Primera prueba real en el móvil de Yoel + «Piensa en inglés»
+La llamada, la voz, el micro y Gemini funcionan en su Android (capturas: 7 turnos). Con lo que se vio mal:
+- **Correcciones falsas por el micro** («how much the seat»): Gemini recibe ahora las alternativas del micro y la pista que había en pantalla, con la regla de suponer que lo dijiste bien. Al colgar, «No dije eso» borra la corrección y su tarjeta (`dropFix`).
+- **Tutor:** siempre contracciones (I'm, it's), español de España, sin órdenes de profesor («Ask me the price!»).
+- **«Suena»** salía a ratos porque faltaban palabras básicas: unas 130 añadidas a `PRON`; los nombres propios se dejan como están.
+- **Al colgar** la conversación queda plegada. **Modo oscuro:** se declara `color-scheme` para que el navegador use la paleta oscura propia en vez de oscurecer la clara (sin confirmar en su móvil).
+- **«Piensa en inglés»** (`openRea`, `reaPool`): 10 frases de compañero sacadas de las escenas de clases hechas; oyes, respondes en voz alta sin español, a los 3,5 s sale el principio como pista, mide cuánto tardas en arrancar (`M.rea`) y repite al final las que no salieron. No usa Gemini. Una respuesta distinta no se da por mala: se enseña la de la clase.
+- **Método diario en Hoy:** Clase → Pensar → Hablar → Fluidez. El español del tutor se ve abierto solo hasta la clase 8; luego, al tocar.
+- Probado en laboratorio: 33 comprobaciones de voz y 30 del tutor. Falta probar «Piensa en inglés» y «Fluidez» con micro real.
+- **Fallo antiguo arreglado:** el Encuentro de nivel se quedaba en blanco a veces (el escenario se sorteaba dentro de la búsqueda y podía no encontrar ninguno).
