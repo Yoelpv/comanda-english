@@ -110,3 +110,11 @@ Decisión de Yoel: quitar sus datos del código (repo público) pero que sigan s
 - Modelos: primero Flash completos, del más nuevo al más antiguo; Flash-Lite de reserva si se agota el cupo. Un modelo agotado descansa 10 minutos.
 - Los escenarios usan la ciudad del perfil en vez de Madrid fijo; «Charla libre» es con un amigo.
 **Probado en laboratorio** con Gemini y micrófono simulados (29 comprobaciones). **No probado:** Gemini real (calidad de las respuestas, velocidad y cupo gratis con los modelos Flash completos) ni la voz en el móvil.
+
+## 24-dic · Hablar mucho y sin botones (llamada, fluidez, pantalla limpia)
+Pedido de Yoel: lo más rápido para ser fluido y la app más intuitiva. Lo que faltaba era tiempo hablando.
+- **Llamada** (`startCall`, `callReply`, `callHear`, `listenLong`): el tutor habla, el micro se abre solo, aguanta pausas para pensar (2,2 s en A0/A1, 1,6 s después) y envía solo. Tocar el círculo envía o interrumpe. Tres silencios seguidos: pausa sin gastar peticiones. Al colgar, resumen y «Practicar mis correcciones». Las clases y los Encuentros abren también la llamada. Escribir sigue en Situación → «Escribir en vez de hablar».
+- **Fluidez** (`openFlu`, `FTOP`, `FSEC`): el mismo tema tres veces en menos tiempo (40/30/20, 75/55/40 o 120/90/60 s según nivel). Tras la primera, Gemini devuelve tu historia mejorada, un consejo y 2-3 frases para guardar. Mide palabras por minuto y guarda la marca (`M.flu`). Sin clave funciona, pero sin corrección. 15 temas originales.
+- **Base:** técnica 4/3/2 (de Jong y Perfetti 2011: la mejora se mantuvo en temas nuevos, muestra pequeña) con corrección entre rondas (Tran y Saito 2021).
+- **Pantalla Tutor:** dos botones; situaciones y exigencia plegadas. **Hoy:** al acabar la clase propone hablar 5 minutos y luego fluidez. Contador de palabras dichas (`M.spk`).
+- **Probado en laboratorio** (voz, micro y Gemini simulados): 25 comprobaciones nuevas y las 29 del tutor. **No probado:** micro y voz reales del móvil. Vigilar: si corta antes de tiempo (subir `grace`), el pitido de Android al reabrir el micro y si el micro oye la voz del propio tutor.
