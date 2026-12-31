@@ -183,3 +183,11 @@ Yoel: «Pon todo lo que necesites, esto tiene que ser infalible».
 - Con esto el curso pasa de 1.175 palabras distintas a algo más de 2.300 contando el gimnasio. Sigue sin ser C1 (hacen falta 8.000 o más): los nombres de nivel indican la dificultad de las frases, no un certificado. Lo que cubre el resto es leer y oír mucho fuera (series, VOA) y el tutor.
 - **Probado en laboratorio** (14 comprobaciones): las 181 grabaciones cargan y suenan, rondas con las dos fases, sesión y repaso de palabras sin imagen, tutor con palabras nuevas. **No probado:** nada con oído humano ni en el móvil real.
 - **Ideas siguientes:** ejemplos de uso para cada palabra nueva, más grabaciones aflojando el filtro (frases de 4 palabras o más de 9 por hablante), y grabaciones más largas para niveles altos.
+
+## 31-dic (noche): frase de ejemplo para cada palabra nueva
+
+- Cada una de las 944 palabras sin imagen del gimnasio (WGA) lleva ahora una frase de ejemplo corta (WGX, mismo orden que WGA, separadas por `|`). En A1 y A2 (323 palabras) la frase va con traducción (`inglés~español`); de B1 en adelante, solo en inglés.
+- Se ve al presentar la palabra nueva (wgShow): bloque «Ejemplo», palabras tocables y botón «Oír el ejemplo». No añade pantallas ni pasos.
+- Probado en móvil simulado: las 944 tienen ejemplo y cada ejemplo contiene su palabra; se muestra y suena; pruebas anteriores del gimnasio y de Oído siguen bien.
+- NO comprobado: que un nativo revise las 944 frases una a una (las escribió Claude), ni el móvil real.
+- Si se añaden palabras a WGA hay que añadir su ejemplo en la misma posición de WGX.
