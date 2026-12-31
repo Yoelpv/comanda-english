@@ -1,0 +1,4 @@
+Estas grabaciones son fragmentos cortos, con el volumen igualado, de The Edinburgh International Accents of English Corpus (EdAcc), de Sanabria et al., Universidad de Edimburgo, 2023.
+https://groups.inf.ed.ac.uk/edacc/
+Licencia: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+Los fragmentos de esta carpeta se comparten bajo la misma licencia.
