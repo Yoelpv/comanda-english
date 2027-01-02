@@ -10,7 +10,7 @@ Curso de inglés americano para hispanohablantes, de cero a C1, en una sola pág
 
 ## Requisitos del dueño (en sus palabras, resumidos)
 - Como una universidad: primero te dan la materia, luego ejercicios, luego la usas. Nada de «dedúcelo tú».
-- Serio, no un juego: sin XP; si fallas un nivel anterior, vuelves a reforzarlo.
+- Serio, no un juego: sin XP (CAMBIADO el 2-ene-2027: Yoel pide que enganche como un videojuego; ver esa sección); si fallas un nivel anterior, vuelves a reforzarlo.
 - Nada de «márcalo tú»: la app escucha y corrige.
 - Traducción directa («¿Estás listo? / ¿Estás lista?»), con la nota de género cuando el inglés no lo marca.
 - Pronunciación escrita a la española bajo cada frase (me = mi).
@@ -203,3 +203,15 @@ Yoel: la voz suena robótica, quiere elegir interlocutor (mujer, hombre…), tod
 - Gramática y tutor empiezan en el nivel de la prueba (`M.place.lv`), no desde cero.
 - El progreso guardado no cambia de formato.
 - **Probado en laboratorio:** clase con voz grabada, palabras, prueba de nivel, llamada con Gemini simulado (bien, sin modelo, sin cupo y leyendo otra cosa), perfil antiguo conservado, alta nueva, pantalla de 320 px y sin conexión. **No probado:** la voz de Gemini Live con una clave real, iPhone, ni lo natural que suena a un oído humano. Las palabras nuevas no las ha revisado un nativo.
+
+## 2-ene-2027 (tarde) · Que enganche como un videojuego, trucos y familias de palabras
+Yoel: «que sea fácil, intuitivo, amigable y que me haga adicto como a un videojuego» y «tienes que dar todos los trucos». Sustituye a la decisión anterior de «serio, sin XP». Sigue en pie: limpia y poco cargada.
+- **Puntos y niveles:** todo suma por `gana(n)` (`M.xp`, el mismo contador de antes, así que los puntos viejos cuentan). Nivel con `lvOf`, rangos en `RANGO` (de Turista a Leyenda). Puntos de la semana en `M.wk`. Al completar el plan del día, +50.
+- **Racha con escudo:** cada 7 días seguidos se gana uno (máximo 2, `M.esc`) y salva un día perdido.
+- **Sonidos, vibración y confeti:** `sfx`, `fiesta`, `premio`. Se apagan en Ajustes (`M.sfx`).
+- **Reto de 60 segundos** (`openReto`): oyes la palabra y tocas el significado; ×2 a las 5 seguidas, ×3 a las 10, un fallo quita 3 s. Dos de cada tres palabras son ya vistas. Lo fallado entra en el repaso. Récord en `M.rt`.
+- **Trucos:** 64 en `TRU` (Más → Trucos), uno al día en Hoy, y el que corresponda al fallar una frase (`TRR`).
+- **Familias:** 632 palabras derivadas con su base (`WGA`/`WGX` y `WGF`); el gimnasio pasa a 2.638. Una derivada espera a que hayas visto su base si es del mismo nivel o superior.
+- **Recuento de palabras:** unas 3.700 distintas (lemas) contando frases, palabras y ejemplos, antes de añadir estas 632. Las cifras anteriores mezclaban recuentos.
+- **Fallo corregido:** los saludos de Emma y Jake se publicaron sin grabar y sonaban con la voz del móvil, igual para los dos.
+- **Los textos nuevos hay que grabarlos siempre antes de anunciar que la voz está lista.**
