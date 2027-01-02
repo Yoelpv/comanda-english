@@ -2,8 +2,11 @@
 const C="comanda-v1";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","manifest.webmanifest","icon-192.png","icon-512.png"])));self.skipWaiting()});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+// Las voces grabadas no cambian: primero la copia guardada, así suenan al instante y sin conexión.
+const V="comanda-voz-1";
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("./"))))});
+  if(/\/audio\/v\/[ej]\//.test(u.pathname)){e.respondWith(caches.open(V).then(c=>c.match(e.request).then(h=>h||fetch(e.request).then(r=>{if(r.status===200)c.put(e.request,r.clone());return r}))));return}
+  e.respondWith(fetch(e.request).then(r=>{if(r.status===200){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("./"))))});
 
 // Recordatorio: si hoy no se ha hecho la clase y ya es mediodía, avisa (una vez por día).
 const pad=n=>String(n).padStart(2,"0");

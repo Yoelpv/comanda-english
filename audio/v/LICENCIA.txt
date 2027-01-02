@@ -1,0 +1,3 @@
+Voces generadas con Kokoro-82M v1.0 (hexgrad), licencia Apache 2.0.
+Emma: af_heart (carpeta e). Jake: am_michael (carpeta j). Son voces sintéticas: ninguna es la grabación de una persona concreta.
+Los textos son de esta app.

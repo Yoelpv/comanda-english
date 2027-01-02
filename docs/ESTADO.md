@@ -191,3 +191,15 @@ Yoel: «Pon todo lo que necesites, esto tiene que ser infalible».
 - Probado en móvil simulado: las 944 tienen ejemplo y cada ejemplo contiene su palabra; se muestra y suena; pruebas anteriores del gimnasio y de Oído siguen bien.
 - NO comprobado: que un nativo revise las 944 frases una a una (las escribió Claude), ni el móvil real.
 - Si se añaden palabras a WGA hay que añadir su ejemplo en la misma posición de WGX.
+
+## 2-ene-2027 · Voz natural, interlocutores, palabras e interfaz nueva
+Yoel: la voz suena robótica, quiere elegir interlocutor (mujer, hombre…), todas las palabras necesarias con repaso espaciado, y una interfaz mejor porque la de antes le parecía enredada.
+- **Voz en tres capas** (`say(texto, velocidad, papel)`): 1) grabaciones neuronales en `audio/v/e` (Emma) y `audio/v/j` (Jake), hechas con Kokoro-82M (Apache 2.0), para frases, escenas, palabras, ejemplos, gramática y palabras sueltas; 2) lo que improvisa el tutor lo lee Gemini Live (`lvSay`, modelos en `LVM`) con la clave del alumno, comprobando que lee justo esa frase; 3) la mejor voz del móvil. Si Live falla, avisa una vez por llamada y el motivo queda en Ajustes (`LVWHY`).
+- El TTS normal de Gemini se descartó: su cupo gratis es de unas 10 peticiones al día.
+- **Interlocutor:** `M.vz` = `e`, `j` o `mix` (se turnan). Se cambia tocando la cara de arriba o en Ajustes. El tutor adopta nombre y voz. En las escenas cada personaje lleva voz según su nombre (`NF`, `NM`).
+- **Nombres de los audios:** `vhash` (cyrb53 en base 36) del texto exacto; `audio/v/lista.txt` dice cuáles hay. Cómo grabar más: `herramientas/voz/LEEME.md`. El service worker guarda en el móvil cada audio que suena, así funciona sin conexión.
+- **Palabras:** 797 más (A1 88, A2 172, B1 163, B1+ 130, B2 154, C1 90) con español y ejemplo. El gimnasio pasa de 1.209 a 2.006. A quien entra por la prueba de nivel le salen primero las de su nivel, y hay botón «Ya la sé» (vuelve en 12 a 30 días para comprobarlo). Sobre una lista de frecuencia de subtítulos, la cobertura sube del 89,5 % al 91,3 %; lo que falta son sobre todo nombres propios, tacos e interjecciones.
+- **Interfaz:** cuatro pestañas (Hoy, Curso, Hablar, Más). Hoy es un plan de pasos con uno solo destacado. Curso va por niveles plegables. Todo lo de consulta está en Más, plegado. Fuera llamas y puntos. Modo claro y oscuro.
+- Gramática y tutor empiezan en el nivel de la prueba (`M.place.lv`), no desde cero.
+- El progreso guardado no cambia de formato.
+- **Probado en laboratorio:** clase con voz grabada, palabras, prueba de nivel, llamada con Gemini simulado (bien, sin modelo, sin cupo y leyendo otra cosa), perfil antiguo conservado, alta nueva, pantalla de 320 px y sin conexión. **No probado:** la voz de Gemini Live con una clave real, iPhone, ni lo natural que suena a un oído humano. Las palabras nuevas no las ha revisado un nativo.
